@@ -1,14 +1,14 @@
 "use client";
 
-import { ArrowLeft, BookOpen, FolderOpen } from "lucide-react";
+import { ArrowLeft, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { CourseFiles } from "@/components/courses/course-files";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ApiError, apiFetch } from "@/lib/api";
@@ -21,11 +21,10 @@ export default function CourseDetailPage() {
   const [course, setCourse] = useState<Course | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset status saat parameter rute berubah
-    setLoading(true);
 
     apiFetch<Course>(`/api/courses/${courseId}`)
       .then((data) => {
@@ -52,7 +51,7 @@ export default function CourseDetailPage() {
     return () => {
       cancelled = true;
     };
-  }, [courseId]);
+  }, [courseId, version]);
 
   return (
     <div className="space-y-6">
@@ -127,15 +126,9 @@ export default function CourseDetailPage() {
             </TabsList>
 
             <TabsContent value="files">
-              <EmptyState
-                icon={FolderOpen}
-                title="Belum ada berkas"
-                description="Berkas yang diunggah ke mata kuliah ini akan tampil di sini setelah fitur upload tersedia."
-                action={
-                  <Button asChild variant="secondary">
-                    <Link href="/uploads">Buka Upload Center</Link>
-                  </Button>
-                }
+              <CourseFiles
+                courseId={course.id}
+                onChanged={() => setVersion((current) => current + 1)}
               />
             </TabsContent>
 

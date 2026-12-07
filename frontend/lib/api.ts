@@ -44,19 +44,7 @@ export async function apiFetch<T>(
   }
 
   if (!response.ok) {
-    let body: ApiErrorEnvelope | null = null;
-    try {
-      body = (await response.json()) as ApiErrorEnvelope;
-    } catch {
-      body = null;
-    }
-
-    throw new ApiError(
-      response.status,
-      body?.error?.code ?? "request_failed",
-      body?.error?.message ?? "Permintaan gagal diproses.",
-      body?.error?.details,
-    );
+    throw await toApiError(response);
   }
 
   if (response.status === 204) {
@@ -64,4 +52,42 @@ export async function apiFetch<T>(
   }
 
   return (await response.json()) as T;
+}
+
+async function toApiError(response: Response): Promise<ApiError> {
+  let body: ApiErrorEnvelope | null = null;
+  try {
+    body = (await response.json()) as ApiErrorEnvelope;
+  } catch {
+    body = null;
+  }
+
+  return new ApiError(
+    response.status,
+    body?.error?.code ?? "request_failed",
+    body?.error?.message ?? "Permintaan gagal diproses.",
+    body?.error?.details,
+  );
+}
+
+export async function apiDownload(path: string): Promise<Blob> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      credentials: "include",
+      cache: "no-store",
+    });
+  } catch {
+    throw new ApiError(
+      0,
+      "network_error",
+      "Tidak dapat terhubung ke server. Pastikan backend berjalan.",
+    );
+  }
+
+  if (!response.ok) {
+    throw await toApiError(response);
+  }
+
+  return response.blob();
 }

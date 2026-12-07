@@ -1,0 +1,48 @@
+export interface Folder {
+  id: number;
+  course_id: number;
+  parent_folder_id: number | null;
+  folder_name: string;
+  file_count: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FileItem {
+  id: number;
+  course_id: number | null;
+  course_name: string | null;
+  folder_id: number | null;
+  folder_name: string | null;
+  original_filename: string;
+  display_filename: string;
+  extension: string;
+  mime_type: string;
+  file_size: number;
+  sha256_hash: string;
+  document_type: string | null;
+  status: string;
+  uploaded_at: string;
+  updated_at: string;
+}
+
+export interface FileList {
+  items: FileItem[];
+  total: number;
+  page: number;
+  page_size: number;
+}
+
+export type UploadStatus = "uploaded" | "duplicate" | "rejected";
+
+export interface UploadResult {
+  status: UploadStatus;
+  original_filename: string;
+  file: FileItem | null;
+  duplicate_of: number | null;
+  error: string | null;
+}
+
+export interface UploadResponse {
+  results: UploadResult[];
+}

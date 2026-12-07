@@ -18,6 +18,7 @@ Pengembangan bertahap. Tahap yang sudah berjalan:
 - **Phase 1 — Project Foundation**
 - **Phase 2 — UI Foundation**
 - **Phase 3 — Authentication, Semesters, Courses**
+- **Phase 4 — File & Folder Management**
 
 Dokumen perencanaan:
 
@@ -73,6 +74,15 @@ Buka http://localhost:3000. Halaman awal mengarah ke dashboard; bila belum memil
 ## Akun Pertama
 
 Belum ada akun bawaan. Buka http://localhost:3000/register, isi nama, email, dan kata sandi minimal 8 karakter. Setelah mendaftar, Anda akan langsung masuk ke dashboard dan dapat membuat semester serta mata kuliah.
+
+## Berkas dan Folder
+
+- Upload Center menerima banyak berkas sekaligus (PDF, DOCX, PPTX, XLSX, TXT, MD, PNG, JPG, JPEG, WEBP) dengan progress dan status per berkas.
+- Berkas boleh diunggah tanpa mata kuliah; berkas tersebut masuk ke daftar **Tanpa mata kuliah** dan dapat dipindahkan kemudian.
+- Duplikat dideteksi dari hash SHA-256. Sistem memberi peringatan, bukan menghapus otomatis; pengguna dapat memilih **Tetap unggah duplikat**.
+- Setiap mata kuliah memiliki folder bersarang. Nama folder unik per mata kuliah; pemindahan folder ke turunannya sendiri ditolak.
+- Berkas dapat diubah namanya (ekstensi dipertahankan), dipindahkan antar course/folder, diunduh, dan dihapus. File fisik selalu disimpan dengan nama UUID di `backend/storage/uploads/{user_id}/`.
+- Menghapus folder non-kosong memerlukan konfirmasi rekursif. Menghapus mata kuliah yang masih berisi berkas menawarkan opsi **pertahankan berkas** (berkas menjadi tanpa mata kuliah).
 
 ## URL Pengembangan
 

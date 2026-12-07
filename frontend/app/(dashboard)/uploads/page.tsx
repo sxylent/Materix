@@ -1,5 +1,8 @@
+import { Suspense } from "react";
+
+import { UploadsContent } from "./uploads-content";
 import { PageHeader } from "@/components/ui/page-header";
-import { UploadDropzone } from "@/components/upload/upload-dropzone";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function UploadsPage() {
   return (
@@ -9,7 +12,9 @@ export default function UploadsPage() {
         description="Tambahkan beberapa berkas akademik sekaligus. Anda dapat meninjau klasifikasi setelah berkas diproses."
       />
 
-      <UploadDropzone />
+      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+        <UploadsContent />
+      </Suspense>
     </div>
   );
 }

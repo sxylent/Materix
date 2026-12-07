@@ -210,7 +210,7 @@ Semua tabel memakai `id INTEGER PK`, `created_at`/`updated_at` (UTC, default `no
 | `users` | name, email, password_hash | email unik (case-insensitive disimpan lowercase); password bcrypt |
 | `semesters` | user_id, name, academic_year, term, is_active | partial unique: satu semester aktif per user |
 | `courses` | user_id, semester_id, course_name, course_code, description, color | FK semester CASCADE; code unik per user (service-level) |
-| `folders` | user_id, course_id, parent_folder_id, folder_name | parent harus satu course; cegah siklus; unique (course_id, parent, name) via partial index |
+| `folders` | user_id, course_id, parent_folder_id, folder_name | parent harus satu course; cegah siklus; nama unik per course (case-insensitive, service-level) |
 | `files` | user_id, course_id (SET NULL), folder_id (SET NULL), original_filename, display_filename, storage_filename, storage_path, extension, mime_type, file_size, sha256_hash, document_type, status | status: `uploaded|processing|ready|failed`; index (user_id, sha256_hash) |
 | `document_extractions` | file_id (unique), extracted_text, extraction_status, page_count, extraction_error, processed_at | status: `pending|processing|success|empty|unsupported|failed`; 1:1 file |
 | `classification_results` | file_id, suggested_course_id (SET NULL), suggested_topic, suggested_document_type, suggested_filename, classification_method, score, confidence_label, explanation, status, reviewed_at | method: `rule_based|ml|hybrid`; status: `pending|accepted|rejected|edited`; history tidak dihapus |
@@ -239,7 +239,7 @@ Disinkronkan lewat trigger SQLite pada `files` (insert/update/delete) dan `docum
 ### 4.3 Aturan hapus
 - Hapus file: hapus record (cascade extraction/classification/summary/tags/assignment link/FTS) **dan** file fisik; kegagalan hapus fisik dicatat log server, tidak menggagalkan respons jika record sudah dihapus (atau sebaliknya: hapus fisik dulu lalu DB — diputuskan: pindahkan file fisik ke `storage/trash` saat delete, lalu hapus record; pembersihan trash oleh script).
 - Hapus folder non-kosong: **ditolak 409** dengan jumlah isi; user memilih pindahkan isi atau hapus rekursif eksplisit (`?recursive=true`).
-- Hapus course: ditolak bila masih punya file (409) kecuali `?recursive=true`; folder ikut terhapus, file menjadi `unorganized` hanya bila user memilih `?keep_files=true`.
+- Hapus course: ditolak 409 bila masih punya file kecuali user memilih `?keep_files=true`; dengan opsi itu file menjadi `unorganized` (course/folder NULL) dan folder ikut terhapus.
 
 ---
 

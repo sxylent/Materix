@@ -72,6 +72,7 @@ npm run build
 |---|---|
 | `backend/data/app.db` | Database SQLite (dibuat oleh Alembic) |
 | `backend/storage/uploads/` | File fisik bernama UUID per user |
+| `backend/storage/uploads/trash/` | File yang dihapus dari aplikasi (pembersihan manual) |
 | `backend/data/models/` | Model ML terlatih (fase lanjutan) |
 | `backend/.env` | Konfigurasi lokal (tidak di-commit) |
 
@@ -85,7 +86,7 @@ Remove-Item data\app.db -Force -ErrorAction SilentlyContinue
 .venv\Scripts\alembic upgrade head
 ```
 
-Menghapus database akan menghapus akun, semester, dan mata kuliah. File di `storage/uploads/` tidak ikut terhapus; bersihkan manual bila perlu.
+Menghapus database akan menghapus akun, semester, mata kuliah, folder, dan metadata berkas. File fisik di `storage/uploads/` tidak ikut terhapus; bersihkan manual bila perlu. Untuk pengembangan, Anda dapat menghapus seluruh folder `backend/storage/uploads/` setelah database di-reset agar tidak ada berkas yatim.
 
 ## 7. Troubleshooting
 

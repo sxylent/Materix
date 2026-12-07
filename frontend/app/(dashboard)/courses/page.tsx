@@ -49,6 +49,7 @@ export default function CoursesPage() {
   const [defaultSemesterId, setDefaultSemesterId] = useState<number | undefined>();
 
   const [confirmTarget, setConfirmTarget] = useState<ConfirmTarget>(null);
+  const [keepFilesTarget, setKeepFilesTarget] = useState<Course | null>(null);
   const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(async () => {
@@ -110,29 +111,69 @@ export default function CoursesPage() {
   }
 
   async function handleConfirmDelete() {
-    if (!confirmTarget) {
+    const target = confirmTarget;
+    if (!target) {
       return;
     }
 
     setDeleting(true);
     try {
       const path =
-        confirmTarget.type === "semester"
-          ? `/api/semesters/${confirmTarget.item.id}`
-          : `/api/courses/${confirmTarget.item.id}`;
+        target.type === "semester"
+          ? `/api/semesters/${target.item.id}`
+          : `/api/courses/${target.item.id}`;
       await apiFetch<void>(path, { method: "DELETE" });
       toast.success(
-        confirmTarget.type === "semester"
+        target.type === "semester"
           ? "Semester dihapus."
           : "Mata kuliah dihapus.",
       );
       setConfirmTarget(null);
       await load();
     } catch (caught) {
+      if (
+        target.type === "course" &&
+        caught instanceof ApiError &&
+        caught.code === "course_not_empty"
+      ) {
+        setConfirmTarget(null);
+        setKeepFilesTarget(target.item);
+        toast.warning(
+          "Mata kuliah masih memiliki berkas. Tinjau pilihan penghapusan.",
+        );
+      } else {
+        toast.error(
+          caught instanceof ApiError
+            ? caught.message
+            : "Tidak dapat menghapus data.",
+        );
+      }
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  async function handleKeepFilesDelete() {
+    const target = keepFilesTarget;
+    if (!target) {
+      return;
+    }
+
+    setDeleting(true);
+    try {
+      await apiFetch<void>(`/api/courses/${target.id}?keep_files=true`, {
+        method: "DELETE",
+      });
+      toast.success(
+        "Mata kuliah dihapus. Berkas dipindahkan ke Tanpa mata kuliah.",
+      );
+      setKeepFilesTarget(null);
+      await load();
+    } catch (caught) {
       toast.error(
         caught instanceof ApiError
           ? caught.message
-          : "Tidak dapat menghapus data.",
+          : "Tidak dapat menghapus mata kuliah.",
       );
     } finally {
       setDeleting(false);
@@ -321,6 +362,24 @@ export default function CoursesPage() {
         confirmLabel={deleting ? "Menghapus..." : "Hapus"}
         destructive
         onConfirm={() => void handleConfirmDelete()}
+      />
+
+      <ConfirmDialog
+        open={keepFilesTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setKeepFilesTarget(null);
+          }
+        }}
+        title="Hapus mata kuliah dan pertahankan berkas?"
+        description={
+          keepFilesTarget
+            ? `Mata kuliah "${keepFilesTarget.course_name}" masih memiliki ${keepFilesTarget.file_count} berkas. Berkas akan dipindahkan ke "Tanpa mata kuliah" agar tidak ikut terhapus.`
+            : ""
+        }
+        confirmLabel={deleting ? "Menghapus..." : "Hapus dan pertahankan berkas"}
+        destructive
+        onConfirm={() => void handleKeepFilesDelete()}
       />
     </div>
   );
