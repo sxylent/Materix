@@ -1,0 +1,105 @@
+# Runbook — CampusVault (Lokal)
+
+Panduan operasional untuk pengembangan lokal. Perintah ditulis untuk PowerShell di Windows.
+
+## 1. Prasyarat
+
+- Node.js 24+ dan npm 11+
+- Python 3.14
+- Git
+
+## 2. Setup pertama kali
+
+### Backend
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\python -m pip install --upgrade pip
+.venv\Scripts\pip install -r requirements.txt
+Copy-Item .env.example .env
+.venv\Scripts\alembic upgrade head
+```
+
+`backend/.env` tidak boleh di-commit. Nilai `SECRET_KEY` wajib diganti untuk pemakaian nyata.
+
+### Frontend
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.local.example .env.local
+```
+
+## 3. Menjalankan aplikasi
+
+Terminal 1:
+
+```powershell
+cd backend
+.venv\Scripts\uvicorn app.main:app --reload --port 8000
+```
+
+Terminal 2:
+
+```powershell
+cd frontend
+npm run dev
+```
+
+URL:
+
+- http://localhost:3000
+- http://localhost:8000/docs
+
+## 4. Verifikasi cepat
+
+```powershell
+curl.exe http://localhost:8000/api/health
+.venv\Scripts\pytest -q
+```
+
+Dari folder `frontend`:
+
+```powershell
+npm run lint
+npm run build
+```
+
+## 5. Lokasi data dan artefak
+
+| Path | Isi |
+|---|---|
+| `backend/data/app.db` | Database SQLite (dibuat oleh Alembic) |
+| `backend/storage/uploads/` | File fisik bernama UUID per user |
+| `backend/data/models/` | Model ML terlatih (fase lanjutan) |
+| `backend/.env` | Konfigurasi lokal (tidak di-commit) |
+
+Semua path di atas diabaikan git.
+
+## 6. Reset database lokal
+
+```powershell
+cd backend
+Remove-Item data\app.db -Force -ErrorAction SilentlyContinue
+.venv\Scripts\alembic upgrade head
+```
+
+Menghapus database tidak menghapus file di `storage/uploads/`; bersihkan manual bila perlu.
+
+## 7. Troubleshooting
+
+| Gejala | Penyebab umum | Tindakan |
+|---|---|---|
+| `No module named app` | Perintah dijalankan di luar folder `backend` | `cd backend` lalu ulangi |
+| `No 'script_location' key` | `alembic.ini` tidak ditemukan | Jalankan dari folder `backend` |
+| `unable to open database file` | Folder `data/` tidak ada | Jalankan `alembic upgrade head` (env.py membuat folder) |
+| Frontend gagal konek | Backend mati / origin CORS salah | Cek `http://localhost:8000/api/health` dan `CORS_ORIGINS` |
+| Port dipakai | Proses lain di 3000/8000 | Hentikan proses atau ganti port dan `NEXT_PUBLIC_API_URL` |
+| Test memakai DB asli | Env test tidak terbaca | Jalankan pytest dari `backend`; `tests/conftest.py` mengarahkan DB ke temp |
+
+## 8. Catatan keamanan pengembangan
+
+- Jangan set `COOKIE_SECURE=true` saat memakai HTTP lokal.
+- Jangan commit `.env`, database, atau file upload.
+- Gunakan `SECRET_KEY` acak yang panjang bila aplikasi diakses di luar mesin lokal.

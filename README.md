@@ -13,34 +13,82 @@ Seluruh pemrosesan berjalan lokal tanpa API AI berbayar.
 
 ## Status
 
-Tahap awal pengembangan (Phase 1 — Project Foundation).
+Pengembangan bertahap. Tahap yang sudah berjalan: **Phase 1 — Project Foundation**.
 
 Dokumen perencanaan:
 
 - `docs/architecture.md` — arsitektur, ERD, API, dependency
 - `docs/superpowers/plans/2026-12-07-campusvault-master.md` — rencana induk 10 fase
 - `docs/superpowers/plans/2026-12-07-phase-1-foundation.md` — detail Phase 1
+- `docs/runbook.md` — panduan menjalankan dan memverifikasi project
 
-## Setup Lokal
+## Prasyarat
 
-Instruksi lengkap tersedia di `docs/runbook.md` setelah Phase 1 selesai.
+| Tool | Versi minimum |
+|---|---|
+| Node.js | 24 |
+| npm | 11 |
+| Python | 3.14 |
+| Git | 2.28 |
+
+## Setup Backend
 
 ```powershell
-# Backend
 cd backend
 python -m venv .venv
+.venv\Scripts\python -m pip install --upgrade pip
 .venv\Scripts\pip install -r requirements.txt
 Copy-Item .env.example .env
 .venv\Scripts\alembic upgrade head
 .venv\Scripts\uvicorn app.main:app --reload --port 8000
+```
 
-# Frontend (terminal terpisah)
+Verifikasi:
+
+```powershell
+curl.exe http://localhost:8000/api/health
+```
+
+Respons yang diharapkan:
+
+```json
+{"status":"ok","service":"campusvault-api","version":"0.1.0","database":"ok"}
+```
+
+## Setup Frontend
+
+```powershell
 cd frontend
 npm install
 Copy-Item .env.local.example .env.local
 npm run dev
 ```
 
+Buka http://localhost:3000. Halaman awal menampilkan status koneksi backend dari server dan dari browser.
+
+## URL Pengembangan
+
 - Frontend: http://localhost:3000
 - Backend: http://localhost:8000
-- Dokumentasi API: http://localhost:8000/docs
+- Dokumentasi API (Swagger): http://localhost:8000/docs
+
+## Menjalankan Test
+
+```powershell
+# Backend
+cd backend
+.venv\Scripts\pytest -q
+
+# Frontend
+cd frontend
+npm run lint
+npm run build
+```
+
+## Troubleshooting
+
+- **Port 3000/8000 sudah dipakai:** hentikan proses lain atau jalankan dengan port berbeda; sesuaikan `NEXT_PUBLIC_API_URL` bila port backend berubah.
+- **`python` tidak dikenali:** gunakan `py -3.14 -m venv .venv` atau jalur Python 3.14 yang terpasang.
+- **Database tidak ada:** jalankan `.venv\Scripts\alembic upgrade head` dari folder `backend`.
+- **Halaman menampilkan "Backend tidak dapat dijangkau":** pastikan uvicorn berjalan di port 8000 dan `CORS_ORIGINS` memuat `http://localhost:3000`.
+- **Dependency gagal dipasang:** pastikan memakai virtualenv Python 3.14, bukan Python global.
