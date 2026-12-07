@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+backend/.venv/
+
+# Environment
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env*.local
+!frontend/.env.local.example
+
+# Runtime data
+backend/data/
+backend/storage/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+
+# Harness scratch
+.superpowers/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

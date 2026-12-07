@@ -1,0 +1,437 @@
+# CampusVault — Arsitektur & Desain Teknis
+
+> Dokumen ini adalah bagian dari deliverable awal plan.md §17: ringkasan arsitektur, struktur direktori, ERD, spesifikasi API, dan daftar dependency. Implementasi mengikuti `docs/superpowers/plans/2026-12-07-campusvault-master.md`.
+
+**Spesifikasi sumber:** `plan.md` (root project)
+**Tanggal keputusan:** 2026-12-07
+**Status:** disetujui untuk direncanakan; implementasi menunggu approval Phase 1
+
+---
+
+## 1. Tujuan, Non-Goal, dan Batasan
+
+### Tujuan
+Aplikasi web manajemen berkas akademik lokal untuk mahasiswa: upload massal, organisasi semester → kursus → folder bersarang, ekstraksi teks, klasifikasi lokal (rule-based + ML opsional), review rekomendasi, pencarian full-text, preview PDF/gambar, deteksi duplikat, ringkasan ekstraktif, flashcard, dan assignment tracker.
+
+### Non-goal (versi ini)
+- OCR dokumen hasil scan (didokumentasikan sebagai limitasi; hook processor disiapkan).
+- Preview DOCX/PPTX yang dirender ulang (hanya download; tidak boleh dipalsukan).
+- API AI/LLM berbayar atau cloud storage.
+- Multi-tenant admin, kolaborasi antar user, mobile app.
+- Deployment produksi dengan object storage (catatan limitasi disediakan).
+
+### Anti-goal
+- Statistik dashboard palsu atau tombol tanpa aksi.
+- Menyebut skor keyword sebagai probabilitas ilmiah.
+- Mengubah/mereorganisasi file otomatis tanpa persetujuan user.
+
+### Batasan global
+| Aspek | Nilai |
+|---|---|
+| Runtime backend | Python 3.14 (venv di `backend/.venv`) |
+| Runtime frontend | Node 24, npm 11 |
+| Frontend | Next.js 16 App Router, TypeScript strict, Tailwind CSS 4, Lucide |
+| Backend | FastAPI, Pydantic v2, SQLAlchemy 2.x, Alembic, Uvicorn |
+| Database | SQLite, FK ON, WAL, FTS5 |
+| Storage | filesystem lokal `backend/storage/uploads/{user_id}/{uuid}.{ext}` |
+| Bahasa UI | Bahasa Indonesia (100% teks user-facing) |
+| Bahasa kode | Inggris (identifier, komentar, nama tabel/field) |
+| Port | FE 3000, BE 8000 (`/docs`) |
+
+### Keputusan yang sudah dikonfirmasi user
+1. **Sesi**: JWT HS256 di cookie `httpOnly` (`SameSite=Lax`), fallback header `Authorization: Bearer` hanya untuk kemudahan `/docs` dan test.
+2. **Python**: 3.14 (semua wheel terverifikasi tersedia untuk Windows cp314/abi3).
+3. **ML**: seed dataset kecil + akumulasi feedback klasifikasi yang di-accept; metrik dilaporkan apa adanya; rule-based tetap fallback.
+4. **Ritme**: implementasi per fase, laporan fitur/file/test/limitasi, lalu lanjut otomatis ke fase berikutnya.
+
+---
+
+## 2. Arsitektur Sistem
+
+```
+┌──────────────────────────── Browser ────────────────────────────┐
+│ Next.js 16 App Router (RSC shell + client islands)              │
+│  lib/api.ts (fetch, credentials: include)   AuthProvider        │
+└───────────────┬─────────────────────────────────────────────────┘
+                │ REST JSON / multipart (CORS + cookie)
+┌───────────────▼─────────────────────────────────────────────────┐
+│ FastAPI                                                          │
+│  api/routes/*       → validasi request, panggil service, schema  │
+│  services/*         → logika bisnis, transaksi, otorisasi user   │
+│  processors/*       → ekstraksi teks per format                  │
+│  ml/*               → rule engine, topik, tipe, nama, ringkasan, │
+│                       flashcard, pipeline TF-IDF + MultinomialNB │
+│  models/* + Alembic → SQLite (FK ON, WAL, FTS5)                  │
+│  storage/uploads/   → file fisik bernama UUID                    │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+Prinsip:
+- Route handler tipis; semua aturan bisnis di `services/`.
+- Setiap query data milik user difilter `user_id`; akses lintas user → **404** (bukan 403) agar keberadaan resource tidak bocor.
+- Path storage tidak pernah dikirim ke frontend; akses file hanya via endpoint download/preview.
+- Proses berat (ekstraksi) dijalankan lewat `BackgroundTasks`; test memakai `EXTRACTION_INLINE=true` agar deterministik.
+
+### Alur upload (ringkas)
+1. Validasi ekstensi, MIME, dan ukuran (streaming, batas configurable).
+2. Simpan ke path sementara sambil menghitung SHA-256.
+3. Cek duplikat hash milik user yang sama:
+   - ada & `force=false` → hasil `duplicate` (file sementara dihapus, tidak masuk DB);
+   - tidak ada / `force=true` → pindahkan ke `storage/uploads/{user_id}/{uuid}.{ext}`, buat record `files`, buat `document_extractions` status `pending`, jadwalkan ekstraksi.
+4. Response per-file (bulk: array hasil, HTTP 200 dengan status per item).
+5. Setelah ekstraksi: `files.status` → `ready`/`failed`, teks masuk `document_extractions` dan FTS.
+
+### Alur klasifikasi
+1. `POST /api/files/{id}/classify` membaca teks terekstrak (bila kosong → hasil uncertain dengan penjelasan).
+2. Rule engine mencocokkan kamus keyword berbobot → skor per kursus user.
+3. Topik, tipe dokumen, dan rekomendasi nama dihitung independen.
+4. Hasil disimpan `pending` dengan `score` (0–1, diberi label "skor sinyal"), `confidence_label` (`clear|ambiguous|uncertain`), dan `explanation`.
+5. User Accept/Edit/Reject di Smart Organizer. Hanya Accept yang menerapkan perubahan ke `files` (course, display_filename, document_type) dalam satu transaksi; file fisik tidak pernah di-rename.
+
+---
+
+## 3. Struktur Direktori Final
+
+```
+D:\Project-Matkul\                     # root repo = "campusvault"
+├── frontend/
+│   ├── app/
+│   │   ├── layout.tsx                 # root layout + AuthProvider + Toaster
+│   │   ├── page.tsx                   # redirect ke /dashboard atau /login
+│   │   ├── globals.css
+│   │   ├── (auth)/login/page.tsx
+│   │   ├── (auth)/register/page.tsx
+│   │   └── (dashboard)/
+│   │       ├── layout.tsx             # sidebar + header + guard
+│   │       ├── dashboard/page.tsx
+│   │       ├── courses/page.tsx
+│   │       ├── courses/[courseId]/page.tsx
+│   │       ├── files/page.tsx
+│   │       ├── uploads/page.tsx
+│   │       ├── smart-organizer/page.tsx
+│   │       ├── search/page.tsx
+│   │       ├── assignments/page.tsx
+│   │       ├── study-tools/page.tsx
+│   │       └── settings/page.tsx
+│   ├── components/
+│   │   ├── layout/ (sidebar, header, mobile-nav, user-menu)
+│   │   ├── dashboard/ (stat-card, recent-files, deadline-list, course-overview)
+│   │   ├── courses/ (course-card, course-dialog, semester-section)
+│   │   ├── files/ (file-table, file-row-actions, move-dialog, folder-tree,
+│   │   │           rename-dialog, tag-input, file-preview)
+│   │   ├── upload/ (dropzone, upload-queue, duplicate-dialog, upload-result)
+│   │   ├── search/ (search-input, filter-bar, result-card, snippet)
+│   │   ├── assignments/ (assignment-list, assignment-dialog, status-badge)
+│   │   ├── study/ (summary-panel, flashcard-set-list, flashcard-editor, study-mode)
+│   │   ├── settings/ (profile-form, password-form, storage-panel, ml-panel)
+│   │   └── ui/ (button, input, label, card, dialog, dropdown-menu, select,
+│   │             table, badge, progress, skeleton, tabs, textarea, tooltip,
+│   │             empty-state, page-header, confirm-dialog, toast/sonner)
+│   ├── hooks/ (use-auth, use-api, use-debounce, use-upload)
+│   ├── lib/ (api.ts, utils.ts, format.ts, constants.ts, upload.ts)
+│   ├── types/ (api.ts, auth.ts, course.ts, file.ts, classification.ts,
+│   │           assignment.ts, study.ts, search.ts, dashboard.ts)
+│   ├── public/
+│   ├── next.config.ts
+│   ├── package.json
+│   └── .env.local.example
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── api/router.py
+│   │   ├── api/routes/ (health, auth, semesters, courses, folders, files,
+│   │   │                classification, search, tags, assignments, study,
+│   │   │                dashboard, ml)
+│   │   ├── core/ (config.py, database.py, security.py, deps.py, errors.py)
+│   │   ├── models/ (base.py, user.py, semester.py, course.py, folder.py,
+│   │   │            file.py, extraction.py, classification.py, tag.py,
+│   │   │            assignment.py, summary.py, flashcard.py, activity.py)
+│   │   ├── schemas/ (common.py, auth.py, user.py, semester.py, course.py,
+│   │   │             folder.py, file.py, classification.py, tag.py,
+│   │   │             assignment.py, search.py, study.py, dashboard.py)
+│   │   ├── services/ (auth_service, semester_service, course_service,
+│   │   │              folder_service, storage_service, file_service,
+│   │   │              extraction_service, classification_service,
+│   │   │              search_service, tag_service, assignment_service,
+│   │   │              summary_service, flashcard_service,
+│   │   │              dashboard_service, activity_service)
+│   │   ├── processors/ (base.py, pdf.py, docx.py, pptx.py, xlsx.py,
+│   │   │               text.py, registry.py)
+│   │   ├── ml/ (text_utils.py, keyword_engine.py, topic_extractor.py,
+│   │   │        doc_type.py, filename_suggester.py, summarizer.py,
+│   │   │        flashcard_generator.py, trainer.py)
+│   │   ├── ml/data/ (keywords.json, stopwords_id.txt, seed_samples.json)
+│   │   └── utils/ (filenames.py, files.py, text.py, pagination.py)
+│   ├── alembic/ (env.py, versions/)
+│   ├── alembic.ini
+│   ├── data/ (app.db, models/ — gitignored)
+│   ├── storage/uploads/ (gitignored)
+│   ├── tests/ (conftest.py, test_*.py)
+│   ├── requirements.txt
+│   ├── pytest.ini
+│   └── .env.example
+├── docs/ (architecture.md, database.md, api.md, runbook.md, superpowers/plans/)
+├── scripts/ (seed_demo.py)             # dijalankan via backend venv
+├── .gitignore
+├── README.md
+├── plan.md
+└── opencode.json
+```
+
+---
+
+## 4. Model Data (ERD)
+
+```
+users
+ ├─1:N─ semesters ─1:N─ courses ─1:N─ folders (parent_folder_id → folders.id, self)
+ │                        │              │
+ │                        └─1:N─ files ──┘ (course_id, folder_id, keduanya nullable)
+ │                                  ├─1:1─ document_extractions
+ │                                  ├─1:N─ classification_results
+ │                                  ├─1:N─ summaries
+ │                                  ├─N:M─ tags            (file_tags)
+ │                                  └─N:M─ assignments     (assignment_files)
+ ├─1:N─ tags
+ ├─1:N─ assignments ──N:1── courses
+ ├─1:N─ flashcard_sets ──N:1── courses / files(source_file_id)
+ │        └─1:N─ flashcards
+ └─1:N─ activity_logs
+
+files ══(rowid)══► document_fts (virtual FTS5: file_id UNINDEXED, filename, content)
+```
+
+### 4.1 Detail kolom & aturan
+
+Semua tabel memakai `id INTEGER PK`, `created_at`/`updated_at` (UTC, default `now`), dan index pada kolom filter utama.
+
+| Tabel | Kolom utama | Aturan |
+|---|---|---|
+| `users` | name, email, password_hash | email unik (case-insensitive disimpan lowercase); password bcrypt |
+| `semesters` | user_id, name, academic_year, term, is_active | partial unique: satu semester aktif per user |
+| `courses` | user_id, semester_id, course_name, course_code, description, color | FK semester CASCADE; code unik per user (service-level) |
+| `folders` | user_id, course_id, parent_folder_id, folder_name | parent harus satu course; cegah siklus; unique (course_id, parent, name) via partial index |
+| `files` | user_id, course_id (SET NULL), folder_id (SET NULL), original_filename, display_filename, storage_filename, storage_path, extension, mime_type, file_size, sha256_hash, document_type, status | status: `uploaded|processing|ready|failed`; index (user_id, sha256_hash) |
+| `document_extractions` | file_id (unique), extracted_text, extraction_status, page_count, extraction_error, processed_at | status: `pending|processing|success|empty|unsupported|failed`; 1:1 file |
+| `classification_results` | file_id, suggested_course_id (SET NULL), suggested_topic, suggested_document_type, suggested_filename, classification_method, score, confidence_label, explanation, status, reviewed_at | method: `rule_based|ml|hybrid`; status: `pending|accepted|rejected|edited`; history tidak dihapus |
+| `tags` | user_id, tag_name | unique (user_id, tag_name) |
+| `file_tags` | file_id, tag_id | composite PK, CASCADE |
+| `assignments` | user_id, course_id (SET NULL), title, description, due_date, priority, status | priority: `low|medium|high`; status: `not_started|in_progress|completed`; index (user_id, due_date) |
+| `assignment_files` | assignment_id, file_id | composite PK, CASCADE |
+| `summaries` | file_id, summary_text, summary_method | multi-baris (riwayat regenerate); terbaru = `created_at` max |
+| `flashcard_sets` | user_id, course_id (SET NULL), source_file_id (SET NULL), title | — |
+| `flashcards` | flashcard_set_id, question, answer | CASCADE |
+| `activity_logs` | user_id, action, entity_type, entity_id, description | index (user_id, created_at); dipakai dashboard |
+
+### 4.2 FTS5
+
+```sql
+CREATE VIRTUAL TABLE document_fts USING fts5(
+  file_id UNINDEXED,
+  filename,
+  content,
+  tokenize = 'unicode61 remove_diacritics 2'
+);
+```
+
+Disinkronkan lewat trigger SQLite pada `files` (insert/update/delete) dan `document_extractions` (insert/update). Query pencarian memakai `MATCH` + `snippet()` + `bm25()`. Bila build SQLite tanpa FTS5, `search_service` otomatis memakai fallback `INSTR(lower(...))` dengan snippet manual. Semua query tetap di-join ke `files.user_id`.
+
+### 4.3 Aturan hapus
+- Hapus file: hapus record (cascade extraction/classification/summary/tags/assignment link/FTS) **dan** file fisik; kegagalan hapus fisik dicatat log server, tidak menggagalkan respons jika record sudah dihapus (atau sebaliknya: hapus fisik dulu lalu DB — diputuskan: pindahkan file fisik ke `storage/trash` saat delete, lalu hapus record; pembersihan trash oleh script).
+- Hapus folder non-kosong: **ditolak 409** dengan jumlah isi; user memilih pindahkan isi atau hapus rekursif eksplisit (`?recursive=true`).
+- Hapus course: ditolak bila masih punya file (409) kecuali `?recursive=true`; folder ikut terhapus, file menjadi `unorganized` hanya bila user memilih `?keep_files=true`.
+
+---
+
+## 5. Spesifikasi API
+
+Base: `http://localhost:8000/api`. Semua respons sukses JSON (kecuali download/preview). Error:
+
+```json
+{"error": {"code": "not_found", "message": "Berkas tidak ditemukan.", "details": null}}
+```
+
+Kode: 400, 401, 403, 404, 409, 413, 422, 500. Pesan user-facing dalam Bahasa Indonesia.
+
+### 5.1 Endpoint
+
+| Grup | Endpoint | Catatan |
+|---|---|---|
+| Health | `GET /health` | tanpa auth; cek DB `SELECT 1` |
+| Auth | `POST /auth/register` | name, email, password; set cookie |
+| | `POST /auth/login` | email, password; set cookie |
+| | `POST /auth/logout` | hapus cookie |
+| | `GET /auth/me` | profil user aktif |
+| | `PATCH /auth/me` | ubah nama |
+| | `POST /auth/password` | butuh password lama |
+| Semesters | `GET/POST /semesters` | list + create |
+| | `GET/PATCH/DELETE /semesters/{id}` | delete 409 bila punya course |
+| Courses | `GET/POST /courses` | filter `semester_id`, `q`; statistik file & storage |
+| | `GET/PATCH/DELETE /courses/{id}` | detail + stats; delete aturan §4.3 |
+| Folders | `GET /folders?course_id=` | tree datar + parent_id |
+| | `POST/PATCH/DELETE /folders/{id}` | `?recursive=true` opsional |
+| Files | `GET /files` | filter course_id, folder_id, type, status, q; sort; pagination |
+| | `POST /files/upload` | multipart `files[]`, `course_id?`, `folder_id?`, `force?`; hasil per file |
+| | `GET/PATCH/DELETE /files/{id}` | metadata, rename/move/tags, hapus |
+| | `GET /files/{id}/download` | `Content-Disposition: attachment` |
+| | `GET /files/{id}/preview` | `inline`, hanya PDF/gambar |
+| | `POST /files/{id}/extract` | ekstraksi ulang |
+| | `POST /files/{id}/classify` | buat rekomendasi baru |
+| | `POST /files/{id}/tags` | body `{tag_name}` (buat jika belum ada) |
+| | `DELETE /files/{id}/tags/{tag_id}` | lepas tag |
+| Classification | `GET /classification/pending` | antrean review |
+| | `GET /classification/{id}` | detail + penjelasan |
+| | `POST /classification/{id}/accept` | override opsional + `apply_to_file=true` |
+| | `POST /classification/{id}/reject` | alasan opsional |
+| | `PATCH /classification/{id}` | edit rekomendasi (status `edited`) |
+| Search | `GET /search?q=` | filter course/type/date, sort, snippet |
+| Tags | `GET/POST /tags` | — |
+| Assignments | `GET/POST /assignments` | filter course/status; derived `is_overdue` |
+| | `GET/PATCH/DELETE /assignments/{id}` | — |
+| | `POST /assignments/{id}/files` | body `{file_id}` |
+| | `DELETE /assignments/{id}/files/{file_id}` | — |
+| Study | `POST /study/summaries` | body `{file_id, length}`; ekstraktif |
+| | `GET /files/{id}/summary` | ringkasan terbaru + riwayat singkat |
+| | `POST /study/flashcards/generate` | `{file_id, count}` → set + cards |
+| | `GET/POST /study/flashcard-sets` | list/create set |
+| | `GET/PATCH/DELETE /study/flashcard-sets/{id}` | termasuk cards (nested) |
+| | `POST /study/flashcard-sets/{id}/cards` | tambah manual |
+| | `PATCH/DELETE /study/flashcards/{id}` | edit/hapus kartu |
+| Dashboard | `GET /dashboard/stats` | file, course, storage, unorganized, pending, deadline |
+| | `GET /dashboard/recent` | upload terbaru + aktivitas + deadline |
+| ML | `GET /ml/status` | tersedia/metrik/versi; bukan tombol latih palsu |
+| Settings | `GET /settings/storage` | pemakaian storage user + batas upload |
+
+### 5.2 Konvensi
+- Auth via cookie; `get_current_user` → 401 bila tidak ada sesi valid.
+- Pagination: `page` (default 1), `page_size` (default 20, max 100); respons `{items, total, page, page_size}`.
+- Tanggal ISO-8601 UTC.
+- Filename rekomendasi selalu disanitasi di backend; collision ditangani dengan suffix `_2`, `_3`.
+- Tidak ada endpoint yang menerima path filesystem dari client.
+
+---
+
+## 6. Desain Klasifikasi Lokal
+
+### 6.1 Normalisasi teks
+Unicode NFKC → lowercase → buang karakter kontrol → rapikan whitespace. Tokenisasi regex `[a-z0-9]+` (setelah normalisasi) + frasa 2-gram untuk keyword multi-kata. Stopword Indonesia + Inggris dari file data.
+
+### 6.2 Rule engine
+- Kamus `backend/app/ml/data/keywords.json`: `{ "course_code_or_name": { "keywords": [...], "weights": {...} } }` dapat diperluas tanpa ubah kode.
+- Skor kursus = Σ(bobot keyword × jumlah kemunculan, dibatasi) dinormalisasi ke 0–1.
+- Keputusan:
+  - skor tertinggi < `min_signal` (default 0.15) → `uncertain`;
+  - selisih dua teratas < `ambiguity_gap` (default 0.10) → `ambiguous`;
+  - selain itu `clear`.
+- `explanation` berisi keyword yang cocok + jumlah kemunculan per kursus kandidat. `score` diberi label UI "skor sinyal", bukan probabilitas.
+- Nama kursus user dipetakan ke entri kamus berdasarkan `course_code` dan/atau kecocokan nama; kamus memuat kode contoh (KALKULUS, KIMIA DASAR, SISTEM DIGITAL) dan dapat ditambah.
+
+### 6.3 Topik
+Frekuensi term (unigram + bigram) setelah stopword, dibobot TF-IDF terhadap korpus dokumen user bila tersedia; ambil 3 kandidat frasa, diformat Title Case. Independen dari klasifikasi kursus.
+
+### 6.4 Tipe dokumen
+Gabungan: pola nama file (`tugas`, `quiz`, `uts`, `uas`, `materi`, `slide`, `ppt`, `catatan`, `modul`), ekstensi, dan keyword isi. Output kode `lecture_material|presentation_slides|assignment|quiz|exam|personal_notes|reference_material|other` + label Indonesia.
+
+### 6.5 Rekomendasi nama
+`[COURSE]_[TOPIC]_[DOCUMENT_TYPE].[ext]`, Title Case, hanya `[A-Za-z0-9_-]`, maks 120 karakter, ekstensi asli dipertahankan, collision dicek terhadap file user. Hanya `display_filename` yang berubah saat user Accept.
+
+### 6.6 ML (Phase 9)
+- `TfidfVectorizer` (ngram 1–2, min_df=1, sublinear_tf) + `MultinomialNB`.
+- Dataset: `ml/data/seed_samples.json` (sampel akademik berlabel, sintetis/didokumentasikan) + opsi `--include-feedback` yang membaca classification accepted sebagai data latih.
+- Split train/test, metrik accuracy, precision/recall/F1 per kelas, confusion matrix; simpan `joblib` + metadata JSON di `backend/data/models/`.
+- CLI: `python -m app.ml.train [--include-feedback]`; tidak ada endpoint training agar tidak ada klaim palsu dan tidak ada kebocoran data antar user.
+- Inference: pakai ML bila model ada dan `max_proba >= threshold`; selain itu rule engine. Method tercatat `ml|rule_based|hybrid`.
+- Data kurang (< 2 kelas atau < 5 sampel/kelas) → gagal dengan pesan jelas, rule engine tetap jalan.
+
+---
+
+## 7. Frontend
+
+- **Auth**: `AuthProvider` memanggil `/auth/me` sekali; `(dashboard)/layout` redirect ke `/login` bila 401; halaman auth redirect ke `/dashboard` bila sudah login. Loading skeleton, tanpa render data palsu.
+- **API client**: `apiFetch<T>(path, init)` dengan `credentials: "include"`, parsing error terstruktur → `ApiError(code, message, details)`, toast pesan Indonesia.
+- **Upload**: `XMLHttpRequest` untuk progress; antrean per file dengan status `menunggu|mengunggah|duplikat|berhasil|gagal`; konfirmasi duplikat "Tetap unggah" mengirim ulang dengan `force=true`.
+- **Pencarian**: debounce 300 ms, filter di URL query, snippet dengan highlight.
+- **Tabel file**: sorting, filter, aksi rename/move/delete/tag/preview; empty state kontekstual.
+- **Preview**: modal PDF via `<iframe src="/api/files/{id}/preview">` (cookie ikut terkirim karena same-site), gambar via `<img>`; DOCX/PPTX menampilkan info "preview belum didukung — unduh file".
+- **Desain**: light theme, sidebar kiri, header, konten maks 1280 px, token warna netral + aksen indigo, radius 12 px, Lucide 18–20 px, tanpa gradien/dekorasi berlebih. Teks UI Indonesia; label status mengikuti peta kode→Indonesia.
+
+---
+
+## 8. Keamanan & Penanganan Data
+
+1. Password: bcrypt (cost default), validasi panjang 8–72 byte; tidak pernah dikembalikan di response.
+2. JWT: HS256, secret dari env (wajib diganti; `.env.example` berisi placeholder), expiry 7 hari, `sub`=user id.
+3. Cookie: `httpOnly`, `SameSite=Lax`, `Secure` dari env (false saat dev), `Path=/`, `Max-Age`.
+4. CORS: origin eksplisit dari env, `allow_credentials=True`, metode/header terbatas.
+5. Validasi upload: whitelist ekstensi + MIME, ukuran maksimum (default 25 MB), nama file asli hanya untuk metadata.
+6. Path traversal: path dihitung dari `storage_root` + komponen UUID; `Path.resolve()` + cek prefix; tidak ada input path dari client.
+7. Otorisasi: setiap service menerima `user_id` dari dependency; query resource milik user lain → 404.
+8. Error: detail internal hanya di log; response berisi kode + pesan aman.
+9. FK: `PRAGMA foreign_keys=ON` per koneksi; semua relasi punya `ondelete` eksplisit.
+10. File yatim: upload gagal/duplikat menghapus file sementara; delete memindahkan ke `storage/trash`.
+
+### Environment (`.env.example`)
+```
+APP_NAME=CampusVault
+APP_ENV=development
+DATABASE_URL=sqlite:///./data/app.db
+SECRET_KEY=change-me-to-a-long-random-string
+ACCESS_TOKEN_EXPIRE_MINUTES=10080
+COOKIE_SECURE=false
+CORS_ORIGINS=http://localhost:3000
+STORAGE_ROOT=./storage/uploads
+MAX_UPLOAD_SIZE_MB=25
+EXTRACTION_INLINE=false
+ML_MODEL_DIR=./data/models
+```
+
+---
+
+## 9. Dependency
+
+### Backend (`requirements.txt`, rentang minimum terverifikasi di PyPI)
+```
+fastapi>=0.165,<1.0
+uvicorn[standard]>=0.56,<1.0
+pydantic>=2.14,<3.0
+pydantic-settings>=2.0,<3.0
+email-validator>=2.0,<3.0
+sqlalchemy>=2.1,<2.2
+alembic>=1.20,<2.0
+python-multipart>=0.0.34,<1.0
+PyJWT>=2.15,<3.0
+bcrypt>=5.1,<6.0
+pymupdf>=2.2,<3.0
+python-docx>=1.2,<2.0
+python-pptx>=1.0,<2.0
+openpyxl>=3.1,<4.0
+scikit-learn>=1.9,<2.0
+joblib>=1.4,<2.0
+pytest>=9.2,<10.0
+httpx>=0.29,<1.0
+```
+
+### Frontend
+`next@16`, `react@19`, `typescript`, `tailwindcss@4`, `lucide-react`, `clsx`, `tailwind-merge`, ditambah primitif Radix via shadcn/ui (`sonner` untuk toast). Tidak ada state library global; React context + fetch hooks.
+
+---
+
+## 10. Strategi Testing
+
+- `pytest` + `fastapi.testclient.TestClient`; database SQLite file sementara per test module (bukan `:memory:` agar FK/FTS/trigger realistis); dependency override `get_db`.
+- Storage diarahkan ke `tmp_path`; generator fixture dokumen memakai PyMuPDF/python-docx/python-pptx/openpyxl (bukan file biner di repo).
+- `EXTRACTION_INLINE=true` pada test agar ekstraksi deterministik.
+- Cakupan minimum (plan.md §15): auth, isolasi user, semester, course, folder hierarchy + siklus, upload, download, delete, duplikat, ekstraksi, rule-based, approval klasifikasi, sanitasi filename, search, summary, flashcard.
+- Frontend: `npm run build` + `npm run lint` wajib lolos tiap fase; verifikasi UI manual terstruktur (checklist) sampai ada kebutuhan test komponen.
+- Setiap klaim selesai harus disertai output test nyata.
+
+---
+
+## 11. Limitasi yang Didokumentasikan
+1. OCR PDF/gambar hasil scan tidak diimplementasikan.
+2. Preview DOCX/PPTX hanya download.
+3. Penyimpanan lokal tidak cocok untuk hosting dengan filesystem ephemeral (Railway/Render tanpa volume).
+4. Rule engine bergantung pada kamus keyword; kualitas menurun di luar domain contoh.
+5. ML dengan dataset seed kecil bukan tolok ukur produksi; metrik ditampilkan apa adanya.
+6. SQLite + FTS5 cukup untuk skala tugas kuliah, bukan multi-user konkuren tinggi.
+7. Pencarian siswa/partial word dibatasi tokenisasi FTS5 (prefix query didukung via `*`).
