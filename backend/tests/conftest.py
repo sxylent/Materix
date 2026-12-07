@@ -11,7 +11,27 @@ os.environ.setdefault("SECRET_KEY", "test-secret-key-not-for-production")
 import pytest
 from fastapi.testclient import TestClient
 
+from app.core.database import SessionLocal, engine
 from app.main import app
+from app.models import Base
+
+
+@pytest.fixture(autouse=True)
+def _schema():
+    Base.metadata.create_all(bind=engine)
+    yield
+    with engine.begin() as connection:
+        for table in reversed(Base.metadata.sorted_tables):
+            connection.execute(table.delete())
+
+
+@pytest.fixture()
+def db_session():
+    session = SessionLocal()
+    try:
+        yield session
+    finally:
+        session.close()
 
 
 @pytest.fixture()
