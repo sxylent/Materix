@@ -9,6 +9,8 @@ from app.models.base import Base, TimestampMixin
 
 if TYPE_CHECKING:
     from app.models.course import Course
+    from app.models.file import File
+    from app.models.folder import Folder
     from app.models.semester import Semester
 
 
@@ -26,5 +28,11 @@ class User(TimestampMixin, Base):
         back_populates="user", cascade="all, delete-orphan"
     )
     courses: Mapped[list[Course]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    folders: Mapped[list[Folder]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    files: Mapped[list[File]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )

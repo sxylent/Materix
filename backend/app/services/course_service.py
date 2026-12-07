@@ -1,8 +1,8 @@
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
-from app.models import Course, Semester
+from app.models import Course, File, Semester
 from app.schemas.course import (
     CourseCreate,
     CourseListResponse,
@@ -11,12 +11,23 @@ from app.schemas.course import (
 )
 
 
-def _to_response(course: Course) -> CourseResponse:
+def _file_stats(db: Session, course_id: int) -> tuple[int, int]:
+    count, size = db.execute(
+        select(
+            func.count(File.id),
+            func.coalesce(func.sum(File.file_size), 0),
+        ).where(File.course_id == course_id)
+    ).one()
+    return int(count or 0), int(size or 0)
+
+
+def _to_response(db: Session, course: Course) -> CourseResponse:
+    file_count, storage_bytes = _file_stats(db, course.id)
     return CourseResponse.model_validate(course).model_copy(
         update={
             "semester_name": course.semester.name,
-            "file_count": 0,
-            "storage_bytes": 0,
+            "file_count": file_count,
+            "storage_bytes": storage_bytes,
         }
     )
 
@@ -89,7 +100,7 @@ def list_courses(
     ).all()
 
     return CourseListResponse(
-        items=[_to_response(course) for course in courses],
+        items=[_to_response(db, course) for course in courses],
         total=total,
         page=page,
         page_size=page_size,
@@ -106,7 +117,7 @@ def create_course(
     db.add(course)
     db.commit()
     db.refresh(course)
-    return _to_response(course)
+    return _to_response(db, course)
 
 
 def update_course(
@@ -130,10 +141,28 @@ def update_course(
 
     db.commit()
     db.refresh(course)
-    return _to_response(course)
+    return _to_response(db, course)
 
 
-def delete_course(db: Session, user_id: int, course_id: int) -> None:
+def delete_course(
+    db: Session, user_id: int, course_id: int, keep_files: bool = False
+) -> None:
     course = get_course(db, user_id, course_id)
+    file_count, _ = _file_stats(db, course.id)
+    if file_count > 0 and not keep_files:
+        raise AppError(
+            409,
+            "course_not_empty",
+            "Mata kuliah masih memiliki berkas. Pilih untuk mempertahankan berkas atau hapus terlebih dahulu.",
+            {"file_count": file_count},
+        )
+
+    if keep_files and file_count > 0:
+        db.execute(
+            update(File)
+            .where(File.course_id == course.id)
+            .values(course_id=None, folder_id=None)
+        )
+
     db.delete(course)
     db.commit()

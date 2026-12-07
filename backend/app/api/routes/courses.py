@@ -45,7 +45,7 @@ def get_course(
     db: Session = Depends(get_db),
 ) -> CourseResponse:
     course = course_service.get_course(db, user.id, course_id)
-    return course_service._to_response(course)
+    return course_service._to_response(db, course)
 
 
 @router.patch("/{course_id}", response_model=CourseResponse)
@@ -61,8 +61,9 @@ def update_course(
 @router.delete("/{course_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_course(
     course_id: int,
+    keep_files: bool = False,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> Response:
-    course_service.delete_course(db, user.id, course_id)
+    course_service.delete_course(db, user.id, course_id, keep_files=keep_files)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
