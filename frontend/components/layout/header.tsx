@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Search, Vault } from "lucide-react";
+import { ChevronDown, LogOut, Menu, Search, Settings, UserRound, Vault } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -16,10 +16,21 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useAuth } from "@/hooks/use-auth";
 
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { user, loading, logout } = useAuth();
   const title = pageTitleFor(pathname);
 
   return (
@@ -65,9 +76,63 @@ export function Header() {
         <span className="sr-only sm:hidden">Cari dokumen</span>
       </Link>
 
-      <span className="hidden rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-medium text-zinc-600 md:inline">
-        v0.1.0
-      </span>
+      {loading ? (
+        <Skeleton className="size-9 rounded-full" />
+      ) : user ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              className="h-9 gap-2 px-2 text-sm"
+              aria-label="Menu akun"
+            >
+              <span className="flex size-8 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700">
+                {user.name.slice(0, 1).toUpperCase()}
+              </span>
+              <span className="hidden max-w-32 truncate font-medium text-zinc-700 md:inline">
+                {user.name}
+              </span>
+              <ChevronDown className="size-4 text-zinc-400" aria-hidden />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuLabel className="normal-case">
+              <span className="block truncate text-sm font-medium text-zinc-900">
+                {user.name}
+              </span>
+              <span className="block truncate text-xs font-normal text-zinc-500">
+                {user.email}
+              </span>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/settings">
+                <UserRound className="size-4" aria-hidden />
+                Profil
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/settings">
+                <Settings className="size-4" aria-hidden />
+                Pengaturan
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onSelect={() => {
+                void logout();
+              }}
+            >
+              <LogOut className="size-4" aria-hidden />
+              Keluar
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        <Button asChild variant="secondary" size="sm">
+          <Link href="/login">Masuk</Link>
+        </Button>
+      )}
     </header>
   );
 }

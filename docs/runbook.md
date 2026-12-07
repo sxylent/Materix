@@ -85,7 +85,7 @@ Remove-Item data\app.db -Force -ErrorAction SilentlyContinue
 .venv\Scripts\alembic upgrade head
 ```
 
-Menghapus database tidak menghapus file di `storage/uploads/`; bersihkan manual bila perlu.
+Menghapus database akan menghapus akun, semester, dan mata kuliah. File di `storage/uploads/` tidak ikut terhapus; bersihkan manual bila perlu.
 
 ## 7. Troubleshooting
 

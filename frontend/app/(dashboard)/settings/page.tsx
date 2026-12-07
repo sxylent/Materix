@@ -1,5 +1,6 @@
 import { Info, ShieldCheck, UserRound } from "lucide-react";
 
+import { PasswordForm, ProfileForm } from "@/components/settings/account-forms";
 import { BackendCheck } from "@/components/system/backend-check";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,7 +11,7 @@ export default function SettingsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Pengaturan"
-        description="Kelola profil, preferensi pemrosesan, dan periksa koneksi layanan lokal."
+        description="Kelola profil, keamanan akun, dan periksa koneksi layanan lokal."
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -21,14 +22,8 @@ export default function SettingsPage() {
             </span>
             <CardTitle className="pt-2">Profil</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2">
-            <p className="text-sm leading-relaxed text-zinc-500">
-              Pengelolaan nama, email, dan kata sandi akan tersedia setelah
-              autentikasi diaktifkan pada tahap berikutnya.
-            </p>
-            <p className="text-xs text-zinc-400">
-              Belum ada akun yang masuk pada versi ini.
-            </p>
+          <CardContent>
+            <ProfileForm />
           </CardContent>
         </Card>
 
@@ -37,18 +32,14 @@ export default function SettingsPage() {
             <span className="flex size-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
               <ShieldCheck className="size-4.5" aria-hidden />
             </span>
-            <CardTitle className="pt-2">Pemrosesan lokal</CardTitle>
+            <CardTitle className="pt-2">Keamanan akun</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3">
-            <p className="text-sm leading-relaxed text-zinc-500">
-              Ekstraksi teks, klasifikasi, ringkasan, dan flashcard berjalan di
-              mesin ini. Tidak ada dokumen yang dikirim ke layanan AI berbayar.
-            </p>
-            <Badge variant="success">Tanpa API eksternal</Badge>
+          <CardContent>
+            <PasswordForm />
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-2">
+        <Card>
           <CardHeader className="pb-2">
             <CardTitle>Status layanan</CardTitle>
             <p className="text-sm text-zinc-500">
@@ -57,6 +48,19 @@ export default function SettingsPage() {
           </CardHeader>
           <CardContent>
             <BackendCheck />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle>Pemrosesan lokal</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <p className="text-sm leading-relaxed text-zinc-500">
+              Ekstraksi teks, klasifikasi, ringkasan, dan flashcard berjalan di
+              mesin ini. Tidak ada dokumen yang dikirim ke layanan AI berbayar.
+            </p>
+            <Badge variant="success">Tanpa API eksternal</Badge>
           </CardContent>
         </Card>
       </div>

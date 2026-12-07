@@ -13,7 +13,11 @@ Seluruh pemrosesan berjalan lokal tanpa API AI berbayar.
 
 ## Status
 
-Pengembangan bertahap. Tahap yang sudah berjalan: **Phase 1 — Project Foundation**.
+Pengembangan bertahap. Tahap yang sudah berjalan:
+
+- **Phase 1 — Project Foundation**
+- **Phase 2 — UI Foundation**
+- **Phase 3 — Authentication, Semesters, Courses**
 
 Dokumen perencanaan:
 
@@ -64,7 +68,11 @@ Copy-Item .env.local.example .env.local
 npm run dev
 ```
 
-Buka http://localhost:3000. Halaman awal menampilkan status koneksi backend dari server dan dari browser.
+Buka http://localhost:3000. Halaman awal mengarah ke dashboard; bila belum memiliki sesi, Anda akan diarahkan ke halaman masuk.
+
+## Akun Pertama
+
+Belum ada akun bawaan. Buka http://localhost:3000/register, isi nama, email, dan kata sandi minimal 8 karakter. Setelah mendaftar, Anda akan langsung masuk ke dashboard dan dapat membuat semester serta mata kuliah.
 
 ## URL Pengembangan
 
