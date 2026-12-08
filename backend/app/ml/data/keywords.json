@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "courses": [
+    {
+      "name": "Kalkulus",
+      "aliases": ["kalkulus", "calculus"],
+      "keywords": {
+        "integral": 2.0,
+        "turunan": 2.0,
+        "limit": 1.5,
+        "diferensial": 1.5,
+        "fungsi": 1.0,
+        "kontinuitas": 1.5,
+        "parsial": 1.5,
+        "substitusi": 1.5,
+        "luas daerah": 1.0,
+        "antiturunan": 1.5
+      }
+    },
+    {
+      "name": "Kimia Dasar",
+      "aliases": ["kimia", "chemistry"],
+      "keywords": {
+        "atom": 2.0,
+        "elektron": 1.5,
+        "proton": 1.5,
+        "neutron": 1.5,
+        "ikatan kimia": 2.0,
+        "molekul": 2.0,
+        "konfigurasi elektron": 2.0,
+        "periodik": 1.5,
+        "senyawa": 1.5,
+        "reaksi": 1.0
+      }
+    },
+    {
+      "name": "Sistem Digital",
+      "aliases": ["sistem digital", "digital system"],
+      "keywords": {
+        "boolean": 2.0,
+        "gerbang logika": 2.0,
+        "flip flop": 2.0,
+        "register": 1.5,
+        "counter": 1.5,
+        "sistem biner": 2.0,
+        "biner": 1.5,
+        "logika": 1.0,
+        "multiplexer": 1.5,
+        "karnaugh": 2.0
+      }
+    },
+    {
+      "name": "Fisika Dasar",
+      "aliases": ["fisika", "physics"],
+      "keywords": {
+        "gaya": 2.0,
+        "energi": 2.0,
+        "momentum": 1.5,
+        "gerak": 1.5,
+        "percepatan": 1.5,
+        "hukum newton": 2.0,
+        "gravitasi": 1.5,
+        "usaha": 1.0,
+        "getaran": 1.5,
+        "gelombang": 1.5
+      }
+    },
+    {
+      "name": "Pemrograman",
+      "aliases": ["pemrograman", "programming", "algoritma"],
+      "keywords": {
+        "algoritma": 2.0,
+        "variabel": 1.5,
+        "array": 1.5,
+        "loop": 1.5,
+        "python": 2.0,
+        "java": 1.5,
+        "fungsi": 1.0,
+        "kelas": 1.0,
+        "objek": 1.0,
+        "rekursi": 1.5,
+        "debugging": 1.5
+      }
+    },
+    {
+      "name": "Basis Data",
+      "aliases": ["basis data", "database", "dbms"],
+      "keywords": {
+        "sql": 2.0,
+        "tabel": 1.5,
+        "query": 1.5,
+        "normalisasi": 2.0,
+        "relasi": 1.5,
+        "primary key": 2.0,
+        "foreign key": 2.0,
+        "erd": 2.0,
+        "indeks": 1.0,
+        "transaksi": 1.0
+      }
+    }
+  ]
+}

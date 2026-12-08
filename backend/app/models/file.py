@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.models.base import Base, utcnow
 
 if TYPE_CHECKING:
+    from app.models.classification import ClassificationResult
     from app.models.course import Course
     from app.models.extraction import DocumentExtraction
     from app.models.folder import Folder
@@ -63,6 +64,10 @@ class File(Base):
         cascade="all, delete-orphan",
         uselist=False,
         lazy="selectin",
+    )
+    classifications: Mapped[list[ClassificationResult]] = relationship(
+        back_populates="file",
+        cascade="all, delete-orphan",
     )
 
     @property
