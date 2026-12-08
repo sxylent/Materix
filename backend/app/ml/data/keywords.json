@@ -5,6 +5,7 @@
       "name": "Kalkulus",
       "aliases": ["kalkulus", "calculus"],
       "keywords": {
+        "Kalkulus": 2.0,
         "integral": 2.0,
         "turunan": 2.0,
         "limit": 1.5,
@@ -18,27 +19,17 @@
       }
     },
     {
-      "name": "Kimia Dasar",
-      "aliases": ["kimia", "chemistry"],
-      "keywords": {
-        "atom": 2.0,
-        "elektron": 1.5,
-        "proton": 1.5,
-        "neutron": 1.5,
-        "ikatan kimia": 2.0,
-        "molekul": 2.0,
-        "konfigurasi elektron": 2.0,
-        "periodik": 1.5,
-        "senyawa": 1.5,
-        "reaksi": 1.0
-      }
-    },
-    {
       "name": "Sistem Digital",
       "aliases": ["sistem digital", "digital system"],
       "keywords": {
+        "Sistem Digital": 2.0,
         "boolean": 2.0,
         "gerbang logika": 2.0,
+        "logic gate": 2.0,
+        "aljabar boolean": 2.0,
+        "boolean algebra": 2.0,
+        "tabel kebenaran": 2.0,
+        "truth table": 2.0,
         "flip flop": 2.0,
         "register": 1.5,
         "counter": 1.5,
@@ -46,31 +37,23 @@
         "biner": 1.5,
         "logika": 1.0,
         "multiplexer": 1.5,
-        "karnaugh": 2.0
+        "karnaugh": 2.0,
+        "half adder": 2.0,
+        "full adder": 2.0
       }
     },
     {
-      "name": "Fisika Dasar",
-      "aliases": ["fisika", "physics"],
-      "keywords": {
-        "gaya": 2.0,
-        "energi": 2.0,
-        "momentum": 1.5,
-        "gerak": 1.5,
-        "percepatan": 1.5,
-        "hukum newton": 2.0,
-        "gravitasi": 1.5,
-        "usaha": 1.0,
-        "getaran": 1.5,
-        "gelombang": 1.5
-      }
-    },
-    {
-      "name": "Pemrograman",
+      "name": "Algoritma Pemrograman",
       "aliases": ["pemrograman", "programming", "algoritma"],
       "keywords": {
+        "Algoritma Pemrograman": 2.0,
+        "module": 2.0,
+        "NumPy": 2.0,
         "algoritma": 2.0,
         "variabel": 1.5,
+        "perulangan": 2.0,
+        "percabangan": 2.0,
+        "init": 1.5,
         "array": 1.5,
         "loop": 1.5,
         "python": 2.0,
@@ -79,14 +62,89 @@
         "kelas": 1.0,
         "objek": 1.0,
         "rekursi": 1.5,
+        "string": 1.0,
+        "syntax": 1.0,
         "debugging": 1.5
       }
     },
     {
-      "name": "Basis Data",
-      "aliases": ["basis data", "database", "dbms"],
+      "name": "Sistem Operasi",
+      "aliases": ["sistem operasi", "operating system", "OS", "SO"],
       "keywords": {
+        "sistem operasi": 2.0,
+        "operating system": 2.0,
+        "kernel": 2.0,
+        "proses": 1.5,
+        "process": 1.5,
+        "thread": 2.0,
+        "multithreading": 2.0,
+        "scheduling": 2.0,
+        "cpu scheduling": 2.0,
+        "deadlock": 2.0,
+        "semaphore": 2.0,
+        "mutex": 2.0,
+        "virtual memory": 2.0,
+        "memori virtual": 2.0,
+        "paging": 2.0,
+        "segmentation": 1.5,
+        "file system": 2.0,
+        "sistem berkas": 2.0,
+        "system call": 2.0,
+        "context switch": 2.0,
+        "interrupt": 1.5,
+        "manajemen memori": 1.5,
+        "manajemen proses": 2.0,
+        "command line": 1.0,
+        "shell": 1.5
+      }
+    },
+    {
+      "name": "Bahasa Inggris",
+      "aliases": [
+        "bahasa inggris",
+        "english",
+        "english language",
+        "english for academic purposes",
+        "BI"],
+      "keywords": {
+        "grammar": 2.0,
+        "vocabulary": 2.0,
+        "tenses": 2.0,
+        "present tense": 1.5,
+        "past tense": 1.5,
+        "future tense": 1.5,
+        "reading comprehension": 2.0,
+        "listening comprehension": 2.0,
+        "speaking": 1.5,
+        "writing": 1.5,
+        "pronunciation": 1.5,
+        "essay": 1.5,
+        "paragraph": 1.0,
+        "sentence structure": 2.0,
+        "subject verb agreement": 2.0,
+        "passive voice": 2.0,
+        "active voice": 1.5,
+        "reported speech": 2.0,
+        "preposition": 1.5,
+        "conjunction": 1.5,
+        "noun": 1.0,
+        "verb": 1.0,
+        "adjective": 1.0,
+        "adverb": 1.0,
+        "academic writing": 2.0,
+        "toefl": 1.5
+    }
+  },
+    {
+      "name": "Arsitektur dan Organisasi Komputer",
+      "aliases": ["arsitektur dan organisasi komputer", "arsitektur komputer", "organisasi komputer", "ARSIKOM"],
+      "keywords": {
+        "arsitektur komputer": 2.0,
+        "organisasi komputer": 2.0,
+        "computer architecture": 2.0,
+        "computer organization": 2.0,
         "sql": 2.0,
+        "CPU": 2.0,
         "tabel": 1.5,
         "query": 1.5,
         "normalisasi": 2.0,
@@ -95,7 +153,12 @@
         "foreign key": 2.0,
         "erd": 2.0,
         "indeks": 1.0,
-        "transaksi": 1.0
+        "transaksi": 1.0,
+        "cache memory": 2.0,
+        "bus data": 1.5,
+        "direct memory access": 2.0,
+        "assembly": 1.5,
+        "central processing unit": 2.0
       }
     }
   ]

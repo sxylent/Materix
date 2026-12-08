@@ -1,6 +1,6 @@
-
 {
   "$schema": "https://opencode.ai/config.json",
+  "plugins": ["opencode-snip@latest"],
   "mcp": {
     "servers": {
       "context7": {
