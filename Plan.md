@@ -159,7 +159,6 @@ Frontend modules:
 - Classification Review.
 - Search.
 - Assignment Tracker.
-- Study Assistant.
 - Settings.
 
 ## 3.2 Backend Layer
@@ -192,8 +191,6 @@ SQLite stores:
 - Classification results.
 - Tags.
 - Assignments.
-- Summaries.
-- Flashcards.
 
 ## 3.4 Storage Layer
 
@@ -585,8 +582,7 @@ Include:
 4. Upload Center.
 5. Smart Organizer.
 6. Assignments.
-7. Study Assistant.
-8. Settings.
+7. Settings.
 
 ## 6.2 Dashboard
 
@@ -941,62 +937,7 @@ For initial implementation, exact hash matching is sufficient.
 
 Perceptual similarity detection can be an optional future feature.
 
-# 11. STUDY ASSISTANT
-
-Build additional academic productivity features.
-
-All initial implementations must operate locally.
-
-## 11.1 AI Document Summary
-
-Implement extractive text summarization.
-
-Possible approaches:
-- TF-IDF sentence ranking.
-- TextRank.
-- Frequency-based sentence extraction.
-
-Requirements:
-- Work with extracted document text.
-- Generate a concise summary.
-- Allow users to adjust summary length.
-- Save generated summaries.
-- Allow users to regenerate summaries.
-- Clearly distinguish extractive summaries from LLM-generated summaries.
-
-Do not use external LLM APIs.
-
-## 11.2 AI Flashcard Generator
-
-Implement a basic flashcard generator.
-
-Use heuristic text extraction to identify:
-- Terms.
-- Definitions.
-- Important concepts.
-- Question-answer patterns.
-
-Example:
-
-Question:
-What is an integral?
-
-Answer:
-An integral is a mathematical operation used to calculate antiderivatives and accumulated quantities.
-
-This is an illustrative example, not a guarantee of generated quality.
-
-Requirements:
-- Generate flashcards from selected documents.
-- Let users edit questions and answers.
-- Let users delete flashcards.
-- Let users add cards manually.
-- Organize flashcards into sets.
-- Associate sets with courses and source documents.
-
-Clearly state that generated cards should be reviewed.
-
-## 11.3 Assignment Tracker
+# 11. ASSIGNMENT TRACKER
 
 Users can:
 - Create assignments.
@@ -1083,13 +1024,6 @@ POST /api/assignments
 GET /api/assignments/{id}
 PATCH /api/assignments/{id}
 DELETE /api/assignments/{id}
-
-## Study Assistant
-POST /api/study/summaries
-GET /api/files/{id}/summary
-POST /api/study/flashcards/generate
-GET /api/study/flashcard-sets
-POST /api/study/flashcard-sets
 
 The list is a proposed API design. You may add endpoints when required, but keep them consistent and RESTful.
 
@@ -1263,20 +1197,29 @@ Acceptance criteria:
 - Results are limited to the authenticated user.
 - PDF preview works without exposing storage paths.
 
-## PHASE 8: STUDY ASSISTANT
+## PHASE 8: ASSIGNMENT TRACKER
 
 Build:
-- Extractive document summary.
-- Flashcard generation.
-- Flashcard editing.
-- Flashcard set management.
-- Assignment tracker.
+- Create assignments.
+- Edit assignments.
+- Delete assignments.
+- Assign assignments to courses.
+- Set deadlines.
+- Set priorities.
+- Track completion status.
+- Attach existing documents.
 
-Acceptance criteria:
-- Summary can be generated locally.
-- Flashcards can be generated from extracted text.
-- Users can edit generated content.
-- Assignment status and deadlines persist in the database.
+Statuses:
+- Not Started.
+- In Progress.
+- Completed.
+
+Provide:
+- Assignment list.
+- Upcoming deadlines.
+- Overdue assignments.
+- Course filters.
+- Status filters.
 
 ## PHASE 9: ADVANCED CLASSIFICATION
 
@@ -1331,8 +1274,6 @@ At minimum, test:
 - Classification approval.
 - Filename sanitization.
 - Search.
-- Summary generation.
-- Flashcard generation.
 
 Do not declare a feature complete just because its UI exists.
 
@@ -1409,11 +1350,9 @@ The final application should allow a student to:
 11. Search documents by filename and document content.
 12. Preview PDF documents.
 13. Detect exact duplicate documents.
-14. Generate basic local document summaries.
-15. Generate and edit flashcards.
-16. Manage assignments and deadlines.
-17. Manage tags and document metadata.
-18. Access all of these features through a clean and intuitive web interface.
+14. Manage assignments and deadlines.
+15. Manage tags and document metadata.
+16. Access all of these features through a clean and intuitive web interface.
 
 The final product must be a functional academic document management application, not merely a frontend demonstration.
 

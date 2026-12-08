@@ -160,6 +160,30 @@
         "assembly": 1.5,
         "central processing unit": 2.0
       }
+    },
+    {
+      "name": "Kimia Dasar",
+      "aliases": ["kimia dasar", "kimia", "chemistry", "general chemistry"],
+      "keywords": {
+        "Kimia Dasar": 2.0,
+        "atom": 2.0,
+        "elektron": 2.0,
+        "proton": 1.5,
+        "neutron": 1.5,
+        "ikon kimia": 2.0,
+        "ikatan kimia": 2.0,
+        "molekul": 1.5,
+        "konfigurasi elektron": 1.5,
+        "tabel periodik": 1.5,
+        "reaksi kimia": 1.5,
+        "stoikiometri": 1.5,
+        "molaritas": 1.0,
+        "asam basa": 1.5,
+        "oksidasi reduksi": 1.5,
+        "termokimia": 1.0,
+        "laju reaksi": 1.0,
+        "kesetimbangan kimia": 1.5
+      }
     }
   ]
 }
