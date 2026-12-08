@@ -86,11 +86,22 @@ Lalu restart uvicorn. Ekstraksi dapat diulang dari UI (**Detail & ekstraksi → 
 
 Angka **skor sinyal** bukan probabilitas. Untuk menguji cepat alur ini tanpa UI, jalankan skrip smoke Phase 6 di `%TEMP%\opencode\smoke_phase6.py` terhadap server dengan `EXTRACTION_INLINE=true`.
 
+### Pencarian dan pratinjau
+
+1. Pastikan berkas target sudah **Terekstrak** agar isinya ikut terindeks.
+2. Buka **Pencarian** dari header, ketik kata kunci (contoh: `integral parsial`). Hasil menampilkan cuplikan isi dan filter mata kuliah/jenis/tanggal/urutan.
+3. Tekan **Pratinjau** pada PDF/gambar untuk membuka modal; gunakan **Sebelumnya/Berikutnya** untuk berpindah hasil, **Unduh** untuk menyimpan, atau **Tab baru** untuk membuka berkas langsung.
+4. Format lain tidak menampilkan pratinjau palsu; tombol **Unduh** tetap tersedia.
+
+Indeks full-text dibuat oleh migrasi `0006_full_text_search`. Bila database lama belum punya tabel `file_search` atau trigger, jalankan `.venv\Scripts\alembic upgrade head`. Untuk memastikan indeks konsisten setelah perubahan manual, buka database dan jalankan ulang migrasi tidak diperlukan — trigger yang ada sudah menjaga sinkronisasi; `ensure_search_index`/`rebuild_search_index` tersedia di `app/core/search_index.py` bila perlu membangun ulang.
+
+Skrip smoke Phase 7: `%TEMP%\opencode\smoke_phase7.py` (jalankan dengan `SMOKE_BASE` ke server khusus port lain dan `EXTRACTION_INLINE=true`).
+
 ## 5. Lokasi data dan artefak
 
 | Path | Isi |
 |---|---|
-| `backend/data/app.db` | Database SQLite (dibuat oleh Alembic) |
+| `backend/data/app.db` | Database SQLite (dibuat oleh Alembic, termasuk indeks FTS `file_search`) |
 | `backend/storage/uploads/` | File fisik bernama UUID per user |
 | `backend/storage/uploads/trash/` | File yang dihapus dari aplikasi (pembersihan manual) |
 | `backend/data/models/` | Model ML terlatih (fase lanjutan) |

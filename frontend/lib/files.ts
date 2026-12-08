@@ -28,7 +28,9 @@ export function folderPath(folders: Folder[], folderId: number | null): string {
   return parts.length > 0 ? parts.join(" / ") : "Tanpa folder";
 }
 
-export async function downloadFile(file: FileItem): Promise<void> {
+export async function downloadFile(
+  file: Pick<FileItem, "id" | "display_filename">,
+): Promise<void> {
   const blob = await apiDownload(`/api/files/${file.id}/download`);
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
@@ -38,6 +40,19 @@ export async function downloadFile(file: FileItem): Promise<void> {
   anchor.click();
   anchor.remove();
   URL.revokeObjectURL(url);
+}
+
+const PREVIEWABLE_EXTENSIONS = new Set([
+  "pdf",
+  "png",
+  "jpg",
+  "jpeg",
+  "gif",
+  "webp",
+]);
+
+export function isPreviewable(extension: string): boolean {
+  return PREVIEWABLE_EXTENSIONS.has(extension.toLowerCase());
 }
 
 export const FILE_TYPE_OPTIONS = [

@@ -4,7 +4,7 @@
 
 **Spesifikasi sumber:** `plan.md` (root project)
 **Tanggal keputusan:** 2026-12-07
-**Status:** disetujui untuk direncanakan; implementasi menunggu approval Phase 1
+**Status:** implementasi berjalan sampai Phase 7 (pencarian full-text + viewer)
 
 ---
 
@@ -117,10 +117,11 @@ D:\Project-Matkul\                     # root repo = "campusvault"
 │   │   ├── layout/ (sidebar, header, mobile-nav, user-menu)
 │   │   ├── dashboard/ (stat-card, recent-files, deadline-list, course-overview)
 │   │   ├── courses/ (course-card, course-dialog, semester-section)
-│   │   ├── files/ (file-table, file-row-actions, move-dialog, folder-tree,
-│   │   │           rename-dialog, tag-input, file-preview)
+│   │   ├── files/ (file-table, file-detail-dialog, file-preview-dialog,
+│   │   │           move-file-dialog, folder-tree, rename-dialog,
+│   │   │           extraction-badge, tag-input)
 │   │   ├── upload/ (dropzone, upload-queue, duplicate-dialog, upload-result)
-│   │   ├── search/ (search-input, filter-bar, result-card, snippet)
+│   │   ├── search/ (search-input, search-result-card)
 │   │   ├── assignments/ (assignment-list, assignment-dialog, status-badge)
 │   │   ├── study/ (summary-panel, flashcard-set-list, flashcard-editor, study-mode)
 │   │   ├── settings/ (profile-form, password-form, storage-panel, ml-panel)
@@ -142,7 +143,8 @@ D:\Project-Matkul\                     # root repo = "campusvault"
 │   │   ├── api/routes/ (health, auth, semesters, courses, folders, files,
 │   │   │                classification, search, tags, assignments, study,
 │   │   │                dashboard, ml)
-│   │   ├── core/ (config.py, database.py, security.py, deps.py, errors.py)
+│   │   ├── core/ (config.py, database.py, security.py, deps.py, errors.py,
+│   │   │          search_index.py)
 │   │   ├── models/ (base.py, user.py, semester.py, course.py, folder.py,
 │   │   │            file.py, extraction.py, classification.py, tag.py,
 │   │   │            assignment.py, summary.py, flashcard.py, activity.py)
@@ -198,7 +200,8 @@ users
  │        └─1:N─ flashcards
  └─1:N─ activity_logs
 
-files ══(rowid)══► document_fts (virtual FTS5: file_id UNINDEXED, filename, content)
+files ══(rowid)══► file_search (virtual FTS5: display_filename, original_filename,
+                              course_name, topic, document_type, extracted_text)
 ```
 
 ### 4.1 Detail kolom & aturan
@@ -226,15 +229,26 @@ Semua tabel memakai `id INTEGER PK`, `created_at`/`updated_at` (UTC, default `no
 ### 4.2 FTS5
 
 ```sql
-CREATE VIRTUAL TABLE document_fts USING fts5(
-  file_id UNINDEXED,
-  filename,
-  content,
+CREATE VIRTUAL TABLE file_search USING fts5(
+  display_filename,
+  original_filename,
+  course_name,
+  topic,
+  document_type,
+  extracted_text,
   tokenize = 'unicode61 remove_diacritics 2'
 );
 ```
 
-Disinkronkan lewat trigger SQLite pada `files` (insert/update/delete) dan `document_extractions` (insert/update). Query pencarian memakai `MATCH` + `snippet()` + `bm25()`. Bila build SQLite tanpa FTS5, `search_service` otomatis memakai fallback `INSTR(lower(...))` dengan snippet manual. Semua query tetap di-join ke `files.user_id`.
+`rowid` selalu sama dengan `files.id`, sehingga hasil pencarian bisa di-join langsung tanpa kolom duplikat. Tabel ini **derived**: DDL dan trigger berada di `backend/app/core/search_index.py`, dipakai oleh migrasi `0006_full_text_search` dan oleh fixture test (test membuat skema lewat `Base.metadata.create_all`, bukan Alembic).
+
+Trigger menjaga sinkronisasi:
+- `files` insert/update/delete → insert/rebuild/hapus baris FTS;
+- `document_extractions` insert/update/delete → perbarui `extracted_text`;
+- `classification_results` insert/update/delete → perbarui `topic` dari rekomendasi terbaru;
+- `courses` update `course_name` → perbarui `course_name` untuk berkas milik mata kuliah itu.
+
+Query memakai `MATCH` + `snippet()` + `bm25()` dengan bobot kolom (nama tampil > nama asli > mata kuliah > topik > jenis > isi). Input pengguna dinormalisasi menjadi token, dibatasi 12 token, dan di-escape sebagai prefix query (`"token"*`). Bila FTS5 tidak tersedia (atau tabel hilang), `search_service` memakai fallback `LIKE` pada gabungan kolom yang sama dengan snippet manual; respons menandai `engine: "like"`. Semua query selalu difilter `files.user_id`.
 
 ### 4.3 Aturan hapus
 - Hapus file: hapus record (cascade extraction/classification/summary/tags/assignment link/FTS) **dan** file fisik; kegagalan hapus fisik dicatat log server, tidak menggagalkan respons jika record sudah dihapus (atau sebaliknya: hapus fisik dulu lalu DB — diputuskan: pindahkan file fisik ke `storage/trash` saat delete, lalu hapus record; pembersihan trash oleh script).
@@ -351,9 +365,9 @@ Gabungan pola nama berkas (nama dinormalisasi lebih dulu), ekstensi, dan kata ku
 - **Auth**: `AuthProvider` memanggil `/auth/me` sekali; `(dashboard)/layout` redirect ke `/login` bila 401; halaman auth redirect ke `/dashboard` bila sudah login. Loading skeleton, tanpa render data palsu.
 - **API client**: `apiFetch<T>(path, init)` dengan `credentials: "include"`, parsing error terstruktur → `ApiError(code, message, details)`, toast pesan Indonesia.
 - **Upload**: `XMLHttpRequest` untuk progress; antrean per file dengan status `menunggu|mengunggah|duplikat|berhasil|gagal`; konfirmasi duplikat "Tetap unggah" mengirim ulang dengan `force=true`.
-- **Pencarian**: debounce 300 ms, filter di URL query, snippet dengan highlight.
+- **Pencarian**: debounce 300 ms, filter mata kuliah/jenis/tanggal, urutan dan pagination; cuplikan isi dengan highlight; indikator bila mode cadangan (`like`) aktif.
 - **Tabel file**: sorting, filter, aksi rename/move/delete/tag/preview; empty state kontekstual.
-- **Preview**: modal PDF via `<iframe src="/api/files/{id}/preview">` (cookie ikut terkirim karena same-site), gambar via `<img>`; DOCX/PPTX menampilkan info "preview belum didukung — unduh file".
+- **Preview**: modal dengan PDF di `<iframe>` dan gambar di `<img>`, keduanya memakai URL absolut `${NEXT_PUBLIC_API_URL}/api/files/{id}/preview` (cookie ikut karena `SameSite=Lax`; header `Cross-Origin-Resource-Policy: same-site` mengizinkan localhost:3000 → localhost:8000). Panel metadata, unduh, dan navigasi sebelumnya/berikutnya. DOCX/PPTX/XLSX/TXT/MD menampilkan info "pratinjau belum didukung — unduh berkas".
 - **Desain**: light theme, sidebar kiri, header, konten maks 1280 px, token warna netral + aksen indigo, radius 12 px, Lucide 18–20 px, tanpa gradien/dekorasi berlebih. Teks UI Indonesia; label status mengikuti peta kode→Indonesia.
 
 ---

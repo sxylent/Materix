@@ -21,6 +21,7 @@ Pengembangan bertahap. Tahap yang sudah berjalan:
 - **Phase 4 — File & Folder Management**
 - **Phase 5 — Document Processing**
 - **Phase 6 — Smart Classification**
+- **Phase 7 — Global Search & Document Viewer**
 
 Dokumen perencanaan:
 
@@ -102,6 +103,14 @@ Belum ada akun bawaan. Buka http://localhost:3000/register, isi nama, email, dan
 - Rekomendasi **tidak** memindahkan atau mengganti nama berkas sampai Anda menekan **Terima**. **Edit** hanya mengubah rekomendasi; **Tolak** meninggalkan berkas apa adanya.
 - Klasifikasi ulang menyimpan riwayat; antrean hanya menampilkan rekomendasi terbaru per berkas.
 - Kamus dapat diperluas dengan menambah entri pada `keywords.json` (nama, alias, bobot kata kunci). Mata kuliah pengguna dicocokkan ke profil lewat nama atau kode.
+
+## Pencarian & Pratinjau
+
+- **Pencarian** mencari nama berkas, nama asli, mata kuliah, jenis dokumen, topik hasil klasifikasi, dan **isi teks** yang sudah diekstrak.
+- Indeks full-text memakai SQLite **FTS5** (tabel `file_search`, `rowid = files.id`) yang disinkronkan trigger saat berkas, ekstraksi, mata kuliah, atau topik berubah. Bila build SQLite tidak memiliki FTS5, pencarian otomatis memakai fallback `LIKE` dan menandainya di UI sebagai mode cadangan.
+- Hasil mendukung filter mata kuliah, jenis berkas, rentang tanggal, urutan (relevansi/terbaru/terlama/nama/ukuran), dan pagination. Cuplikan isi ditampilkan dengan penanda kecocokan.
+- **Pratinjau** tersedia untuk PDF dan gambar (PNG, JPG/JPEG, GIF, WEBP) lewat endpoint aman `GET /api/files/{id}/preview` dengan `Content-Disposition: inline`, `X-Content-Type-Options: nosniff`, dan `Cache-Control: private, no-store`. DOCX, PPTX, XLSX, TXT, dan Markdown hanya dapat diunduh; aplikasi tidak menampilkan pratinjau palsu.
+- Path penyimpanan fisik tidak pernah dikirim ke browser. Semua endpoint memeriksa kepemilikan berkas; berkas milik pengguna lain menghasilkan 404.
 
 ## URL Pengembangan
 

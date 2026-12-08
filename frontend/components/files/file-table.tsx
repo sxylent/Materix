@@ -2,6 +2,7 @@
 
 import {
   Download,
+  Eye,
   FileSearch,
   FolderInput,
   MoreHorizontal,
@@ -14,6 +15,7 @@ import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { ExtractionBadge } from "@/components/files/extraction-badge";
+import { FilePreviewDialog } from "@/components/files/file-preview-dialog";
 import { FileDetailDialog } from "@/components/files/file-detail-dialog";
 import { FileIcon } from "@/components/files/file-icon";
 import {
@@ -32,7 +34,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ApiError, apiFetch } from "@/lib/api";
-import { downloadFile } from "@/lib/files";
+import { downloadFile, isPreviewable } from "@/lib/files";
 import { formatBytes, formatDateTime } from "@/lib/format";
 import type { FileItem } from "@/types/file";
 
@@ -56,6 +58,7 @@ export function FileTable({
   const [renameTarget, setRenameTarget] = useState<FileItem | null>(null);
   const [moveTarget, setMoveTarget] = useState<FileItem | null>(null);
   const [detailTarget, setDetailTarget] = useState<FileItem | null>(null);
+  const [previewTarget, setPreviewTarget] = useState<FileItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<FileItem | null>(null);
   const [classifyingId, setClassifyingId] = useState<number | null>(null);
   const router = useRouter();
@@ -191,6 +194,13 @@ export function FileTable({
               Detail & ekstraksi
             </DropdownMenuItem>
             <DropdownMenuItem
+              disabled={!isPreviewable(file.extension)}
+              onSelect={() => setPreviewTarget(file)}
+            >
+              <Eye className="size-4" aria-hidden />
+              Pratinjau
+            </DropdownMenuItem>
+            <DropdownMenuItem
               disabled={classifyingId === file.id}
               onSelect={() => void handleClassify(file)}
             >
@@ -268,6 +278,18 @@ export function FileTable({
             }
           }}
           onChanged={onChanged}
+        />
+      )}
+
+      {previewTarget && (
+        <FilePreviewDialog
+          file={previewTarget}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setPreviewTarget(null);
+            }
+          }}
         />
       )}
 
