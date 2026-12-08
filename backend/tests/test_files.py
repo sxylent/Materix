@@ -77,7 +77,7 @@ def test_upload_stores_file_and_returns_metadata(client):
     assert file["course_id"] == course["id"]
     assert file["extension"] == "pdf"
     assert file["file_size"] == len(PDF)
-    assert file["status"] == "uploaded"
+    assert file["status"] == "ready"
 
     fetched = client.get(f"/api/files/{file['id']}")
     assert fetched.status_code == 200

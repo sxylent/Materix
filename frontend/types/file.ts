@@ -8,6 +8,14 @@ export interface Folder {
   updated_at: string;
 }
 
+export type ExtractionStatus =
+  | "pending"
+  | "processing"
+  | "success"
+  | "empty"
+  | "unsupported"
+  | "failed";
+
 export interface FileItem {
   id: number;
   course_id: number | null;
@@ -22,8 +30,20 @@ export interface FileItem {
   sha256_hash: string;
   document_type: string | null;
   status: string;
+  extraction_status: ExtractionStatus | null;
+  extraction_page_count: number | null;
+  extraction_error: string | null;
   uploaded_at: string;
   updated_at: string;
+}
+
+export interface ExtractionDetail {
+  file_id: number;
+  extracted_text: string;
+  extraction_status: ExtractionStatus;
+  page_count: number | null;
+  extraction_error: string | null;
+  processed_at: string | null;
 }
 
 export interface FileList {

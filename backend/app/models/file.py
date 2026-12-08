@@ -10,6 +10,7 @@ from app.models.base import Base, utcnow
 
 if TYPE_CHECKING:
     from app.models.course import Course
+    from app.models.extraction import DocumentExtraction
     from app.models.folder import Folder
     from app.models.user import User
 
@@ -57,6 +58,12 @@ class File(Base):
     user: Mapped[User] = relationship(back_populates="files")
     course: Mapped[Course | None] = relationship(back_populates="files")
     folder: Mapped[Folder | None] = relationship(back_populates="files")
+    extraction: Mapped[DocumentExtraction | None] = relationship(
+        back_populates="file",
+        cascade="all, delete-orphan",
+        uselist=False,
+        lazy="selectin",
+    )
 
     @property
     def course_name(self) -> str | None:
@@ -65,3 +72,15 @@ class File(Base):
     @property
     def folder_name(self) -> str | None:
         return self.folder.folder_name if self.folder else None
+
+    @property
+    def extraction_status(self) -> str | None:
+        return self.extraction.extraction_status if self.extraction else None
+
+    @property
+    def extraction_page_count(self) -> int | None:
+        return self.extraction.page_count if self.extraction else None
+
+    @property
+    def extraction_error(self) -> str | None:
+        return self.extraction.extraction_error if self.extraction else None

@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { FileIcon } from "@/components/files/file-icon";
+import { EXTRACTION_LABELS } from "@/components/files/extraction-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -489,6 +490,10 @@ export function UploadDropzone({
                           ` · sama dengan berkas #${result.duplicate_of}`}
                         {result.status === "rejected" && result.error
                           ? ` · ${result.error}`
+                          : ""}
+                        {result.status === "uploaded" &&
+                        result.file?.extraction_status
+                          ? ` · ${EXTRACTION_LABELS[result.file.extraction_status]}`
                           : ""}
                       </p>
                     </div>

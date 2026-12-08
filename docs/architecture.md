@@ -275,6 +275,7 @@ Kode: 400, 401, 403, 404, 409, 413, 422, 500. Pesan user-facing dalam Bahasa Ind
 | | `GET/PATCH/DELETE /files/{id}` | metadata, rename/move/tags, hapus |
 | | `GET /files/{id}/download` | `Content-Disposition: attachment` |
 | | `GET /files/{id}/preview` | `inline`, hanya PDF/gambar |
+| | `GET /files/{id}/extraction` | status, halaman, cuplikan teks tersimpan |
 | | `POST /files/{id}/extract` | ekstraksi ulang |
 | | `POST /files/{id}/classify` | buat rekomendasi baru |
 | | `POST /files/{id}/tags` | body `{tag_name}` (buat jika belum ada) |

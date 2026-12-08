@@ -19,6 +19,7 @@ Pengembangan bertahap. Tahap yang sudah berjalan:
 - **Phase 2 — UI Foundation**
 - **Phase 3 — Authentication, Semesters, Courses**
 - **Phase 4 — File & Folder Management**
+- **Phase 5 — Document Processing**
 
 Dokumen perencanaan:
 
@@ -83,6 +84,14 @@ Belum ada akun bawaan. Buka http://localhost:3000/register, isi nama, email, dan
 - Setiap mata kuliah memiliki folder bersarang. Nama folder unik per mata kuliah; pemindahan folder ke turunannya sendiri ditolak.
 - Berkas dapat diubah namanya (ekstensi dipertahankan), dipindahkan antar course/folder, diunduh, dan dihapus. File fisik selalu disimpan dengan nama UUID di `backend/storage/uploads/{user_id}/`.
 - Menghapus folder non-kosong memerlukan konfirmasi rekursif. Menghapus mata kuliah yang masih berisi berkas menawarkan opsi **pertahankan berkas** (berkas menjadi tanpa mata kuliah).
+
+## Ekstraksi Teks Dokumen
+
+- Teks diekstrak lokal dari PDF (PyMuPDF), DOCX, PPTX, XLSX, TXT, dan Markdown. Gambar hanya disimpan, belum di-OCR.
+- Setiap berkas memiliki status ekstraksi: **Menunggu**, **Sedang diekstrak**, **Terekstrak**, **Tanpa teks**, **Tidak didukung**, atau **Gagal ekstraksi**.
+- Secara default ekstraksi berjalan di background setelah upload. Untuk demo/test yang deterministik, set `EXTRACTION_INLINE=true` di `backend/.env`.
+- Buka aksi **Detail & ekstraksi** pada tabel berkas untuk melihat jumlah halaman, pesan kesalahan, cuplikan teks hasil ekstraksi, dan menjalankan **Ekstrak ulang**.
+- Hasil ekstraksi disimpan di tabel `document_extractions`; berkas fisik tidak diubah.
 
 ## URL Pengembangan
 

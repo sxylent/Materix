@@ -66,6 +66,17 @@ npm run lint
 npm run build
 ```
 
+### Ekstraksi teks
+
+Ekstraksi berjalan otomatis setelah upload. Default-nya sebagai background task; agar hasil langsung tersedia saat demo, set:
+
+```powershell
+# backend/.env
+EXTRACTION_INLINE=true
+```
+
+Lalu restart uvicorn. Ekstraksi dapat diulang dari UI (**Detail & ekstraksi → Ekstrak ulang**) atau dari Swagger UI (`POST /api/files/{id}/extract`) setelah Anda masuk lewat browser pada origin yang sama.
+
 ## 5. Lokasi data dan artefak
 
 | Path | Isi |

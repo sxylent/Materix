@@ -1,5 +1,6 @@
 from fastapi import (
     APIRouter,
+    BackgroundTasks,
     Depends,
     File,
     Form,
@@ -11,16 +12,19 @@ from fastapi import (
 from fastapi.responses import FileResponse as DownloadResponse
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.core.database import get_db
 from app.core.deps import get_current_user
+from app.core.errors import AppError
 from app.models import User
 from app.schemas.file import (
+    ExtractionResponse,
     FileListResponse,
     FileResponse,
     FileUpdate,
     UploadResponse,
 )
-from app.services import file_service
+from app.services import extraction_service, file_service
 
 router = APIRouter(prefix="/files", tags=["files"])
 
@@ -56,6 +60,7 @@ def list_files(
 
 @router.post("/upload", response_model=UploadResponse)
 def upload_files(
+    background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...),
     course_id: int | None = Form(default=None),
     folder_id: int | None = Form(default=None),
@@ -63,14 +68,25 @@ def upload_files(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> UploadResponse:
-    return file_service.upload_files(
+    settings = get_settings()
+    response = file_service.upload_files(
         db,
         user.id,
         files,
         course_id=course_id,
         folder_id=folder_id,
         force=force,
+        extract_inline=settings.extraction_inline,
     )
+
+    if not settings.extraction_inline:
+        for result in response.results:
+            if result.status == "uploaded" and result.file is not None:
+                background_tasks.add_task(
+                    extraction_service.run_extraction_job, result.file.id
+                )
+
+    return response
 
 
 @router.get("/{file_id}", response_model=FileResponse)
@@ -115,3 +131,30 @@ def download_file(
         media_type=file.mime_type,
         filename=file.display_filename,
     )
+
+
+@router.get("/{file_id}/extraction", response_model=ExtractionResponse)
+def get_file_extraction(
+    file_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ExtractionResponse:
+    try:
+        extraction = extraction_service.get_extraction(db, user.id, file_id)
+    except extraction_service.ExtractionNotFound:
+        raise AppError(
+            404,
+            "extraction_not_found",
+            "Hasil ekstraksi belum tersedia untuk berkas ini.",
+        ) from None
+    return extraction_service.to_response(extraction)
+
+
+@router.post("/{file_id}/extract", response_model=ExtractionResponse)
+def extract_file(
+    file_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ExtractionResponse:
+    extraction = extraction_service.run_extraction(db, user.id, file_id)
+    return extraction_service.to_response(extraction)

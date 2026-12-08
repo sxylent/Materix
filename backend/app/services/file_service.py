@@ -5,7 +5,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
-from app.models import File
+from app.models import DocumentExtraction, File
 from app.schemas.file import (
     FileListResponse,
     FileResponse,
@@ -96,6 +96,7 @@ def upload_files(
     course_id: int | None = None,
     folder_id: int | None = None,
     force: bool = False,
+    extract_inline: bool = False,
 ) -> UploadResponse:
     target_course_id = course_id
     if folder_id is not None:
@@ -159,6 +160,8 @@ def upload_files(
         )
         try:
             db.add(record)
+            db.flush()
+            db.add(DocumentExtraction(file_id=record.id))
             db.commit()
             db.refresh(record)
         except Exception:
@@ -172,6 +175,14 @@ def upload_files(
                 file=_to_response(record),
             )
         )
+
+    if extract_inline:
+        from app.services import extraction_service
+
+        for result in results:
+            if result.status == "uploaded" and result.file is not None:
+                extraction_service.run_extraction(db, user_id, result.file.id)
+                result.file = _to_response(get_file(db, user_id, result.file.id))
 
     return UploadResponse(results=results)
 

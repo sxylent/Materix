@@ -37,8 +37,22 @@ class FileResponse(BaseModel):
     sha256_hash: str
     document_type: str | None
     status: str
+    extraction_status: str | None = None
+    extraction_page_count: int | None = None
+    extraction_error: str | None = None
     uploaded_at: datetime
     updated_at: datetime
+
+
+class ExtractionResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    file_id: int
+    extracted_text: str
+    extraction_status: str
+    page_count: int | None = None
+    extraction_error: str | None = None
+    processed_at: datetime | None = None
 
 
 class FileListResponse(BaseModel):

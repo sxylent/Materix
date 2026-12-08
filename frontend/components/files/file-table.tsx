@@ -2,6 +2,7 @@
 
 import {
   Download,
+  FileSearch,
   FolderInput,
   MoreHorizontal,
   Pencil,
@@ -10,6 +11,8 @@ import {
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
+import { ExtractionBadge } from "@/components/files/extraction-badge";
+import { FileDetailDialog } from "@/components/files/file-detail-dialog";
 import { FileIcon } from "@/components/files/file-icon";
 import {
   MoveFileDialog,
@@ -50,6 +53,7 @@ export function FileTable({
 }: FileTableProps) {
   const [renameTarget, setRenameTarget] = useState<FileItem | null>(null);
   const [moveTarget, setMoveTarget] = useState<FileItem | null>(null);
+  const [detailTarget, setDetailTarget] = useState<FileItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<FileItem | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -121,6 +125,17 @@ export function FileTable({
       ),
     },
     {
+      key: "extraction",
+      header: "Ekstraksi",
+      className: "hidden md:table-cell",
+      render: (file) => (
+        <ExtractionBadge
+          status={file.extraction_status}
+          pageCount={file.extraction_page_count}
+        />
+      ),
+    },
+    {
       key: "size",
       header: "Ukuran",
       sortable: true,
@@ -150,6 +165,10 @@ export function FileTable({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => setDetailTarget(file)}>
+              <FileSearch className="size-4" aria-hidden />
+              Detail & ekstraksi
+            </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => void handleDownload(file)}>
               <Download className="size-4" aria-hidden />
               Unduh
@@ -208,6 +227,19 @@ export function FileTable({
             }
           }}
           onSaved={onChanged}
+        />
+      )}
+
+      {detailTarget && (
+        <FileDetailDialog
+          file={detailTarget}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setDetailTarget(null);
+            }
+          }}
+          onChanged={onChanged}
         />
       )}
 
