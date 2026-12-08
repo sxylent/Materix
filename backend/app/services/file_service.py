@@ -241,6 +241,23 @@ def delete_file(db: Session, user_id: int, file_id: int) -> None:
     db.commit()
 
 
+PREVIEWABLE_EXTENSIONS = frozenset(
+    {"pdf", "png", "jpg", "jpeg", "gif", "webp"}
+)
+
+
+def preview_path(db: Session, user_id: int, file_id: int) -> tuple[File, Path]:
+    file, path = download_path(db, user_id, file_id)
+    if file.extension.lower() not in PREVIEWABLE_EXTENSIONS:
+        raise AppError(
+            415,
+            "preview_unsupported",
+            "Pratinjau hanya tersedia untuk PDF dan gambar. "
+            "Unduh berkas untuk membukanya.",
+        )
+    return file, path
+
+
 def download_path(db: Session, user_id: int, file_id: int) -> tuple[File, Path]:
     file = get_file(db, user_id, file_id)
     path = storage_service.resolve_storage_path(user_id, file.storage_filename)

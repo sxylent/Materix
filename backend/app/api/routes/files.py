@@ -133,6 +133,26 @@ def download_file(
     )
 
 
+@router.get("/{file_id}/preview")
+def preview_file(
+    file_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> DownloadResponse:
+    file, path = file_service.preview_path(db, user.id, file_id)
+    return DownloadResponse(
+        path=path,
+        media_type=file.mime_type,
+        filename=file.display_filename,
+        content_disposition_type="inline",
+        headers={
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "private, no-store",
+            "Cross-Origin-Resource-Policy": "same-site",
+        },
+    )
+
+
 @router.get("/{file_id}/extraction", response_model=ExtractionResponse)
 def get_file_extraction(
     file_id: int,

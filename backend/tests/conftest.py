@@ -12,9 +12,11 @@ os.environ.setdefault("MAX_UPLOAD_SIZE_MB", "1")
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 
 from app.core.config import get_settings
 from app.core.database import SessionLocal, engine
+from app.core.search_index import FTS_TABLE, ensure_search_index
 from app.main import app
 from app.models import Base
 
@@ -22,10 +24,13 @@ from app.models import Base
 @pytest.fixture(autouse=True)
 def _schema():
     Base.metadata.create_all(bind=engine)
+    with engine.begin() as connection:
+        ensure_search_index(connection)
     yield
     with engine.begin() as connection:
         for table in reversed(Base.metadata.sorted_tables):
             connection.execute(table.delete())
+        connection.execute(text(f"DELETE FROM {FTS_TABLE}"))
     shutil.rmtree(get_settings().storage_root, ignore_errors=True)
 
 

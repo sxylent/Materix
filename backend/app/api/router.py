@@ -7,6 +7,7 @@ from app.api.routes import (
     files,
     folders,
     health,
+    search,
     semesters,
 )
 
@@ -18,3 +19,4 @@ api_router.include_router(courses.router)
 api_router.include_router(folders.router)
 api_router.include_router(files.router)
 api_router.include_router(classification.router)
+api_router.include_router(search.router)
