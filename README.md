@@ -20,6 +20,7 @@ Pengembangan bertahap. Tahap yang sudah berjalan:
 - **Phase 3 — Authentication, Semesters, Courses**
 - **Phase 4 — File & Folder Management**
 - **Phase 5 — Document Processing**
+- **Phase 6 — Smart Classification**
 
 Dokumen perencanaan:
 
@@ -92,6 +93,15 @@ Belum ada akun bawaan. Buka http://localhost:3000/register, isi nama, email, dan
 - Secara default ekstraksi berjalan di background setelah upload. Untuk demo/test yang deterministik, set `EXTRACTION_INLINE=true` di `backend/.env`.
 - Buka aksi **Detail & ekstraksi** pada tabel berkas untuk melihat jumlah halaman, pesan kesalahan, cuplikan teks hasil ekstraksi, dan menjalankan **Ekstrak ulang**.
 - Hasil ekstraksi disimpan di tabel `document_extractions`; berkas fisik tidak diubah.
+
+## Smart Organizer (Klasifikasi Lokal)
+
+- Jalankan **Klasifikasikan** dari menu aksi pada tabel berkas, lalu tinjau rekomendasi di halaman **Smart Organizer**.
+- Rekomendasi berisi mata kuliah, topik, jenis dokumen, dan nama berkas yang disarankan. Semuanya dihitung lokal dari kamus kata kunci (`backend/app/ml/data/keywords.json`), ekstraksi topik, dan pola nama berkas.
+- Skor yang ditampilkan adalah **skor sinyal** (kekuatan kecocokan kata kunci), bukan probabilitas. Hasil ditandai **Jelas**, **Ambigu**, atau **Belum pasti**; hasil lemah meminta pemilihan manual.
+- Rekomendasi **tidak** memindahkan atau mengganti nama berkas sampai Anda menekan **Terima**. **Edit** hanya mengubah rekomendasi; **Tolak** meninggalkan berkas apa adanya.
+- Klasifikasi ulang menyimpan riwayat; antrean hanya menampilkan rekomendasi terbaru per berkas.
+- Kamus dapat diperluas dengan menambah entri pada `keywords.json` (nama, alias, bobot kata kunci). Mata kuliah pengguna dicocokkan ke profil lewat nama atau kode.
 
 ## URL Pengembangan
 

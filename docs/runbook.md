@@ -77,6 +77,15 @@ EXTRACTION_INLINE=true
 
 Lalu restart uvicorn. Ekstraksi dapat diulang dari UI (**Detail & ekstraksi → Ekstrak ulang**) atau dari Swagger UI (`POST /api/files/{id}/extract`) setelah Anda masuk lewat browser pada origin yang sama.
 
+### Klasifikasi lokal
+
+1. Pastikan berkas sudah berstatus **Terekstrak**.
+2. Di **Semua Berkas**, buka menu aksi → **Klasifikasikan**.
+3. Buka **Smart Organizer** untuk meninjau saran mata kuliah/topik/jenis/nama.
+4. **Terima** menerapkan saran ke metadata berkas; **Edit** hanya mengubah rekomendasi; **Tolak** tidak mengubah apa pun.
+
+Angka **skor sinyal** bukan probabilitas. Untuk menguji cepat alur ini tanpa UI, jalankan skrip smoke Phase 6 di `%TEMP%\opencode\smoke_phase6.py` terhadap server dengan `EXTRACTION_INLINE=true`.
+
 ## 5. Lokasi data dan artefak
 
 | Path | Isi |

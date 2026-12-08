@@ -280,10 +280,10 @@ Kode: 400, 401, 403, 404, 409, 413, 422, 500. Pesan user-facing dalam Bahasa Ind
 | | `POST /files/{id}/classify` | buat rekomendasi baru |
 | | `POST /files/{id}/tags` | body `{tag_name}` (buat jika belum ada) |
 | | `DELETE /files/{id}/tags/{tag_id}` | lepas tag |
-| Classification | `GET /classification/pending` | antrean review |
+| Classification | `GET /classification/pending` | antrean `pending`/`edited`, rekomendasi terbaru per berkas |
 | | `GET /classification/{id}` | detail + penjelasan |
 | | `POST /classification/{id}/accept` | override opsional + `apply_to_file=true` |
-| | `POST /classification/{id}/reject` | alasan opsional |
+| | `POST /classification/{id}/reject` | tolak rekomendasi; berkas tidak diubah |
 | | `PATCH /classification/{id}` | edit rekomendasi (status `edited`) |
 | Search | `GET /search?q=` | filter course/type/date, sort, snippet |
 | Tags | `GET/POST /tags` | — |
@@ -315,26 +315,26 @@ Kode: 400, 401, 403, 404, 409, 413, 422, 500. Pesan user-facing dalam Bahasa Ind
 ## 6. Desain Klasifikasi Lokal
 
 ### 6.1 Normalisasi teks
-Unicode NFKC → lowercase → buang karakter kontrol → rapikan whitespace. Tokenisasi regex `[a-z0-9]+` (setelah normalisasi) + frasa 2-gram untuk keyword multi-kata. Stopword Indonesia + Inggris dari file data.
+Unicode NFKC → lowercase → rapikan whitespace. Tokenisasi regex `[^\W_]+` (kata + angka) untuk pencocokan; stopword Indonesia + Inggris dari `backend/app/ml/data/stopwords_id.txt`. Nama berkas dinormalisasi terpisah: pemisah `_`, `-`, `.` dan batas huruf–angka diubah menjadi spasi agar `Materi_14.pdf` dan `materi14.txt` dikenali.
 
 ### 6.2 Rule engine
-- Kamus `backend/app/ml/data/keywords.json`: `{ "course_code_or_name": { "keywords": [...], "weights": {...} } }` dapat diperluas tanpa ubah kode.
-- Skor kursus = Σ(bobot keyword × jumlah kemunculan, dibatasi) dinormalisasi ke 0–1.
-- Keputusan:
-  - skor tertinggi < `min_signal` (default 0.15) → `uncertain`;
-  - selisih dua teratas < `ambiguity_gap` (default 0.10) → `ambiguous`;
+- Kamus `backend/app/ml/data/keywords.json`: daftar profil `{ "name", "aliases", "keywords": { "kata": bobot } }`, dapat diperluas tanpa ubah kode. Enam profil awal: Kalkulus, Kimia Dasar, Sistem Digital, Fisika Dasar, Pemrograman, Basis Data.
+- Mata kuliah pengguna dipetakan ke profil lewat alias yang cocok dengan nama atau kode mata kuliah.
+- Skor kursus = `coverage (bobot cocok / total bobot) × bonus pengulangan (1 + 0.15 × (jumlah kata cocok − 1))`, dibatasi 0–1. Ini **skor sinyal**, bukan probabilitas.
+- Keputusan memakai ambang `clear_min=0.25`, `ambiguous_min=0.12`, `dominance=1.5`, `ambiguous_ratio=0.6` (dapat di-override):
+  - tidak ada sinyal / skor < `ambiguous_min` → `uncertain` tanpa saran kursus;
+  - skor ≥ `clear_min` tetapi rasio terhadap runner-up < `dominance` → `ambiguous`;
   - selain itu `clear`.
-- `explanation` berisi keyword yang cocok + jumlah kemunculan per kursus kandidat. `score` diberi label UI "skor sinyal", bukan probabilitas.
-- Nama kursus user dipetakan ke entri kamus berdasarkan `course_code` dan/atau kecocokan nama; kamus memuat kode contoh (KALKULUS, KIMIA DASAR, SISTEM DIGITAL) dan dapat ditambah.
+- `explanation` berisi alasan berbahasa Indonesia, kata kunci yang cocok beserta bobot dan jumlah kemunculan, runner-up, margin, ambang, dan 5 kandidat teratas.
 
 ### 6.3 Topik
-Frekuensi term (unigram + bigram) setelah stopword, dibobot TF-IDF terhadap korpus dokumen user bila tersedia; ambil 3 kandidat frasa, diformat Title Case. Independen dari klasifikasi kursus.
+Frekuensi unigram (≥ 4 huruf, bukan angka) + bigram yang muncul ≥ 2 kali, setelah stopword; ambil maksimal 3 kandidat dan format Title Case. Independen dari klasifikasi kursus. Peringkat TF-IDF dapat ditambahkan tanpa mengubah kontrak `extract_topics`.
 
 ### 6.4 Tipe dokumen
-Gabungan: pola nama file (`tugas`, `quiz`, `uts`, `uas`, `materi`, `slide`, `ppt`, `catatan`, `modul`), ekstensi, dan keyword isi. Output kode `lecture_material|presentation_slides|assignment|quiz|exam|personal_notes|reference_material|other` + label Indonesia.
+Gabungan pola nama berkas (nama dinormalisasi lebih dulu), ekstensi, dan kata kunci isi. Output kode `lecture_material|presentation|assignment|quiz|exam|personal_notes|reference|other` + label Indonesia. Kebijakan seri: ujian → kuis → tugas → presentasi → catatan → materi → referensi → lainnya; `.pptx` otomatis condong ke `presentation`.
 
 ### 6.5 Rekomendasi nama
-`[COURSE]_[TOPIC]_[DOCUMENT_TYPE].[ext]`, Title Case, hanya `[A-Za-z0-9_-]`, maks 120 karakter, ekstensi asli dipertahankan, collision dicek terhadap file user. Hanya `display_filename` yang berubah saat user Accept.
+`Course_Topic_Type.ext`, Title Case, hanya `[A-Za-z0-9_-]`, maks 120 karakter, ekstensi asli dipertahankan, nama yang sudah dipakai user mendapat sufiks `_2`, `_3`, dst. Hanya `display_filename` yang berubah saat user Accept; nama fisik UUID tidak pernah diubah.
 
 ### 6.6 ML (Phase 9)
 - `TfidfVectorizer` (ngram 1–2, min_df=1, sublinear_tf) + `MultinomialNB`.

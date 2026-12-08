@@ -6,8 +6,10 @@ import {
   FolderInput,
   MoreHorizontal,
   Pencil,
+  Sparkles,
   Trash2,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -55,6 +57,25 @@ export function FileTable({
   const [moveTarget, setMoveTarget] = useState<FileItem | null>(null);
   const [detailTarget, setDetailTarget] = useState<FileItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<FileItem | null>(null);
+  const [classifyingId, setClassifyingId] = useState<number | null>(null);
+  const router = useRouter();
+
+  async function handleClassify(file: FileItem) {
+    setClassifyingId(file.id);
+    try {
+      await apiFetch(`/api/files/${file.id}/classify`, { method: "POST" });
+      toast.success("Rekomendasi klasifikasi dibuat.");
+      router.push("/smart-organizer");
+    } catch (error) {
+      toast.error(
+        error instanceof ApiError
+          ? error.message
+          : "Tidak dapat menjalankan klasifikasi.",
+      );
+    } finally {
+      setClassifyingId(null);
+    }
+  }
   const [deleting, setDeleting] = useState(false);
 
   async function handleDownload(file: FileItem) {
@@ -168,6 +189,13 @@ export function FileTable({
             <DropdownMenuItem onSelect={() => setDetailTarget(file)}>
               <FileSearch className="size-4" aria-hidden />
               Detail & ekstraksi
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              disabled={classifyingId === file.id}
+              onSelect={() => void handleClassify(file)}
+            >
+              <Sparkles className="size-4" aria-hidden />
+              Klasifikasikan
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => void handleDownload(file)}>
               <Download className="size-4" aria-hidden />
