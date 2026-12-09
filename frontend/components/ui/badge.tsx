@@ -11,9 +11,9 @@ type BadgeVariant =
   | "danger";
 
 const variantClasses: Record<BadgeVariant, string> = {
-  default: "bg-indigo-50 text-indigo-700 ring-indigo-200",
-  secondary: "bg-zinc-100 text-zinc-700 ring-zinc-200",
-  outline: "bg-white text-zinc-700 ring-zinc-200",
+  default: "bg-coral-50 text-coral-800 ring-coral-200",
+  secondary: "bg-surface-muted text-fg-secondary ring-border-strong",
+  outline: "bg-surface text-fg-secondary ring-border",
   success: "bg-emerald-50 text-emerald-700 ring-emerald-200",
   warning: "bg-amber-50 text-amber-800 ring-amber-200",
   danger: "bg-red-50 text-red-700 ring-red-200",

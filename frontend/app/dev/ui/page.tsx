@@ -95,7 +95,7 @@ export default function DevUiPage() {
       />
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Button</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Button</h2>
         <div className="flex flex-wrap items-center gap-2">
           <Button>Utama</Button>
           <Button variant="secondary">Sekunder</Button>
@@ -110,7 +110,7 @@ export default function DevUiPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Badge</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Badge</h2>
         <div className="flex flex-wrap gap-2">
           <Badge>Default</Badge>
           <Badge variant="secondary">Sekunder</Badge>
@@ -122,7 +122,7 @@ export default function DevUiPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Form</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Form</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="preview-input">Judul</Label>
@@ -148,7 +148,7 @@ export default function DevUiPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Filter bar</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Filter bar</h2>
         <FilterBar>
           <FilterField label="Mata kuliah" htmlFor="preview-filter">
             <Select value={selectValue} onValueChange={setSelectValue}>
@@ -174,14 +174,14 @@ export default function DevUiPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Card</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Card</h2>
         <Card>
           <CardHeader>
             <CardTitle>Judul kartu</CardTitle>
             <CardDescription>Deskripsi singkat isi kartu.</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-zinc-600">Konten kartu contoh.</p>
+            <p className="text-sm text-fg-secondary">Konten kartu contoh.</p>
           </CardContent>
           <CardFooter>
             <Button size="sm">Aksi</Button>
@@ -190,7 +190,7 @@ export default function DevUiPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Progress & Skeleton</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Progress & Skeleton</h2>
         <Progress value={42} aria-label="Contoh progres" />
         <div className="flex items-center gap-3">
           <Skeleton className="size-10 rounded-full" />
@@ -202,7 +202,7 @@ export default function DevUiPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Tabs</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Tabs</h2>
         <Tabs value={tab} onValueChange={setTab}>
           <TabsList aria-label="Contoh tab">
             <TabsTrigger value="satu">Satu</TabsTrigger>
@@ -214,7 +214,7 @@ export default function DevUiPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Table & Pagination</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Table & Pagination</h2>
         <Card>
           <DataTable
             columns={columns}
@@ -241,7 +241,7 @@ export default function DevUiPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Overlay</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Overlay</h2>
         <div className="flex flex-wrap items-center gap-2">
           <Dialog>
             <DialogTrigger asChild>
@@ -295,12 +295,55 @@ export default function DevUiPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Empty state</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">Empty state</h2>
         <EmptyState
           icon={Inbox}
           title="Belum ada data"
           description="Contoh tampilan saat daftar kosong."
         />
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">
+          Material
+        </h2>
+        <div className="bg-mesh-hero rounded-xl border border-border p-4">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="glass-strong rounded-lg p-4">
+              <p className="text-sm font-semibold text-fg">Glass strong</p>
+              <p className="mt-1 text-xs text-fg-secondary">
+                Header mengambang dan sheet navigasi.
+              </p>
+            </div>
+            <div className="glass-soft rounded-lg p-4">
+              <p className="text-sm font-semibold text-fg">Glass soft</p>
+              <p className="mt-1 text-xs text-fg-secondary">
+                Search bar, popover, catatan maskot.
+              </p>
+            </div>
+            <div className="glass-tint rounded-lg p-4">
+              <p className="text-sm font-semibold text-fg">Glass tint</p>
+              <p className="mt-1 text-xs text-fg-secondary">
+                Antrean Smart Organizer.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button>CTA coral</Button>
+          <Button variant="secondary">Sekunder</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="destructive">Hapus</Button>
+        </div>
+        <div className="h-20 rounded-xl bg-peach-glow" aria-hidden />
+        <div className="shadow-warm-lg rounded-xl border border-border bg-surface p-4">
+          <p className="font-display text-sm font-semibold text-fg">
+            Elevasi hangat
+          </p>
+          <p className="mt-1 text-xs text-fg-muted">
+            Kartu mengambang memakai shadow-warm-lg.
+          </p>
+        </div>
       </section>
 
       <ConfirmDialog

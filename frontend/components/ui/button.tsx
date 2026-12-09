@@ -8,14 +8,14 @@ type Size = "sm" | "md" | "icon";
 
 const variantClasses: Record<Variant, string> = {
   default:
-    "bg-brand text-white hover:bg-brand-hover focus-visible:outline-brand",
+    "bg-cta-coral text-white shadow-warm hover:brightness-95 focus-visible:outline-brand",
   secondary:
-    "border border-border bg-surface text-fg hover:bg-surface-muted focus-visible:outline-brand",
+    "border border-border bg-surface text-fg shadow-xs hover:bg-surface-tint focus-visible:outline-brand",
   ghost:
-    "text-fg-secondary hover:bg-surface-muted focus-visible:outline-brand",
+    "text-fg-secondary hover:bg-surface-tint hover:text-fg focus-visible:outline-brand",
   destructive:
     "bg-danger text-white hover:bg-danger-hover focus-visible:outline-danger",
-  link: "text-brand underline-offset-4 hover:underline focus-visible:outline-brand",
+  link: "text-brand underline-offset-4 hover:text-brand-hover hover:underline focus-visible:outline-brand",
 };
 
 const sizeClasses: Record<Size, string> = {
@@ -50,7 +50,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={asChild ? undefined : (type ?? "button")}
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-[background-color,box-shadow,transform,color] duration-200 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50",
           variantClasses[variant],
           sizeClasses[size],
           className,
