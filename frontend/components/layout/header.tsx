@@ -1,10 +1,11 @@
 "use client";
 
-import { ChevronDown, LogOut, Menu, Search, Settings, UserRound, Vault } from "lucide-react";
+import { ChevronDown, LogOut, Menu, Search, Settings, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+import { Logo } from "@/components/brand/logo";
 import { NavList } from "@/components/layout/nav-list";
 import { pageTitleFor } from "@/components/layout/nav-items";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ export function Header() {
   const title = pageTitleFor(pathname);
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-zinc-200 bg-white/95 px-4 backdrop-blur lg:px-8">
+    <header className="glass-strong sticky top-0 z-40 flex h-16 items-center gap-3 border-x-0 border-t-0 border-b border-border px-4 lg:px-8">
       <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
         <DialogTrigger asChild>
           <Button
@@ -46,16 +47,13 @@ export function Header() {
             <Menu className="size-5" aria-hidden />
           </Button>
         </DialogTrigger>
-        <DialogContent className="left-0 top-0 h-dvh w-72 max-w-[85vw] translate-x-0 translate-y-0 rounded-none border-y-0 border-l-0 p-0">
+        <DialogContent className="left-0 top-0 h-dvh w-72 max-w-[85vw] translate-x-0 translate-y-0 rounded-none border-y-0 border-l-0 bg-sidebar p-0">
           <DialogHeader className="sr-only">
             <DialogTitle>Navigasi utama</DialogTitle>
             <DialogDescription>Menu halaman CampusVault.</DialogDescription>
           </DialogHeader>
-          <div className="flex h-16 items-center gap-2.5 border-b border-zinc-100 px-5">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
-              <Vault className="size-4.5" aria-hidden />
-            </span>
-            <p className="text-sm font-semibold text-zinc-900">CampusVault</p>
+          <div className="flex h-16 items-center gap-2.5 border-b border-sidebar-border px-5">
+            <Logo size="sm" />
           </div>
           <div className="px-3 py-4">
             <NavList variant="light" onNavigate={() => setMobileOpen(false)} />
@@ -64,12 +62,14 @@ export function Header() {
       </Dialog>
 
       <div className="min-w-0 flex-1">
-        <h2 className="truncate text-sm font-semibold text-zinc-900">{title}</h2>
+        <h2 className="font-display truncate text-sm font-semibold text-fg">
+          {title}
+        </h2>
       </div>
 
       <Link
         href="/search"
-        className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-500 transition-colors hover:bg-zinc-50 hover:text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        className="glass-soft inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm text-fg-secondary transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         <Search className="size-4" aria-hidden />
         <span className="hidden sm:inline">Cari dokumen...</span>
@@ -86,21 +86,21 @@ export function Header() {
               className="h-9 gap-2 px-2 text-sm"
               aria-label="Menu akun"
             >
-              <span className="flex size-8 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700">
+              <span className="flex size-8 items-center justify-center rounded-full bg-coral-100 text-xs font-semibold text-coral-800">
                 {user.name.slice(0, 1).toUpperCase()}
               </span>
-              <span className="hidden max-w-32 truncate font-medium text-zinc-700 md:inline">
+              <span className="hidden max-w-32 truncate font-medium text-fg-secondary md:inline">
                 {user.name}
               </span>
-              <ChevronDown className="size-4 text-zinc-400" aria-hidden />
+              <ChevronDown className="size-4 text-fg-subtle" aria-hidden />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuLabel className="normal-case">
-              <span className="block truncate text-sm font-medium text-zinc-900">
+              <span className="block truncate text-sm font-medium text-fg">
                 {user.name}
               </span>
-              <span className="block truncate text-xs font-normal text-zinc-500">
+              <span className="block truncate text-xs font-normal text-fg-muted">
                 {user.email}
               </span>
             </DropdownMenuLabel>

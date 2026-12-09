@@ -11,9 +11,8 @@ interface NavListProps {
   variant?: "dark" | "light";
 }
 
-export function NavList({ onNavigate, variant = "dark" }: NavListProps) {
+export function NavList({ onNavigate }: NavListProps) {
   const pathname = usePathname();
-  const dark = variant === "dark";
 
   return (
     <nav aria-label="Navigasi utama" className="space-y-1">
@@ -28,32 +27,22 @@ export function NavList({ onNavigate, variant = "dark" }: NavListProps) {
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
-              dark
-                ? cn(
-                    active
-                      ? "bg-sidebar-active text-sidebar-fg"
-                      : "text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-fg",
-                    "focus-visible:outline-sidebar-accent",
-                  )
-                : cn(
-                    active
-                      ? "bg-brand-soft text-brand-hover"
-                      : "text-fg-secondary hover:bg-surface-muted hover:text-fg",
-                    "focus-visible:outline-brand",
-                  ),
+              "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+              active
+                ? "bg-coral-100 text-coral-800 shadow-warm"
+                : "text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-fg",
             )}
           >
+            {active && (
+              <span
+                className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-brand"
+                aria-hidden
+              />
+            )}
             <Icon
               className={cn(
                 "size-4.5",
-                dark
-                  ? active
-                    ? "text-sidebar-accent"
-                    : "text-sidebar-muted"
-                  : active
-                    ? "text-brand"
-                    : "text-fg-subtle",
+                active ? "text-brand" : "text-fg-subtle",
               )}
               aria-hidden
             />

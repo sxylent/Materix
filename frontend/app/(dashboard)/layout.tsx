@@ -12,7 +12,7 @@ export default function DashboardLayout({
 }) {
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="flex min-h-dvh bg-zinc-50">
+      <div className="flex min-h-dvh bg-canvas">
         <Suspense
           fallback={
             <div className="hidden w-64 shrink-0 border-r border-sidebar-border bg-sidebar lg:block" />
@@ -23,7 +23,7 @@ export default function DashboardLayout({
         <div className="flex min-w-0 flex-1 flex-col">
           <Suspense
             fallback={
-              <div className="h-16 border-b border-zinc-200 bg-white" />
+              <div className="h-16 border-b border-border bg-canvas" />
             }
           >
             <Header />
