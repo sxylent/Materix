@@ -1,167 +1,191 @@
 @import "tailwindcss";
 
 /*
-  CampusVault "Academic Vault" palette
-  Brand: Petrol Teal · Accent: Brass · Grounds: Porcelain (cool neutral)
-  The default Tailwind scales are remapped below, so the whole UI adopts the
-  identity through CSS variables. Semantic tokens expose the same values for
-  new components.
+  CampusVault "Kopi" palette
+  Brand: Warm Coral · Atmosphere: Peach · Grounds: warm off-white
+  The default Tailwind scales are remapped below so existing components adopt
+  the warm identity through CSS variables. Semantic tokens are the source of
+  truth for new work; see docs/design-visual-kopi.md and app/design-tokens.md.
 */
 @theme {
-  /* Neutrals — Porcelain (replaces zinc) */
-  --color-zinc-50: #f7f9f9;
-  --color-zinc-100: #eef2f1;
-  --color-zinc-200: #e1e7e6;
-  --color-zinc-300: #cbd5d3;
-  --color-zinc-400: #9ba8a6;
-  --color-zinc-500: #5e6d6b;
-  --color-zinc-600: #4b5957;
-  --color-zinc-700: #3a4745;
-  --color-zinc-800: #283430;
-  --color-zinc-900: #16211f;
-  --color-zinc-950: #0e1614;
+  /* Neutrals — warm porcelain (replaces cool zinc) */
+  --color-zinc-50: #fff9f6;
+  --color-zinc-100: #fdf2ec;
+  --color-zinc-200: #f6e4dc;
+  --color-zinc-300: #e7cfc5;
+  --color-zinc-400: #b99e94;
+  --color-zinc-500: #8a716a;
+  --color-zinc-600: #6b5550;
+  --color-zinc-700: #57423d;
+  --color-zinc-800: #3f2e29;
+  --color-zinc-900: #2b1d1a;
+  --color-zinc-950: #1c1210;
 
-  /* Brand — Petrol Teal (replaces indigo) */
-  --color-indigo-50: #edf6f4;
-  --color-indigo-100: #d3eae6;
-  --color-indigo-200: #a9d6cf;
-  --color-indigo-300: #74bdb5;
-  --color-indigo-400: #3e9e96;
-  --color-indigo-500: #1c847d;
-  --color-indigo-600: #0e6e68;
-  --color-indigo-700: #0b5853;
-  --color-indigo-800: #0a4642;
-  --color-indigo-900: #083633;
-  --color-indigo-950: #042523;
+  /* Coral brand ramp (replaces indigo) */
+  --color-coral-50: #fff3f0;
+  --color-coral-100: #ffe4df;
+  --color-coral-200: #ffcfc6;
+  --color-coral-300: #ffa899;
+  --color-coral-400: #fa7f6c;
+  --color-coral-500: #f4634f;
+  --color-coral-600: #d9493c;
+  --color-coral-700: #c93a2e;
+  --color-coral-800: #a62c23;
+  --color-coral-900: #7f211a;
+  --color-coral-950: #4d120e;
+  --color-indigo-50: #fff3f0;
+  --color-indigo-100: #ffe4df;
+  --color-indigo-200: #ffcfc6;
+  --color-indigo-300: #ffa899;
+  --color-indigo-400: #fa7f6c;
+  --color-indigo-500: #f4634f;
+  --color-indigo-600: #d9493c;
+  --color-indigo-700: #c93a2e;
+  --color-indigo-800: #a62c23;
+  --color-indigo-900: #7f211a;
+  --color-indigo-950: #4d120e;
 
-  /* Success — green (distinct from teal; replaces emerald) */
-  --color-emerald-50: #edf8f0;
-  --color-emerald-100: #d3eedb;
-  --color-emerald-200: #a6dbb5;
-  --color-emerald-300: #6fc088;
-  --color-emerald-400: #3fa263;
-  --color-emerald-500: #1e874a;
-  --color-emerald-600: #137039;
-  --color-emerald-700: #125a30;
-  --color-emerald-800: #114a29;
-  --color-emerald-900: #0f3d23;
-  --color-emerald-950: #08241a;
+  /* Success — sage (replaces emerald) */
+  --color-emerald-50: #eaf6f1;
+  --color-emerald-100: #d5ece2;
+  --color-emerald-200: #bfe3d4;
+  --color-emerald-300: #93cfba;
+  --color-emerald-400: #63b394;
+  --color-emerald-500: #3e8f73;
+  --color-emerald-600: #2f7a61;
+  --color-emerald-700: #26654f;
+  --color-emerald-800: #20523f;
+  --color-emerald-900: #1c4435;
+  --color-emerald-950: #0f251c;
 
-  /* Warning — Brass (replaces amber) */
-  --color-amber-50: #fbf3e3;
-  --color-amber-100: #f6e5c4;
-  --color-amber-200: #ebcf93;
-  --color-amber-300: #deb25c;
-  --color-amber-400: #ce9530;
-  --color-amber-500: #b67c17;
-  --color-amber-600: #986314;
-  --color-amber-700: #7c4f14;
-  --color-amber-800: #653f14;
-  --color-amber-900: #553615;
-  --color-amber-950: #3a240d;
+  /* Warning — warm amber (replaces brass amber) */
+  --color-amber-50: #fdf6ea;
+  --color-amber-100: #fbeccf;
+  --color-amber-200: #f3d9a8;
+  --color-amber-300: #e8c07a;
+  --color-amber-400: #d9a24a;
+  --color-amber-500: #bf8624;
+  --color-amber-600: #9a6a14;
+  --color-amber-700: #7c5411;
+  --color-amber-800: #63430f;
+  --color-amber-900: #52380f;
+  --color-amber-950: #33230a;
 
-  /* Danger — refined red (replaces red) */
-  --color-red-50: #fdf1f1;
-  --color-red-100: #fbe0e0;
-  --color-red-200: #f5c2c2;
-  --color-red-300: #ec9a9a;
-  --color-red-400: #de6a6a;
-  --color-red-500: #cc4040;
-  --color-red-600: #b42a2a;
-  --color-red-700: #962020;
-  --color-red-800: #7a1d1d;
-  --color-red-900: #661d1d;
-  --color-red-950: #3f1212;
+  /* Danger — berry (replaces red) */
+  --color-red-50: #fdeef1;
+  --color-red-100: #fbdde3;
+  --color-red-200: #f6cbd3;
+  --color-red-300: #eea4b1;
+  --color-red-400: #e0778a;
+  --color-red-500: #d1475e;
+  --color-red-600: #b83a50;
+  --color-red-700: #9c2f43;
+  --color-red-800: #812838;
+  --color-red-900: #6b2430;
+  --color-red-950: #3f1219;
 
-  /* Info — azure (replaces sky + blue) */
-  --color-sky-50: #eef4fd;
-  --color-sky-100: #dce9fb;
-  --color-sky-200: #bfd5f6;
-  --color-sky-300: #94b8ee;
-  --color-sky-400: #6496e4;
-  --color-sky-500: #3d76d6;
-  --color-sky-600: #2a5cbf;
-  --color-sky-700: #234aa0;
-  --color-sky-800: #223f82;
-  --color-sky-900: #21396b;
-  --color-sky-950: #16264a;
-  --color-blue-50: #eef4fd;
-  --color-blue-100: #dce9fb;
-  --color-blue-200: #bfd5f6;
-  --color-blue-300: #94b8ee;
-  --color-blue-400: #6496e4;
-  --color-blue-500: #3d76d6;
-  --color-blue-600: #2a5cbf;
-  --color-blue-700: #234aa0;
-  --color-blue-800: #223f82;
-  --color-blue-900: #21396b;
-  --color-blue-950: #16264a;
+  /* Info — cool azure (replaces sky + blue) */
+  --color-sky-50: #edf4fd;
+  --color-sky-100: #dbe8fb;
+  --color-sky-200: #c2d6f5;
+  --color-sky-300: #9bbced;
+  --color-sky-400: #6f9ee1;
+  --color-sky-500: #4a7fd2;
+  --color-sky-600: #2f5fa8;
+  --color-sky-700: #294e8a;
+  --color-sky-800: #254271;
+  --color-sky-900: #23395e;
+  --color-sky-950: #16233a;
+  --color-blue-50: #edf4fd;
+  --color-blue-100: #dbe8fb;
+  --color-blue-200: #c2d6f5;
+  --color-blue-300: #9bbced;
+  --color-blue-400: #6f9ee1;
+  --color-blue-500: #4a7fd2;
+  --color-blue-600: #2f5fa8;
+  --color-blue-700: #294e8a;
+  --color-blue-800: #254271;
+  --color-blue-900: #23395e;
+  --color-blue-950: #16233a;
 
-  /* File-type accents — plum + amber-orange (replaces violet + orange) */
-  --color-violet-50: #f1f2fb;
-  --color-violet-100: #e3e5f7;
-  --color-violet-200: #c8ccef;
-  --color-violet-300: #a5abe2;
-  --color-violet-400: #8289d3;
-  --color-violet-500: #666cc2;
-  --color-violet-600: #5456ab;
-  --color-violet-700: #47478f;
-  --color-violet-800: #3d3d74;
-  --color-violet-900: #35365f;
-  --color-violet-950: #232340;
-  --color-orange-50: #fdf2e9;
-  --color-orange-100: #fbe3cf;
-  --color-orange-200: #f6c79f;
+  /* File-type accents — plum + warm clay (replaces violet + orange) */
+  --color-violet-50: #f8eef5;
+  --color-violet-100: #f1dcea;
+  --color-violet-200: #e5bdd8;
+  --color-violet-300: #d394bf;
+  --color-violet-400: #bd6da1;
+  --color-violet-500: #a44f86;
+  --color-violet-600: #8a3f6f;
+  --color-violet-700: #72345c;
+  --color-violet-800: #5f2d4d;
+  --color-violet-900: #512942;
+  --color-violet-950: #2d1224;
+  --color-orange-50: #fdf3ea;
+  --color-orange-100: #fbe4d1;
+  --color-orange-200: #f6c9a4;
   --color-orange-300: #efa76b;
   --color-orange-400: #e88a3f;
-  --color-orange-500: #dd6f22;
-  --color-orange-600: #c65618;
-  --color-orange-700: #a44116;
-  --color-orange-800: #853618;
-  --color-orange-900: #6d3017;
-  --color-orange-950: #3d1809;
+  --color-orange-500: #dc6f1f;
+  --color-orange-600: #bd5814;
+  --color-orange-700: #9e4512;
+  --color-orange-800: #813a14;
+  --color-orange-900: #6b3114;
+  --color-orange-950: #3b1708;
 
   /* Semantic tokens (single source of truth for new work) */
-  --color-canvas: #f7f9f9;
+  --color-canvas: #fff9f6;
   --color-surface: #ffffff;
-  --color-surface-muted: #eef2f1;
-  --color-border: #e1e7e6;
-  --color-border-strong: #cbd5d3;
-  --color-fg: #16211f;
-  --color-fg-secondary: #4b5957;
-  --color-fg-muted: #5e6d6b;
-  --color-fg-subtle: #9ba8a6;
-  --color-brand: #0e6e68;
-  --color-brand-hover: #0b5853;
-  --color-brand-strong: #083633;
-  --color-brand-soft: #edf6f4;
-  --color-accent: #7c4f14;
-  --color-accent-soft: #fbf3e3;
-  --color-success: #125a30;
-  --color-success-soft: #edf8f0;
-  --color-warning: #7c4f14;
-  --color-warning-soft: #fbf3e3;
-  --color-danger: #b42a2a;
-  --color-danger-hover: #962020;
-  --color-danger-soft: #fdf1f1;
-  --color-info: #234aa0;
-  --color-info-soft: #eef4fd;
+  --color-surface-tint: #fff2ec;
+  --color-surface-muted: #fdf0ea;
+  --color-border: #f2e3dd;
+  --color-border-strong: #e7cfc5;
+  --color-fg: #2b1d1a;
+  --color-fg-secondary: #6b5550;
+  --color-fg-muted: #8a716a;
+  --color-fg-subtle: #8a716a;
+  --color-brand: #c93a2e;
+  --color-brand-hover: #a62c23;
+  --color-brand-strong: #7f211a;
+  --color-brand-soft: #fff3f0;
+  --color-accent: #9a6a14;
+  --color-accent-soft: #fdf6ea;
+  --color-success: #2f7a61;
+  --color-success-soft: #eaf6f1;
+  --color-warning: #9a6a14;
+  --color-warning-soft: #fdf6ea;
+  --color-danger: #b83a50;
+  --color-danger-hover: #9c2f43;
+  --color-danger-soft: #fdeef1;
+  --color-info: #2f5fa8;
+  --color-info-soft: #edf4fd;
 
-  /* Sidebar — deep petrol */
-  --color-sidebar: #0a2e2c;
-  --color-sidebar-hover: #123c39;
-  --color-sidebar-active: #14423f;
-  --color-sidebar-fg: #e8f1ef;
-  --color-sidebar-muted: #8fa6a2;
-  --color-sidebar-accent: #e0b25a;
-  --color-sidebar-border: #173e3b;
+  /* Sidebar — warm cream */
+  --color-sidebar: #fffdfb;
+  --color-sidebar-hover: #fff2ec;
+  --color-sidebar-active: #ffe4df;
+  --color-sidebar-fg: #2b1d1a;
+  --color-sidebar-muted: #8a716a;
+  --color-sidebar-accent: #c93a2e;
+  --color-sidebar-border: #f2e3dd;
 
-  --color-background: #f7f9f9;
-  --color-foreground: #16211f;
+  --color-background: #fff9f6;
+  --color-foreground: #2b1d1a;
+
+  /* Radii — cards 24px, controls 14px, inputs 12px */
+  --radius-md: 0.75rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.5rem;
+
+  /* Warm layered elevation */
+  --shadow-warm: 0 1px 2px rgba(80, 35, 25, 0.04),
+    0 12px 32px -16px rgba(120, 50, 35, 0.18);
+  --shadow-warm-lg: 0 2px 4px rgba(80, 35, 25, 0.05),
+    0 28px 60px -28px rgba(117, 47, 35, 0.28);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-bricolage);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -172,5 +196,137 @@
 body {
   background: var(--color-canvas);
   color: var(--color-fg);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: #ffe4df;
+  color: #7f211a;
+}
+
+/*
+  Material layer. Gradient and glass classes are intentionally plain CSS:
+  they are fixed recipes, not per-component styling. Only the surfaces named
+  in docs/design-visual-kopi.md §5 may use glass.
+*/
+@layer components {
+  .bg-mesh-hero {
+    background-color: #fff9f6;
+    background-image:
+      radial-gradient(
+        60% 60% at 15% 0%,
+        rgba(255, 217, 199, 0.85) 0%,
+        rgba(255, 217, 199, 0) 70%
+      ),
+      radial-gradient(
+        55% 55% at 85% 10%,
+        rgba(255, 199, 214, 0.7) 0%,
+        rgba(255, 199, 214, 0) 70%
+      ),
+      radial-gradient(
+        70% 70% at 50% 100%,
+        rgba(255, 233, 216, 0.8) 0%,
+        rgba(255, 233, 216, 0) 70%
+      );
+  }
+
+  .bg-peach-glow {
+    background-image: linear-gradient(160deg, #ffe1cc, #ffc9c4);
+  }
+
+  .bg-mascot-spotlight {
+    background-image: radial-gradient(
+      circle,
+      #ffe8da 0%,
+      #fff4ee 55%,
+      transparent 75%
+    );
+  }
+
+  .bg-cta-coral {
+    background-image: linear-gradient(135deg, #c93a2e, #a62c23);
+  }
+
+  .text-gradient-hero {
+    color: #c93a2e;
+    background-image: linear-gradient(120deg, #c93a2e, #a62c23);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass-strong {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: 0 20px 50px -20px rgba(117, 47, 35, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .glass-soft {
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 10px 30px -14px rgba(201, 58, 46, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .glass-tint {
+    background-color: rgba(255, 240, 234, 0.62);
+    border: 1px solid rgba(244, 99, 79, 0.18);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    box-shadow: 0 16px 40px -18px rgba(201, 58, 46, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .glass-scrim {
+    background-color: rgba(43, 29, 26, 0.28);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+/* Solid fallbacks keep text readable when blur or translucency is unavailable. */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-strong,
+  .glass-soft,
+  .glass-tint {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-strong,
+  .glass-soft,
+  .glass-tint {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Mobile blur stays light and never lands on scrolling containers. */
+@media (max-width: 640px) {
+  .glass-strong,
+  .glass-soft,
+  .glass-tint {
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
