@@ -1,12 +1,14 @@
 import type { LucideIcon } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export interface StatCardProps {
   label: string;
   value: string | number;
   icon: LucideIcon;
   hint?: string;
+  tone?: "default" | "focus";
   className?: string;
 }
 
@@ -15,21 +17,29 @@ export function StatCard({
   value,
   icon: Icon,
   hint,
+  tone = "default",
   className,
 }: StatCardProps) {
   return (
     <Card className={className}>
       <CardContent className="flex items-start justify-between gap-4 p-5">
-        <div className="space-y-1">
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+        <div className="min-w-0 space-y-1">
+          <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
             {label}
           </p>
-          <p className="text-2xl font-semibold tracking-tight text-zinc-900">
+          <p className="text-2xl font-semibold tabular-nums tracking-tight text-fg">
             {value}
           </p>
-          {hint && <p className="text-xs text-zinc-500">{hint}</p>}
+          {hint && <p className="text-xs text-fg-muted">{hint}</p>}
         </div>
-        <span className="flex size-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+        <span
+          className={cn(
+            "flex size-9 shrink-0 items-center justify-center rounded-lg",
+            tone === "focus"
+              ? "bg-coral-100 text-brand"
+              : "bg-coral-50 text-brand",
+          )}
+        >
           <Icon className="size-4.5" aria-hidden />
         </span>
       </CardContent>

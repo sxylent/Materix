@@ -14,13 +14,15 @@ import {
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
-import { FileIcon } from "@/components/files/file-icon";
+import { OrganizerQueue } from "@/components/dashboard/organizer-queue";
 import { StatCard } from "@/components/dashboard/stat-card";
+import { WelcomeHero } from "@/components/dashboard/welcome-hero";
+import { FileIcon } from "@/components/files/file-icon";
+import { Kopi } from "@/components/mascot/kopi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { PageHeader } from "@/components/ui/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/use-auth";
 import { ApiError, apiFetch } from "@/lib/api";
@@ -115,23 +117,6 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Dashboard"
-        description={
-          firstName
-            ? `Selamat datang, ${firstName}. Berikut ringkasan ruang belajar Anda.`
-            : "Ringkasan ruang belajar akademik Anda."
-        }
-        actions={
-          <Button asChild>
-            <Link href="/uploads">
-              <UploadCloud className="size-4" aria-hidden />
-              Unggah berkas
-            </Link>
-          </Button>
-        }
-      />
-
       {error && (
         <div
           role="alert"
@@ -150,6 +135,7 @@ export default function DashboardPage() {
 
       {loading && !data ? (
         <div className="space-y-6">
+          <Skeleton className="h-44 rounded-xl" />
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {Array.from({ length: 4 }).map((_, index) => (
               <Skeleton key={index} className="h-28 rounded-xl" />
@@ -160,267 +146,296 @@ export default function DashboardPage() {
             <Skeleton className="h-64 rounded-xl" />
           </div>
         </div>
-      ) : isEmpty ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>Mulai menyiapkan ruang belajar</CardTitle>
-            <p className="text-sm text-zinc-500">
-              Tiga langkah awal untuk merapikan berkas akademik.
-            </p>
-          </CardHeader>
-          <CardContent className="grid gap-4 md:grid-cols-3">
-            {steps.map((step, index) => {
-              const Icon = step.icon;
-
-              return (
-                <div
-                  key={step.title}
-                  className="rounded-lg border border-zinc-200 p-4"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-                      <Icon className="size-4" aria-hidden />
-                    </span>
-                    <span className="text-xs font-semibold text-zinc-400">
-                      Langkah {index + 1}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 text-sm font-semibold text-zinc-900">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-zinc-500">
-                    {step.description}
-                  </p>
-                  <Link
-                    href={step.href}
-                    className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700"
-                  >
-                    {step.action}
-                  </Link>
-                </div>
-              );
-            })}
-          </CardContent>
-        </Card>
       ) : (
-        data && stats && (
-          <>
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <StatCard
-                label="Total berkas"
-                value={stats.total_files}
-                icon={Files}
-                hint={`${stats.unorganized_files} tanpa mata kuliah`}
-              />
-              <StatCard
-                label="Mata kuliah"
-                value={stats.total_courses}
-                icon={BookOpen}
-                hint={
-                  stats.active_semester_name
-                    ? `Semester aktif: ${stats.active_semester_name}`
-                    : `${stats.total_semesters} semester`
-                }
-              />
-              <StatCard
-                label="Penyimpanan terpakai"
-                value={formatBytes(stats.storage_bytes)}
-                icon={HardDrive}
-                hint={`${stats.total_folders} folder`}
-              />
-              <StatCard
-                label="Rekomendasi menunggu"
-                value={stats.pending_classifications}
-                icon={Sparkles}
-                hint={
-                  stats.pending_classifications > 0
-                    ? "Tinjau di Smart Organizer"
-                    : "Tidak ada antrean tinjauan"
-                }
-              />
-            </div>
+        <>
+          {stats && (
+            <WelcomeHero
+              firstName={firstName}
+              totalFiles={stats.total_files}
+              totalCourses={stats.total_courses}
+              pendingClassifications={stats.pending_classifications}
+            />
+          )}
 
-            {stats.overdue_assignments > 0 && (
-              <div
-                role="status"
-                className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="flex items-start gap-2">
-                  <AlertTriangle
-                    className="mt-0.5 size-4 shrink-0"
-                    aria-hidden
-                  />
-                  <span>
-                    {stats.overdue_assignments} tugas melewati tenggat dan belum
-                    selesai.
-                  </span>
-                </div>
-                <Button asChild variant="secondary" size="sm">
-                  <Link href="/assignments">Lihat tugas</Link>
-                </Button>
-              </div>
-            )}
-
-            <div className="grid gap-4 lg:grid-cols-2">
-              <Card>
-                <CardHeader className="flex-row items-center justify-between gap-2">
-                  <CardTitle>Berkas terbaru</CardTitle>
-                  <Link
-                    href="/files"
-                    className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
-                  >
-                    Lihat semua
-                  </Link>
-                </CardHeader>
-                <CardContent>
-                  {data.recent_files.length === 0 ? (
-                    <EmptyState
-                      icon={Files}
-                      title="Belum ada berkas"
-                      description="Unggah dokumen pertama Anda untuk mulai mengorganisasi materi kuliah."
-                      className="border-0 bg-transparent py-8"
-                      action={
-                        <Button asChild variant="secondary" size="sm">
-                          <Link href="/uploads">Unggah berkas</Link>
-                        </Button>
-                      }
-                    />
-                  ) : (
-                    <ul className="divide-y divide-zinc-100">
-                      {data.recent_files.map((file) => (
-                        <li
-                          key={file.id}
-                          className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"
-                        >
-                          <FileIcon extension={file.extension} />
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-medium text-zinc-900">
-                              {file.display_filename}
-                            </p>
-                            <p className="truncate text-xs text-zinc-500">
-                              {file.course_name ?? "Tanpa mata kuliah"} ·{" "}
-                              {formatDateTime(file.uploaded_at)}
-                            </p>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader className="flex-row items-center justify-between gap-2">
-                  <CardTitle>Tenggat terdekat</CardTitle>
-                  <Link
-                    href="/assignments"
-                    className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
-                  >
-                    Lihat tugas
-                  </Link>
-                </CardHeader>
-                <CardContent>
-                  {data.upcoming_assignments.length === 0 ? (
-                    <EmptyState
-                      icon={CalendarClock}
-                      title="Belum ada tenggat mendatang"
-                      description="Tugas dengan tenggat terdekat akan muncul di panel ini."
-                      className="border-0 bg-transparent py-8"
-                      action={
-                        <Button asChild variant="secondary" size="sm">
-                          <Link href="/assignments">
-                            <Plus className="size-4" aria-hidden />
-                            Tambah tugas
-                          </Link>
-                        </Button>
-                      }
-                    />
-                  ) : (
-                    <ul className="divide-y divide-zinc-100">
-                      {data.upcoming_assignments.map((assignment) => (
-                        <li
-                          key={assignment.id}
-                          className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
-                        >
-                          <div className="min-w-0 flex-1 space-y-1">
-                            <p className="truncate text-sm font-medium text-zinc-900">
-                              {assignment.title}
-                            </p>
-                            <p className="text-xs text-zinc-500">
-                              {assignment.course_code ?? "Tanpa kode"} ·{" "}
-                              {formatDateTime(assignment.due_date)}
-                            </p>
-                          </div>
-                          <Badge
-                            variant={
-                              PRIORITY_VARIANTS[assignment.priority] ??
-                              "secondary"
-                            }
-                          >
-                            {PRIORITY_LABELS[assignment.priority] ??
-                              assignment.priority}
-                          </Badge>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-
+          {isEmpty ? (
             <Card>
-              <CardHeader className="flex-row items-center justify-between gap-2">
-                <CardTitle>Mata kuliah</CardTitle>
-                <Link
-                  href="/courses"
-                  className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
-                >
-                  Kelola mata kuliah
-                </Link>
+              <CardHeader className="flex flex-row items-start gap-4 space-y-0">
+                <Kopi pose="welcome" size="md" />
+                <div className="space-y-1 pt-1">
+                  <CardTitle className="font-display text-base">
+                    Mulai menyiapkan ruang belajar
+                  </CardTitle>
+                  <p className="text-sm text-fg-muted">
+                    Tiga langkah awal untuk merapikan berkas akademik.
+                  </p>
+                </div>
               </CardHeader>
-              <CardContent>
-                {data.courses.length === 0 ? (
-                  <EmptyState
-                    icon={BookOpen}
-                    title="Belum ada mata kuliah"
-                    description="Buat semester dan mata kuliah agar berkas dapat dikelompokkan."
-                    className="border-0 bg-transparent py-8"
-                    action={
-                      <Button asChild variant="secondary" size="sm">
-                        <Link href="/courses">Buat mata kuliah</Link>
-                      </Button>
-                    }
-                  />
-                ) : (
-                  <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                    {data.courses.map((course) => (
+              <CardContent className="grid gap-4 md:grid-cols-3">
+                {steps.map((step, index) => {
+                  const Icon = step.icon;
+
+                  return (
+                    <div
+                      key={step.title}
+                      className="rounded-lg border border-border bg-surface-tint/50 p-4"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="flex size-8 items-center justify-center rounded-lg bg-coral-50 text-brand">
+                          <Icon className="size-4" aria-hidden />
+                        </span>
+                        <span className="text-xs font-semibold text-fg-subtle">
+                          Langkah {index + 1}
+                        </span>
+                      </div>
+                      <h3 className="mt-3 text-sm font-semibold text-fg">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1 text-sm leading-relaxed text-fg-muted">
+                        {step.description}
+                      </p>
                       <Link
-                        key={course.id}
-                        href={`/courses/${course.id}`}
-                        className="flex items-start gap-3 rounded-lg border border-zinc-200 p-4 transition-colors hover:border-indigo-200 hover:bg-indigo-50/40"
+                        href={step.href}
+                        className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand hover:text-brand-hover"
                       >
-                        <span
-                          className="mt-1 size-3 shrink-0 rounded-full"
-                          style={{ backgroundColor: course.color }}
-                          aria-hidden
-                        />
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-zinc-900">
-                            {course.course_name}
-                          </p>
-                          <p className="text-xs text-zinc-500">
-                            {course.course_code} · {course.file_count} berkas ·{" "}
-                            {formatBytes(course.storage_bytes)}
-                          </p>
-                        </div>
+                        {step.action}
                       </Link>
-                    ))}
-                  </div>
-                )}
+                    </div>
+                  );
+                })}
               </CardContent>
             </Card>
-          </>
-        )
+          ) : (
+            data &&
+            stats && (
+              <>
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                  <StatCard
+                    label="Total berkas"
+                    value={stats.total_files}
+                    icon={Files}
+                    hint={`${stats.unorganized_files} tanpa mata kuliah`}
+                  />
+                  <StatCard
+                    label="Mata kuliah"
+                    value={stats.total_courses}
+                    icon={BookOpen}
+                    hint={
+                      stats.active_semester_name
+                        ? `Semester aktif: ${stats.active_semester_name}`
+                        : `${stats.total_semesters} semester`
+                    }
+                  />
+                  <StatCard
+                    label="Penyimpanan terpakai"
+                    value={formatBytes(stats.storage_bytes)}
+                    icon={HardDrive}
+                    hint={`${stats.total_folders} folder`}
+                  />
+                  <StatCard
+                    label="Rekomendasi menunggu"
+                    value={stats.pending_classifications}
+                    icon={Sparkles}
+                    tone="focus"
+                    hint={
+                      stats.pending_classifications > 0
+                        ? "Tinjau di Smart Organizer"
+                        : "Tidak ada antrean tinjauan"
+                    }
+                  />
+                </div>
+
+                {stats.overdue_assignments > 0 && (
+                  <div
+                    role="status"
+                    className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="flex items-start gap-2">
+                      <AlertTriangle
+                        className="mt-0.5 size-4 shrink-0"
+                        aria-hidden
+                      />
+                      <span>
+                        {stats.overdue_assignments} tugas melewati tenggat dan
+                        belum selesai.
+                      </span>
+                    </div>
+                    <Button asChild variant="secondary" size="sm">
+                      <Link href="/assignments">Lihat tugas</Link>
+                    </Button>
+                  </div>
+                )}
+
+                <OrganizerQueue pending={stats.pending_classifications} />
+
+                <div className="grid gap-4 lg:grid-cols-2">
+                  <Card>
+                    <CardHeader className="flex-row items-center justify-between gap-2">
+                      <CardTitle className="font-display">
+                        Berkas terbaru
+                      </CardTitle>
+                      <Link
+                        href="/files"
+                        className="text-sm font-medium text-brand hover:text-brand-hover"
+                      >
+                        Lihat semua
+                      </Link>
+                    </CardHeader>
+                    <CardContent>
+                      {data.recent_files.length === 0 ? (
+                        <EmptyState
+                          icon={Files}
+                          mascot="empty-files"
+                          title="Belum ada berkas"
+                          description="Unggah dokumen pertama Anda untuk mulai mengorganisasi materi kuliah."
+                          className="border-0 bg-transparent py-8"
+                          action={
+                            <Button asChild variant="secondary" size="sm">
+                              <Link href="/uploads">Unggah berkas</Link>
+                            </Button>
+                          }
+                        />
+                      ) : (
+                        <ul className="divide-y divide-border">
+                          {data.recent_files.map((file) => (
+                            <li
+                              key={file.id}
+                              className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"
+                            >
+                              <FileIcon extension={file.extension} />
+                              <div className="min-w-0 flex-1">
+                                <p className="truncate text-sm font-medium text-fg">
+                                  {file.display_filename}
+                                </p>
+                                <p className="truncate text-xs text-fg-muted">
+                                  {file.course_name ?? "Tanpa mata kuliah"} ·{" "}
+                                  {formatDateTime(file.uploaded_at)}
+                                </p>
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader className="flex-row items-center justify-between gap-2">
+                      <CardTitle className="font-display">
+                        Tenggat terdekat
+                      </CardTitle>
+                      <Link
+                        href="/assignments"
+                        className="text-sm font-medium text-brand hover:text-brand-hover"
+                      >
+                        Lihat tugas
+                      </Link>
+                    </CardHeader>
+                    <CardContent>
+                      {data.upcoming_assignments.length === 0 ? (
+                        <EmptyState
+                          icon={CalendarClock}
+                          mascot="empty-assignments"
+                          title="Belum ada tenggat mendatang"
+                          description="Tugas dengan tenggat terdekat akan muncul di panel ini."
+                          className="border-0 bg-transparent py-8"
+                          action={
+                            <Button asChild variant="secondary" size="sm">
+                              <Link href="/assignments">
+                                <Plus className="size-4" aria-hidden />
+                                Tambah tugas
+                              </Link>
+                            </Button>
+                          }
+                        />
+                      ) : (
+                        <ul className="divide-y divide-border">
+                          {data.upcoming_assignments.map((assignment) => (
+                            <li
+                              key={assignment.id}
+                              className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+                            >
+                              <div className="min-w-0 flex-1 space-y-1">
+                                <p className="truncate text-sm font-medium text-fg">
+                                  {assignment.title}
+                                </p>
+                                <p className="text-xs text-fg-muted">
+                                  {assignment.course_code ?? "Tanpa kode"} ·{" "}
+                                  {formatDateTime(assignment.due_date)}
+                                </p>
+                              </div>
+                              <Badge
+                                variant={
+                                  PRIORITY_VARIANTS[assignment.priority] ??
+                                  "secondary"
+                                }
+                              >
+                                {PRIORITY_LABELS[assignment.priority] ??
+                                  assignment.priority}
+                              </Badge>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <Card>
+                  <CardHeader className="flex-row items-center justify-between gap-2">
+                    <CardTitle className="font-display">Mata kuliah</CardTitle>
+                    <Link
+                      href="/courses"
+                      className="text-sm font-medium text-brand hover:text-brand-hover"
+                    >
+                      Kelola mata kuliah
+                    </Link>
+                  </CardHeader>
+                  <CardContent>
+                    {data.courses.length === 0 ? (
+                      <EmptyState
+                        icon={BookOpen}
+                        mascot="empty-courses"
+                        title="Belum ada mata kuliah"
+                        description="Buat semester dan mata kuliah agar berkas dapat dikelompokkan."
+                        className="border-0 bg-transparent py-8"
+                        action={
+                          <Button asChild variant="secondary" size="sm">
+                            <Link href="/courses">Buat mata kuliah</Link>
+                          </Button>
+                        }
+                      />
+                    ) : (
+                      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                        {data.courses.map((course) => (
+                          <Link
+                            key={course.id}
+                            href={`/courses/${course.id}`}
+                            className="flex items-start gap-3 rounded-lg border border-border p-4 transition-[border-color,background-color,box-shadow] hover:border-coral-200 hover:bg-coral-50/40 hover:shadow-warm"
+                          >
+                            <span
+                              className="mt-1 size-3 shrink-0 rounded-full"
+                              style={{ backgroundColor: course.color }}
+                              aria-hidden
+                            />
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-semibold text-fg">
+                                {course.course_name}
+                              </p>
+                              <p className="text-xs text-fg-muted">
+                                {course.course_code} · {course.file_count}{" "}
+                                berkas · {formatBytes(course.storage_bytes)}
+                              </p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </>
+            )
+          )}
+        </>
       )}
     </div>
   );
