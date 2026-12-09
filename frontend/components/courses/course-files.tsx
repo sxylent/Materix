@@ -187,9 +187,9 @@ export function CourseFiles({ courseId, onChanged }: CourseFilesProps) {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
-      <aside className="h-fit rounded-xl border border-zinc-200 bg-white p-2">
+      <aside className="h-fit rounded-xl border border-border bg-surface p-2">
         <div className="flex items-center justify-between px-2 pb-2 pt-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-fg-muted">
             Folder
           </p>
           <Button
@@ -223,10 +223,10 @@ export function CourseFiles({ courseId, onChanged }: CourseFilesProps) {
       <div className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-semibold text-zinc-900">
+            <h3 className="truncate text-sm font-semibold text-fg">
               {selectedFolder ? selectedFolder.folder_name : "Semua berkas"}
             </h3>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-fg-muted">
               {total} berkas pada tampilan ini
             </p>
           </div>
@@ -277,7 +277,7 @@ export function CourseFiles({ courseId, onChanged }: CourseFilesProps) {
         )}
 
         {!loading && !error && (
-          <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+          <div className="overflow-hidden rounded-xl border border-border bg-surface">
             <FileTable
               files={files}
               onChanged={reload}

@@ -131,8 +131,8 @@ export function FileTable({
                 className={cn(
                   "w-full text-left truncate font-medium transition-colors",
                   previewable
-                    ? "text-zinc-900 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                    : "text-zinc-500 cursor-default",
+                    ? "text-fg hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    : "text-fg-muted cursor-default",
                 )}
                 aria-label={
                   previewable
@@ -142,7 +142,7 @@ export function FileTable({
               >
                 {file.display_filename}
               </button>
-              <p className="truncate text-xs text-zinc-500">
+              <p className="truncate text-xs text-fg-muted">
                 {showCourse
                   ? `${file.course_name ?? "Tanpa mata kuliah"}${
                       file.folder_name ? ` · ${file.folder_name}` : ""
@@ -150,7 +150,7 @@ export function FileTable({
                   : (file.folder_name ?? "Tanpa folder")}
               </p>
               {file.original_filename !== file.display_filename && (
-                <p className="truncate text-xs text-zinc-400">
+                <p className="truncate text-xs text-fg-subtle">
                   Asli: {file.original_filename}
                 </p>
               )}

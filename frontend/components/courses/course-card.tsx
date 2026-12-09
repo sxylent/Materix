@@ -22,7 +22,7 @@ interface CourseCardProps {
 
 export function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
   return (
-    <Card className="relative overflow-hidden">
+    <Card className="relative overflow-hidden transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-warm-lg">
       <span
         className="absolute inset-x-0 top-0 h-1"
         style={{ backgroundColor: course.color }}
@@ -33,11 +33,11 @@ export function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
           <div className="min-w-0">
             <Link
               href={`/courses/${course.id}`}
-              className="block truncate text-sm font-semibold text-zinc-900 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className="block truncate text-sm font-semibold text-fg hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               {course.course_name}
             </Link>
-            <p className="mt-0.5 text-xs font-medium text-zinc-500">
+            <p className="mt-0.5 text-xs font-medium text-fg-muted">
               {course.course_code}
             </p>
           </div>
@@ -47,7 +47,7 @@ export function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
               <button
                 type="button"
                 aria-label={`Aksi untuk ${course.course_name}`}
-                className="rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className="rounded-md p-1.5 text-fg-subtle transition-colors hover:bg-surface-muted hover:text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 <MoreHorizontal className="size-4" aria-hidden />
               </button>
@@ -66,12 +66,12 @@ export function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
         </div>
 
         {course.description && (
-          <p className="line-clamp-2 text-xs leading-relaxed text-zinc-500">
+          <p className="line-clamp-2 text-xs leading-relaxed text-fg-muted">
             {course.description}
           </p>
         )}
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
           <Badge variant="secondary">{course.file_count} berkas</Badge>
           <Badge variant="outline">{formatBytes(course.storage_bytes)}</Badge>
         </div>

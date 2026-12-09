@@ -131,18 +131,18 @@ export function SemesterDialog({
             </Select>
           </div>
 
-          <label className="flex items-start gap-2 rounded-lg border border-zinc-200 p-3 text-sm">
+          <label className="flex items-start gap-2 rounded-lg border border-border p-3 text-sm">
             <input
               type="checkbox"
               checked={isActive}
               onChange={(event) => setIsActive(event.target.checked)}
-              className="mt-0.5 size-4 accent-indigo-600"
+              className="mt-0.5 size-4 accent-brand"
             />
             <span>
-              <span className="block font-medium text-zinc-800">
+              <span className="block font-medium text-fg">
                 Jadikan semester aktif
               </span>
-              <span className="block text-xs text-zinc-500">
+              <span className="block text-xs text-fg-muted">
                 Semester aktif lain akan dinonaktifkan.
               </span>
             </span>

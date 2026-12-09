@@ -173,7 +173,7 @@ export function CourseDialog({
           </div>
 
           <fieldset className="space-y-2">
-            <legend className="text-sm font-medium text-zinc-800">Warna</legend>
+            <legend className="text-sm font-medium text-fg">Warna</legend>
             <div className="flex flex-wrap gap-2">
               {COURSE_COLORS.map((option) => (
                 <button
@@ -183,9 +183,9 @@ export function CourseDialog({
                   aria-label={`Pilih warna ${option}`}
                   aria-pressed={color === option}
                   className={cn(
-                    "size-8 rounded-full border-2 transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600",
+                    "size-8 rounded-full border-2 transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
                     color === option
-                      ? "scale-110 border-zinc-900"
+                      ? "scale-110 border-brand"
                       : "border-transparent",
                   )}
                   style={{ backgroundColor: option }}

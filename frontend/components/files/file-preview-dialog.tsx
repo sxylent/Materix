@@ -102,7 +102,7 @@ export function FilePreviewDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex h-[92vh] max-w-6xl flex-col gap-0 overflow-hidden p-0">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-200 px-5 py-4 pr-14">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-5 py-4 pr-14">
           <div className="min-w-0">
             <DialogTitle className="truncate text-base">
               {file.display_filename}
@@ -129,7 +129,7 @@ export function FilePreviewDialog({
               </Button>
             )}
             {positionLabel && (
-              <span className="text-xs text-zinc-500">{positionLabel}</span>
+              <span className="text-xs text-fg-muted">{positionLabel}</span>
             )}
             {onNext && (
               <Button
@@ -158,30 +158,30 @@ export function FilePreviewDialog({
         </div>
 
         <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_300px]">
-          <div className="min-h-0 bg-zinc-100 p-3">
+          <div className="min-h-0 bg-surface-muted p-3">
             {previewable ? (
               isPdf ? (
                 <iframe
                   src={previewUrl}
                   title={`Pratinjau ${file.display_filename}`}
-                  className="h-full w-full rounded-lg border border-zinc-200 bg-white"
+                  className="h-full w-full rounded-lg border border-border bg-surface"
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={previewUrl}
                   alt={`Pratinjau ${file.display_filename}`}
-                  className="mx-auto h-full w-auto max-w-full rounded-lg border border-zinc-200 bg-white object-contain"
+                  className="mx-auto h-full w-auto max-w-full rounded-lg border border-border bg-surface object-contain"
                 />
               )
             ) : (
-              <div className="flex h-full min-h-48 flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-zinc-300 bg-white p-8 text-center">
-                <FileWarning className="size-8 text-zinc-400" aria-hidden />
+              <div className="flex h-full min-h-48 flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border-strong bg-surface p-8 text-center">
+                <FileWarning className="size-8 text-fg-subtle" aria-hidden />
                 <div>
-                  <p className="font-medium text-zinc-800">
+                  <p className="font-medium text-fg">
                     Pratinjau belum tersedia untuk format .{file.extension}
                   </p>
-                  <p className="mt-1 text-sm text-zinc-500">
+                  <p className="mt-1 text-sm text-fg-muted">
                     Unduh berkas untuk membukanya di aplikasi yang sesuai. Tidak
                     ada pratinjau palsu yang ditampilkan.
                   </p>
@@ -194,47 +194,47 @@ export function FilePreviewDialog({
             )}
           </div>
 
-          <aside className="min-h-0 overflow-y-auto border-t border-zinc-200 bg-white p-5 lg:border-l lg:border-t-0">
-            <div className="flex items-center gap-2 text-sm font-semibold text-zinc-800">
+          <aside className="min-h-0 overflow-y-auto border-t border-border bg-surface p-5 lg:border-l lg:border-t-0">
+            <div className="flex items-center gap-2 text-sm font-semibold text-fg">
               <Info className="size-4" aria-hidden />
               Informasi berkas
             </div>
 
             <dl className="mt-4 space-y-3 text-sm">
               <div>
-                <dt className="text-xs uppercase tracking-wide text-zinc-500">
+                <dt className="text-xs uppercase tracking-wide text-fg-muted">
                   Mata kuliah
                 </dt>
-                <dd className="mt-1 text-zinc-800">
+                <dd className="mt-1 text-fg">
                   {file.course_name ?? "Tanpa mata kuliah"}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-zinc-500">
+                <dt className="text-xs uppercase tracking-wide text-fg-muted">
                   Jenis dokumen
                 </dt>
-                <dd className="mt-1 text-zinc-800">
+                <dd className="mt-1 text-fg">
                   {documentTypeLabel(file.document_type)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-zinc-500">
+                <dt className="text-xs uppercase tracking-wide text-fg-muted">
                   Ukuran
                 </dt>
-                <dd className="mt-1 text-zinc-800">
+                <dd className="mt-1 text-fg">
                   {formatBytes(file.file_size)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-zinc-500">
+                <dt className="text-xs uppercase tracking-wide text-fg-muted">
                   Diunggah
                 </dt>
-                <dd className="mt-1 text-zinc-800">
+                <dd className="mt-1 text-fg">
                   {formatDateTime(file.uploaded_at)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-zinc-500">
+                <dt className="text-xs uppercase tracking-wide text-fg-muted">
                   Ekstensi
                 </dt>
                 <dd className="mt-1">
@@ -243,18 +243,18 @@ export function FilePreviewDialog({
               </div>
               {extractionLabel && (
                 <div>
-                  <dt className="text-xs uppercase tracking-wide text-zinc-500">
+                  <dt className="text-xs uppercase tracking-wide text-fg-muted">
                     Ekstraksi teks
                   </dt>
-                  <dd className="mt-1 text-zinc-800">{extractionLabel}</dd>
+                  <dd className="mt-1 text-fg">{extractionLabel}</dd>
                 </div>
               )}
               {file.topic && (
                 <div>
-                  <dt className="text-xs uppercase tracking-wide text-zinc-500">
+                  <dt className="text-xs uppercase tracking-wide text-fg-muted">
                     Topik
                   </dt>
-                  <dd className="mt-1 text-zinc-800">{file.topic}</dd>
+                  <dd className="mt-1 text-fg">{file.topic}</dd>
                 </div>
               )}
             </dl>

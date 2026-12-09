@@ -212,6 +212,7 @@ export default function CoursesPage() {
       {!loading && !error && semesters.length === 0 && (
         <EmptyState
           icon={CalendarDays}
+          mascot="empty-courses"
           title="Belum ada semester"
           description="Buat semester terlebih dahulu untuk mulai mengelompokkan mata kuliah dan berkas."
           action={<Button onClick={openCreateSemester}>Buat semester</Button>}
@@ -227,7 +228,7 @@ export default function CoursesPage() {
               <section key={semester.id} className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base font-semibold text-zinc-900">
+                    <h2 className="text-base font-semibold text-fg">
                       {semester.name}
                     </h2>
                     <Badge variant="outline">
@@ -272,7 +273,7 @@ export default function CoursesPage() {
                           Hapus semester
                         </DropdownMenuItem>
                         {semester.course_count > 0 && (
-                          <p className="px-2.5 py-1.5 text-xs text-zinc-400">
+                          <p className="px-2.5 py-1.5 text-xs text-fg-subtle">
                             Hapus mata kuliah terlebih dahulu.
                           </p>
                         )}
@@ -282,12 +283,12 @@ export default function CoursesPage() {
                 </div>
 
                 {semesterCourses.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-zinc-300 bg-white/60 px-4 py-8 text-center">
-                    <BookOpen className="mx-auto size-6 text-zinc-300" aria-hidden />
-                    <p className="mt-2 text-sm font-medium text-zinc-700">
+                  <div className="rounded-xl border border-dashed border-border-strong bg-surface/60 px-4 py-8 text-center">
+                    <BookOpen className="mx-auto size-6 text-fg-subtle" aria-hidden />
+                    <p className="mt-2 text-sm font-medium text-fg-secondary">
                       Belum ada mata kuliah
                     </p>
-                    <p className="mt-1 text-xs text-zinc-500">
+                    <p className="mt-1 text-xs text-fg-muted">
                       Tambahkan mata kuliah untuk semester ini.
                     </p>
                     <Button

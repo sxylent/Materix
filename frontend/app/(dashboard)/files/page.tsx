@@ -239,7 +239,7 @@ export default function FilesPage() {
       )}
 
       {!loading && !error && (
-        <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+        <div className="overflow-hidden rounded-xl border border-border bg-surface">
           <FileTable
             files={files}
             onChanged={reload}
@@ -250,6 +250,7 @@ export default function FilesPage() {
               hasFilters ? (
                 <EmptyState
                   icon={SearchX}
+                  mascot="search-empty"
                   title="Tidak ada berkas yang cocok"
                   description="Coba ubah kata kunci atau filter yang digunakan."
                   action={
@@ -261,6 +262,7 @@ export default function FilesPage() {
               ) : (
                 <EmptyState
                   icon={FolderOpen}
+                  mascot="empty-files"
                   title="Belum ada berkas"
                   description="Berkas yang diunggah ke CampusVault akan muncul di sini. Anda bisa mulai dari Upload Center."
                   action={

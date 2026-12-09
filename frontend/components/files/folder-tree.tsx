@@ -56,20 +56,20 @@ export function FolderTree({
           className={cn(
             "group flex items-center gap-1 rounded-md pr-1 transition-colors",
             selectedId === folder.id
-              ? "bg-indigo-50 text-indigo-700"
-              : "text-zinc-700 hover:bg-zinc-50",
+              ? "bg-coral-50 text-brand-hover"
+              : "text-fg-secondary hover:bg-surface-tint",
           )}
         >
           <button
             type="button"
             onClick={() => onSelect(folder.id)}
-            className="flex min-w-0 flex-1 items-center gap-2 rounded-md py-2 pr-1 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-md py-2 pr-1 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             style={{ paddingLeft: `${depth * 16 + 8}px` }}
           >
             <FolderIcon
               className={cn(
                 "size-4 shrink-0",
-                selectedId === folder.id ? "text-indigo-600" : "text-zinc-400",
+                selectedId === folder.id ? "text-brand" : "text-fg-subtle",
               )}
               aria-hidden
             />
@@ -123,16 +123,16 @@ export function FolderTree({
         type="button"
         onClick={() => onSelect(null)}
         className={cn(
-          "flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600",
+          "flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
           selectedId === null
-            ? "bg-indigo-50 text-indigo-700"
-            : "text-zinc-700 hover:bg-zinc-50",
+            ? "bg-coral-50 text-brand-hover"
+            : "text-fg-secondary hover:bg-surface-tint",
         )}
       >
         <FolderIcon
           className={cn(
             "size-4",
-            selectedId === null ? "text-indigo-600" : "text-zinc-400",
+            selectedId === null ? "text-brand" : "text-fg-subtle",
           )}
           aria-hidden
         />

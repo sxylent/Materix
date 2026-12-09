@@ -69,8 +69,8 @@ export function DataTable<T>({
                     type="button"
                     onClick={() => onSortChange(column.key)}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600",
-                      active && "text-zinc-900",
+                      "inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                      active && "text-fg",
                     )}
                   >
                     {column.header}

@@ -24,8 +24,8 @@ const extensionMap: Record<string, FileVisual> = {
   pptx: { icon: Presentation, className: "bg-orange-50 text-orange-600" },
   xls: { icon: FileSpreadsheet, className: "bg-emerald-50 text-emerald-600" },
   xlsx: { icon: FileSpreadsheet, className: "bg-emerald-50 text-emerald-600" },
-  txt: { icon: FileText, className: "bg-zinc-100 text-zinc-600" },
-  md: { icon: FileCode, className: "bg-zinc-100 text-zinc-600" },
+  txt: { icon: FileText, className: "bg-surface-muted text-fg-secondary" },
+  md: { icon: FileCode, className: "bg-surface-muted text-fg-secondary" },
   png: { icon: FileImage, className: "bg-violet-50 text-violet-600" },
   jpg: { icon: FileImage, className: "bg-violet-50 text-violet-600" },
   jpeg: { icon: FileImage, className: "bg-violet-50 text-violet-600" },
@@ -36,7 +36,7 @@ const extensionMap: Record<string, FileVisual> = {
 
 const fallback: FileVisual = {
   icon: File,
-  className: "bg-zinc-100 text-zinc-600",
+  className: "bg-surface-muted text-fg-secondary",
 };
 
 export function FileIcon({

@@ -30,7 +30,7 @@ export function ExtractionBadge({
   pageCount?: number | null;
 }) {
   if (!status) {
-    return <span className="text-xs text-zinc-400">—</span>;
+    return <span className="text-xs text-fg-subtle">—</span>;
   }
 
   return (

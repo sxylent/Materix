@@ -55,7 +55,7 @@ export default function CourseDetailPage() {
 
   return (
     <div className="space-y-6">
-      <Button asChild variant="ghost" size="sm" className="-ml-2 w-fit text-zinc-500">
+      <Button asChild variant="ghost" size="sm" className="-ml-2 w-fit text-fg-muted">
         <Link href="/courses">
           <ArrowLeft className="size-4" aria-hidden />
           Kembali ke mata kuliah
@@ -77,7 +77,10 @@ export default function CourseDetailPage() {
 
       {!loading && course && (
         <>
-          <div className="flex items-start gap-3">
+          <div
+            className="flex items-start gap-3 rounded-xl border border-border p-5"
+            style={{ backgroundColor: `${course.color}14` }}
+          >
             <span
               className="mt-1 size-4 shrink-0 rounded-full"
               style={{ backgroundColor: course.color }}
@@ -85,12 +88,12 @@ export default function CourseDetailPage() {
             />
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
+                <h1 className="font-display text-2xl font-semibold tracking-tight text-fg">
                   {course.course_name}
                 </h1>
                 <Badge variant="outline">{course.course_code}</Badge>
               </div>
-              <p className="text-sm text-zinc-500">
+              <p className="text-sm text-fg-muted">
                 {course.semester_name} · Dibuat {formatDateTime(course.created_at)}
               </p>
             </div>
@@ -99,20 +102,20 @@ export default function CourseDetailPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Card>
               <CardContent className="p-5">
-                <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+                <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                   Berkas
                 </p>
-                <p className="mt-1 text-2xl font-semibold text-zinc-900">
+                <p className="mt-1 text-2xl font-semibold text-fg">
                   {course.file_count}
                 </p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-5">
-                <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+                <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                   Penyimpanan
                 </p>
-                <p className="mt-1 text-2xl font-semibold text-zinc-900">
+                <p className="mt-1 text-2xl font-semibold text-fg">
                   {formatBytes(course.storage_bytes)}
                 </p>
               </CardContent>
@@ -135,13 +138,13 @@ export default function CourseDetailPage() {
             <TabsContent value="about">
               <Card>
                 <CardHeader>
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-coral-50 text-brand">
                     <BookOpen className="size-4.5" aria-hidden />
                   </span>
                   <CardTitle className="pt-2">Deskripsi</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm leading-relaxed text-zinc-600">
+                  <p className="text-sm leading-relaxed text-fg-secondary">
                     {course.description ?? "Mata kuliah ini belum memiliki deskripsi."}
                   </p>
                 </CardContent>

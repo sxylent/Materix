@@ -116,7 +116,7 @@ export function FileDetailDialog({
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 break-all">
-            <FileSearch className="size-4 shrink-0 text-indigo-600" aria-hidden />
+            <FileSearch className="size-4 shrink-0 text-brand" aria-hidden />
             {file.display_filename}
           </DialogTitle>
           <DialogDescription>
@@ -128,7 +128,7 @@ export function FileDetailDialog({
         <div className="space-y-5">
           <dl className="grid grid-cols-2 gap-3 text-sm">
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+              <dt className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                 Jenis
               </dt>
               <dd className="mt-1">
@@ -136,41 +136,41 @@ export function FileDetailDialog({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+              <dt className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                 Ukuran
               </dt>
-              <dd className="mt-1 text-zinc-800">{formatBytes(file.file_size)}</dd>
+              <dd className="mt-1 text-fg">{formatBytes(file.file_size)}</dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+              <dt className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                 Mata kuliah
               </dt>
-              <dd className="mt-1 text-zinc-800">
+              <dd className="mt-1 text-fg">
                 {file.course_name ?? "Tanpa mata kuliah"}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+              <dt className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                 Folder
               </dt>
-              <dd className="mt-1 text-zinc-800">
+              <dd className="mt-1 text-fg">
                 {file.folder_name ?? "Tanpa folder"}
               </dd>
             </div>
             <div className="col-span-2">
-              <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+              <dt className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                 Diunggah
               </dt>
-              <dd className="mt-1 text-zinc-800">
+              <dd className="mt-1 text-fg">
                 {formatDateTime(file.uploaded_at)}
               </dd>
             </div>
           </dl>
 
-          <div className="rounded-lg border border-zinc-200 p-4">
+          <div className="rounded-lg border border-border p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <p className="text-sm font-semibold text-zinc-900">
+                <p className="text-sm font-semibold text-fg">
                   Ekstraksi teks
                 </p>
                 <ExtractionBadge
@@ -179,7 +179,7 @@ export function FileDetailDialog({
                 />
               </div>
               {detail?.processed_at && (
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-fg-muted">
                   Diproses {formatDateTime(detail.processed_at)}
                 </p>
               )}
@@ -197,7 +197,7 @@ export function FileDetailDialog({
             )}
 
             {!loading && missing && !error && (
-              <p className="mt-3 text-sm text-zinc-600">
+              <p className="mt-3 text-sm text-fg-secondary">
                 Berkas ini belum memiliki catatan ekstraksi. Jalankan ekstraksi
                 untuk memproses teksnya secara lokal.
               </p>
@@ -206,7 +206,7 @@ export function FileDetailDialog({
             {!loading && detail && (
               <div className="mt-3 space-y-2">
                 {detail.page_count !== null && (
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-fg-muted">
                     Jumlah halaman: {detail.page_count}
                   </p>
                 )}
@@ -219,10 +219,10 @@ export function FileDetailDialog({
 
                 {preview ? (
                   <>
-                    <pre className="max-h-64 overflow-auto whitespace-pre-wrap rounded-md bg-zinc-50 p-3 text-xs leading-relaxed text-zinc-700 ring-1 ring-inset ring-zinc-200">
+                    <pre className="max-h-64 overflow-auto whitespace-pre-wrap rounded-md bg-surface-tint p-3 text-xs leading-relaxed text-fg-secondary ring-1 ring-inset ring-border">
                       {preview}
                     </pre>
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-xs text-fg-muted">
                       Cuplikan teks hasil ekstraksi lokal
                       {detail.extracted_text.length > PREVIEW_LIMIT
                         ? ` (${detail.extracted_text.length.toLocaleString("id-ID")} karakter tersimpan)`
@@ -232,7 +232,7 @@ export function FileDetailDialog({
                   </>
                 ) : (
                   !detail.extraction_error && (
-                    <p className="text-sm text-zinc-600">
+                    <p className="text-sm text-fg-secondary">
                       Tidak ada teks yang dapat ditampilkan untuk berkas ini.
                     </p>
                   )
