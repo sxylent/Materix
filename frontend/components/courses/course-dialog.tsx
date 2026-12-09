@@ -27,14 +27,14 @@ import { cn } from "@/lib/utils";
 import type { Course, Semester } from "@/types/course";
 
 export const COURSE_COLORS = [
-  "#6366f1",
-  "#0ea5e9",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#8b5cf6",
-  "#ec4899",
-  "#64748b",
+  "#c93a2e",
+  "#e07a3f",
+  "#b8862b",
+  "#4f7a4a",
+  "#2f7f7a",
+  "#3f6ea8",
+  "#8a5a9e",
+  "#8a716a",
 ];
 
 interface CourseDialogProps {

@@ -367,7 +367,7 @@ export default function AssignmentsPage() {
 
       {/* Course filter */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm font-medium text-zinc-600">Mata kuliah</span>
+        <span className="text-sm font-medium text-fg-secondary">Mata kuliah</span>
         <Select
           value={courseFilter}
           onValueChange={(value) => {
@@ -417,11 +417,12 @@ export default function AssignmentsPage() {
           <TabsContent key={item.value} value={item.value}>
             {loading ? (
               <div className="flex justify-center py-12">
-                <Loader2 className="size-8 animate-spin text-indigo-600" aria-hidden />
+                <Loader2 className="size-8 animate-spin text-brand" aria-hidden />
               </div>
             ) : error ? null : sortedAssignments.length === 0 ? (
               <EmptyState
                 icon={FileText}
+                mascot={tab === "overdue" ? "overdue" : "empty-assignments"}
                 title="Belum ada tugas"
                 description={
                   tab === "overdue"
@@ -460,21 +461,21 @@ export default function AssignmentsPage() {
                           <TableRow key={assignment.id}>
                             <TableCell>
                               <div>
-                                <p className="font-medium text-zinc-900">{assignment.title}</p>
+                                <p className="font-medium text-fg">{assignment.title}</p>
                                 {assignment.description && (
-                                  <p className="text-sm text-zinc-500 line-clamp-1">{assignment.description}</p>
+                                  <p className="text-sm text-fg-muted line-clamp-1">{assignment.description}</p>
                                 )}
                               </div>
                             </TableCell>
                             <TableCell>
-                              <span className="text-sm text-zinc-700">
+                              <span className="text-sm text-fg-secondary">
                                 {assignment.course_code ? `${assignment.course_code}` : assignment.course_name || "-"}
                               </span>
                             </TableCell>
                             <TableCell>
                               <div className="flex items-center gap-1.5">
-                                <Calendar className="size-4 text-zinc-400" aria-hidden />
-                                <span className={isPast(parseISO(assignment.due_date)) && assignment.status !== "completed" ? "text-red-600 font-medium" : "text-zinc-700"}>
+                                <Calendar className="size-4 text-fg-subtle" aria-hidden />
+                                <span className={isPast(parseISO(assignment.due_date)) && assignment.status !== "completed" ? "text-red-600 font-medium" : "text-fg-secondary"}>
                                   {format(parseISO(assignment.due_date), "d MMM yyyy", { locale: localeId })}
                                 </span>
                                 {assignment.is_overdue && assignment.status !== "completed" && (
@@ -549,7 +550,7 @@ export default function AssignmentsPage() {
                 {/* Pagination */}
                 {total > pageSize && (
                   <div className="flex items-center justify-between">
-                    <p className="text-sm text-zinc-500">
+                    <p className="text-sm text-fg-muted">
                       Menampilkan {((page - 1) * pageSize) + 1} - {Math.min(page * pageSize, total)} dari {total}
                     </p>
                     <div className="flex gap-2">
@@ -585,7 +586,7 @@ export default function AssignmentsPage() {
             <DialogHeader>
               <DialogTitle>Hapus Tugas</DialogTitle>
             </DialogHeader>
-            <p className="text-zinc-600">Apakah Anda yakin ingin menghapus tugas ini? Tindakan ini tidak dapat dibatalkan.</p>
+            <p className="text-fg-secondary">Apakah Anda yakin ingin menghapus tugas ini? Tindakan ini tidak dapat dibatalkan.</p>
             <DialogFooter>
               <Button variant="secondary" onClick={() => setShowDeleteConfirm(false)}>
                 Batal

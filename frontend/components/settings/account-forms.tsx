@@ -50,7 +50,7 @@ export function ProfileForm() {
       <div className="space-y-1.5">
         <Label htmlFor="profile-email">Email</Label>
         <Input id="profile-email" value={user?.email ?? ""} readOnly disabled />
-        <p className="text-xs text-zinc-500">Email tidak dapat diubah pada versi ini.</p>
+        <p className="text-xs text-fg-muted">Email tidak dapat diubah pada versi ini.</p>
       </div>
 
       <Button type="submit" disabled={submitting || name.trim() === user?.name}>

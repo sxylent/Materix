@@ -76,13 +76,18 @@ export default function SmartOrganizerPage() {
         }
       />
 
-      <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 text-sm text-indigo-900">
-        <p className="font-medium">Klasifikasi lokal berbasis aturan</p>
-        <p className="mt-1 leading-relaxed text-indigo-800">
-          Rekomendasi dihasilkan dari kamus kata kunci, ekstraksi topik, dan
-          pola nama berkas. Angka “skor sinyal” menunjukkan kekuatan sinyal,
-          bukan probabilitas. Selalu tinjau sebelum menerapkan.
-        </p>
+      <div className="flex items-start gap-3 rounded-xl border border-border bg-surface-tint/60 p-4">
+        <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-coral-50 text-brand">
+          <Sparkles className="size-4" aria-hidden />
+        </span>
+        <div className="min-w-0 text-sm">
+          <p className="font-medium text-fg">Klasifikasi lokal berbasis aturan</p>
+          <p className="mt-1 leading-relaxed text-fg-secondary">
+            Rekomendasi dihasilkan dari kamus kata kunci, ekstraksi topik, dan
+            pola nama berkas. Angka “skor sinyal” menunjukkan kekuatan sinyal,
+            bukan probabilitas. Selalu tinjau sebelum menerapkan.
+          </p>
+        </div>
       </div>
 
       {error && (
@@ -109,6 +114,7 @@ export default function SmartOrganizerPage() {
       {!loading && !error && total === 0 && (
         <EmptyState
           icon={Sparkles}
+          mascot="review"
           title="Belum ada rekomendasi untuk ditinjau"
           description="Buka Semua Berkas, pilih aksi “Klasifikasikan” pada berkas yang sudah diekstrak, lalu kembali ke sini untuk meninjau saran mata kuliah, topik, jenis, dan nama berkas."
           action={
@@ -132,8 +138,8 @@ export default function SmartOrganizerPage() {
 
       {!loading && !error && total > 0 && (
         <div className="space-y-4">
-          <p className="text-sm text-zinc-500">
-            <span className="font-semibold text-zinc-900">{total}</span>{" "}
+          <p className="text-sm text-fg-muted">
+            <span className="font-semibold text-fg">{total}</span>{" "}
             rekomendasi menunggu tinjauan.
           </p>
           {items.map((result) => (

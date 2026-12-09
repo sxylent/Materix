@@ -17,7 +17,7 @@ export default function SettingsPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-2">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+            <span className="flex size-9 items-center justify-center rounded-lg bg-coral-50 text-brand">
               <UserRound className="size-4.5" aria-hidden />
             </span>
             <CardTitle className="pt-2">Profil</CardTitle>
@@ -29,7 +29,7 @@ export default function SettingsPage() {
 
         <Card>
           <CardHeader className="pb-2">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+            <span className="flex size-9 items-center justify-center rounded-lg bg-coral-50 text-brand">
               <ShieldCheck className="size-4.5" aria-hidden />
             </span>
             <CardTitle className="pt-2">Keamanan akun</CardTitle>
@@ -42,7 +42,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle>Status layanan</CardTitle>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-fg-muted">
               Periksa apakah API lokal dapat dijangkau dari browser.
             </p>
           </CardHeader>
@@ -56,7 +56,7 @@ export default function SettingsPage() {
             <CardTitle>Pemrosesan lokal</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <p className="text-sm leading-relaxed text-zinc-500">
+            <p className="text-sm leading-relaxed text-fg-muted">
               Ekstraksi teks, klasifikasi, dan pencarian berjalan di mesin ini.
               Tidak ada dokumen yang dikirim ke layanan AI berbayar.
             </p>
@@ -67,12 +67,12 @@ export default function SettingsPage() {
 
       <Card>
         <CardHeader className="pb-2">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600">
+          <span className="flex size-9 items-center justify-center rounded-lg bg-surface-muted text-fg-secondary">
             <Info className="size-4.5" aria-hidden />
           </span>
           <CardTitle className="pt-2">Tentang CampusVault</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-2 text-sm text-zinc-600 sm:grid-cols-2">
+        <CardContent className="grid gap-2 text-sm text-fg-secondary sm:grid-cols-2">
           <p>Versi aplikasi: 0.1.0</p>
           <p>Penyimpanan: lokal (SQLite)</p>
           <p>Frontend: Next.js 16</p>

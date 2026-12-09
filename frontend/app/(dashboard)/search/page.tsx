@@ -302,6 +302,7 @@ export default function SearchPage() {
       {!loading && !error && debouncedQuery.trim() === "" && (
         <EmptyState
           icon={Search}
+          mascot="search-empty"
           title="Mulai mencari di seluruh arsip"
           description="Ketik kata kunci untuk mencari nama berkas, nama mata kuliah, topik, jenis dokumen, dan isi teks yang sudah diekstrak. Pencarian isi berjalan lokal dengan SQLite FTS5."
         />
@@ -309,14 +310,14 @@ export default function SearchPage() {
 
       {!loading && !error && debouncedQuery.trim() !== "" && result && (
         <div className="space-y-4">
-          <p className="text-sm text-zinc-500">
-            <span className="font-semibold text-zinc-900">{result.total}</span>{" "}
+          <p className="text-sm text-fg-muted">
+            <span className="font-semibold text-fg">{result.total}</span>{" "}
             hasil untuk{" "}
-            <span className="font-medium text-zinc-800">
+            <span className="font-medium text-fg">
               “{result.query.trim()}”
             </span>
             {result.engine === "like" && (
-              <span className="ml-1 text-xs text-zinc-400">
+              <span className="ml-1 text-xs text-fg-subtle">
                 (mode pencarian cadangan)
               </span>
             )}
@@ -325,6 +326,7 @@ export default function SearchPage() {
           {items.length === 0 ? (
             <EmptyState
               icon={SearchX}
+              mascot="search-empty"
               title="Tidak ada dokumen yang cocok"
               description="Coba kata kunci lain, longgarkan filter, atau pastikan dokumen sudah selesai diekstrak agar isinya dapat dicari."
             />
@@ -341,7 +343,7 @@ export default function SearchPage() {
           )}
 
           {result.total > PAGE_SIZE && (
-            <div className="rounded-xl border border-zinc-200 bg-white">
+            <div className="rounded-xl border border-border bg-surface">
               <Pagination
                 page={page}
                 pageSize={PAGE_SIZE}

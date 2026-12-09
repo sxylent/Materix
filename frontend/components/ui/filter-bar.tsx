@@ -33,7 +33,7 @@ export function FilterField({
     <div className={cn("space-y-1.5", className)}>
       <label
         htmlFor={htmlFor}
-        className="block text-xs font-medium text-zinc-600"
+        className="block text-xs font-medium text-fg-secondary"
       >
         {label}
       </label>

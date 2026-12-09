@@ -23,14 +23,14 @@ function HighlightedSnippet({ value }: { value: string }) {
   const parts = value.split(/(<mark>.*?<\/mark>)/gi);
 
   return (
-    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600">
+    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-fg-secondary">
       {parts.map((part, index) => {
         const match = /^<mark>([\s\S]*)<\/mark>$/i.exec(part);
         if (match) {
           return (
             <mark
               key={index}
-              className="rounded bg-amber-100 px-0.5 text-zinc-900"
+              className="rounded bg-amber-100 px-0.5 text-fg"
             >
               {match[1]}
             </mark>
@@ -61,7 +61,7 @@ export function SearchResultCard({ item, onPreview }: SearchResultCardProps) {
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <FileIcon extension={item.extension} />
           <div className="min-w-0">
-            <p className="truncate font-semibold text-zinc-900">
+            <p className="truncate font-semibold text-fg">
               {item.display_filename}
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -75,7 +75,7 @@ export function SearchResultCard({ item, onPreview }: SearchResultCardProps) {
               {item.topic && <Badge variant="secondary">{item.topic}</Badge>}
             </div>
             <HighlightedSnippet value={item.snippet} />
-            <p className="mt-2 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-fg-muted">
               {formatBytes(item.file_size)} · Diunggah{" "}
               {formatDateTime(item.uploaded_at)}
               {item.original_filename !== item.display_filename

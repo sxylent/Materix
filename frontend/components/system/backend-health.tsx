@@ -36,7 +36,7 @@ export async function BackendHealth() {
   const { health } = result;
 
   return (
-    <div className="space-y-1 text-zinc-700">
+    <div className="space-y-1 text-fg-secondary">
       <p className="flex items-center gap-2 font-medium text-emerald-700">
         <span className="size-2 rounded-full bg-emerald-500" aria-hidden />
         Backend terhubung

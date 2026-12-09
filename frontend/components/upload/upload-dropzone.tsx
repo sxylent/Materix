@@ -13,6 +13,7 @@ import { toast } from "sonner";
 
 import { FileIcon } from "@/components/files/file-icon";
 import { EXTRACTION_LABELS } from "@/components/files/extraction-badge";
+import { Kopi } from "@/components/mascot/kopi";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -310,17 +311,15 @@ export function UploadDropzone({
           className={cn(
             "flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-10 text-center transition-colors",
             dragging
-              ? "border-indigo-400 bg-indigo-50/60"
-              : "border-zinc-300 bg-zinc-50/60",
+              ? "border-coral-400 bg-coral-50/60"
+              : "border-border-strong bg-surface-tint/60",
           )}
         >
-          <span className="flex size-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
-            <UploadCloud className="size-6" aria-hidden />
-          </span>
-          <p className="mt-4 text-sm font-semibold text-zinc-900">
+          <Kopi pose="upload" size="md" />
+          <p className="mt-3 text-sm font-semibold text-fg">
             Tarik dan lepas berkas di sini
           </p>
-          <p className="mt-1 max-w-md text-sm text-zinc-500">
+          <p className="mt-1 max-w-md text-sm text-fg-muted">
             Mendukung PDF, DOCX, PPTX, XLSX, TXT, Markdown, dan gambar. Batas
             ukuran mengikuti konfigurasi backend.
           </p>
@@ -351,8 +350,8 @@ export function UploadDropzone({
         {uploading && (
           <div className="space-y-2" aria-live="polite">
             <div className="flex items-center justify-between text-sm">
-              <span className="font-medium text-zinc-700">Mengunggah berkas...</span>
-              <span className="text-zinc-500">{progress}%</span>
+              <span className="font-medium text-fg-secondary">Mengunggah berkas...</span>
+              <span className="text-fg-muted">{progress}%</span>
             </div>
             <Progress value={progress} />
           </div>
@@ -361,7 +360,7 @@ export function UploadDropzone({
         {files.length > 0 && (
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-zinc-700">
+              <p className="text-sm font-medium text-fg-secondary">
                 {files.length} berkas siap diunggah
               </p>
               <Button
@@ -369,13 +368,13 @@ export function UploadDropzone({
                 size="sm"
                 disabled={uploading}
                 onClick={() => setFiles([])}
-                className="text-zinc-500"
+                className="text-fg-muted"
               >
                 Kosongkan
               </Button>
             </div>
 
-            <ul className="divide-y divide-zinc-100 rounded-lg border border-zinc-200">
+            <ul className="divide-y divide-border rounded-lg border border-border">
               {files.map((file, index) => (
                 <li
                   key={`${file.name}-${file.size}-${file.lastModified}-${index}`}
@@ -383,10 +382,10 @@ export function UploadDropzone({
                 >
                   <FileIcon extension={extensionOf(file.name)} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-zinc-800">
+                    <p className="truncate text-sm font-medium text-fg">
                       {file.name}
                     </p>
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-xs text-fg-muted">
                       {formatBytes(file.size)}
                     </p>
                   </div>
@@ -401,7 +400,7 @@ export function UploadDropzone({
                       )
                     }
                   >
-                    <Trash2 className="size-4 text-zinc-500" aria-hidden />
+                    <Trash2 className="size-4 text-fg-muted" aria-hidden />
                   </Button>
                 </li>
               ))}
@@ -441,18 +440,18 @@ export function UploadDropzone({
         {results.length > 0 && (
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-zinc-700">Hasil unggahan</p>
+              <p className="text-sm font-medium text-fg-secondary">Hasil unggahan</p>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setResults([])}
-                className="text-zinc-500"
+                className="text-fg-muted"
               >
                 Bersihkan
               </Button>
             </div>
 
-            <ul className="divide-y divide-zinc-100 rounded-lg border border-zinc-200">
+            <ul className="divide-y divide-border rounded-lg border border-border">
               {results.map((result, index) => {
                 const Icon =
                   result.status === "uploaded"
@@ -480,10 +479,10 @@ export function UploadDropzone({
                   >
                     <Icon className={cn("mt-0.5 size-4 shrink-0", tone)} aria-hidden />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-zinc-800">
+                      <p className="truncate text-sm font-medium text-fg">
                         {result.original_filename}
                       </p>
-                      <p className="text-xs text-zinc-500">
+                      <p className="text-xs text-fg-muted">
                         {label}
                         {result.status === "duplicate" &&
                           result.duplicate_of !== null &&

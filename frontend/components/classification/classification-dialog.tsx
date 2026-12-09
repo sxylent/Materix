@@ -196,7 +196,7 @@ export function ClassificationDialog({
               value={filename}
               onChange={(event) => setFilename(event.target.value)}
             />
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-fg-muted">
               Ekstensi .{result.display_filename.split(".").pop()} harus
               dipertahankan.
             </p>

@@ -69,10 +69,10 @@ export function ClassificationCard({
                 extension={result.display_filename.split(".").pop() ?? ""}
               />
               <div className="min-w-0">
-                <p className="truncate font-semibold text-zinc-900">
+                <p className="truncate font-semibold text-fg">
                   {result.display_filename}
                 </p>
-                <p className="truncate text-xs text-zinc-500">
+                <p className="truncate text-xs text-fg-muted">
                   Asli: {result.original_filename}
                 </p>
               </div>
@@ -93,28 +93,28 @@ export function ClassificationCard({
             </div>
           </div>
 
-          <div className="grid gap-3 rounded-lg bg-zinc-50 p-3 text-sm ring-1 ring-inset ring-zinc-200 sm:grid-cols-3">
+          <div className="grid gap-3 rounded-lg bg-surface-tint p-3 text-sm ring-1 ring-inset ring-border sm:grid-cols-3">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+              <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                 Mata kuliah
               </p>
-              <p className="mt-1 font-medium text-zinc-800">
+              <p className="mt-1 font-medium text-fg">
                 {result.suggested_course_name ?? "Pilih manual"}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+              <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                 Topik
               </p>
-              <p className="mt-1 font-medium text-zinc-800">
+              <p className="mt-1 font-medium text-fg">
                 {result.suggested_topic ?? "Belum terdeteksi"}
               </p>
             </div>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+              <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                 Jenis dokumen
               </p>
-              <p className="mt-1 font-medium text-zinc-800">
+              <p className="mt-1 font-medium text-fg">
                 {documentTypeLabel(result.suggested_document_type)}
               </p>
             </div>
@@ -122,18 +122,18 @@ export function ClassificationCard({
 
           {result.suggested_filename &&
             result.suggested_filename !== result.display_filename && (
-              <div className="rounded-lg border border-indigo-200 bg-indigo-50/60 px-3 py-2">
-                <p className="text-xs font-medium uppercase tracking-wide text-indigo-700">
+              <div className="rounded-lg border border-coral-200 bg-coral-50/60 px-3 py-2">
+                <p className="text-xs font-medium uppercase tracking-wide text-coral-800">
                   Nama yang disarankan
                 </p>
-                <p className="mt-1 break-all text-sm font-semibold text-indigo-900">
+                <p className="mt-1 break-all text-sm font-semibold text-coral-900">
                   {result.suggested_filename}
                 </p>
               </div>
             )}
 
           {result.explanation?.course?.reason && (
-            <p className="text-sm leading-relaxed text-zinc-600">
+            <p className="text-sm leading-relaxed text-fg-secondary">
               {result.explanation.course.reason}
             </p>
           )}
@@ -155,7 +155,7 @@ export function ClassificationCard({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-4">
+          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
             <Button size="sm" onClick={() => setAcceptOpen(true)}>
               <Check className="size-4" aria-hidden />
               Terima
@@ -177,7 +177,7 @@ export function ClassificationCard({
               <X className="size-4" aria-hidden />
               Tolak
             </Button>
-            <p className="ml-auto text-xs text-zinc-500">
+            <p className="ml-auto text-xs text-fg-muted">
               Berkas tidak dipindahkan tanpa persetujuan.
             </p>
           </div>

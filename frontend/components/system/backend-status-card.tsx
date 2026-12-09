@@ -40,17 +40,17 @@ export function BackendStatusCard() {
   }, []);
 
   return (
-    <section className="w-full rounded-xl border border-zinc-200 bg-white p-5 text-sm">
-      <h2 className="text-sm font-semibold text-zinc-900">
+    <section className="w-full rounded-xl border border-border bg-surface p-5 text-sm shadow-warm">
+      <h2 className="font-display text-sm font-semibold text-fg">
         Pemeriksaan dari browser
       </h2>
-      <p className="mt-1 text-zinc-500">
+      <p className="mt-1 text-fg-muted">
         Menguji CORS dan pengiriman cookie ke API.
       </p>
 
       <div className="mt-4">
         {state.status === "loading" && (
-          <p className="text-zinc-600">Memeriksa koneksi...</p>
+          <p className="text-fg-secondary">Memeriksa koneksi...</p>
         )}
 
         {state.status === "connected" && (

@@ -148,7 +148,7 @@ export function AssignmentDetailDialog({
 
         {loading ? (
           <div className="flex justify-center py-10">
-            <Loader2 className="size-6 animate-spin text-indigo-600" aria-hidden />
+            <Loader2 className="size-6 animate-spin text-brand" aria-hidden />
           </div>
         ) : error ? (
           <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
@@ -157,11 +157,11 @@ export function AssignmentDetailDialog({
         ) : detail ? (
           <div className="space-y-5">
             <div className="space-y-2">
-              <h3 className="text-base font-semibold text-zinc-900">
+              <h3 className="text-base font-semibold text-fg">
                 {detail.title}
               </h3>
               {detail.description && (
-                <p className="text-sm text-zinc-600 whitespace-pre-line">
+                <p className="text-sm text-fg-secondary whitespace-pre-line">
                   {detail.description}
                 </p>
               )}
@@ -192,8 +192,8 @@ export function AssignmentDetailDialog({
                   {statusLabels[detail.status]}
                 </Badge>
               </div>
-              <p className="flex items-center gap-1.5 text-sm text-zinc-600">
-                <Calendar className="size-4 text-zinc-400" aria-hidden />
+              <p className="flex items-center gap-1.5 text-sm text-fg-secondary">
+                <Calendar className="size-4 text-fg-subtle" aria-hidden />
                 Tenggat{" "}
                 {format(parseISO(detail.due_date), "d MMMM yyyy", {
                   locale: localeId,
@@ -201,16 +201,16 @@ export function AssignmentDetailDialog({
               </p>
             </div>
 
-            <div className="space-y-2 border-t border-zinc-200 pt-4">
+            <div className="space-y-2 border-t border-border pt-4">
               <div className="flex items-center gap-2">
-                <Paperclip className="size-4 text-zinc-400" aria-hidden />
-                <h4 className="text-sm font-semibold text-zinc-900">
+                <Paperclip className="size-4 text-fg-subtle" aria-hidden />
+                <h4 className="text-sm font-semibold text-fg">
                   Dokumen terlampir
                 </h4>
               </div>
 
               {detail.files.length === 0 ? (
-                <p className="text-sm text-zinc-500">
+                <p className="text-sm text-fg-muted">
                   Belum ada dokumen yang dilampirkan.
                 </p>
               ) : (
@@ -218,14 +218,14 @@ export function AssignmentDetailDialog({
                   {detail.files.map((file) => (
                     <li
                       key={file.id}
-                      className="flex items-center gap-2 rounded-lg border border-zinc-200 p-2"
+                      className="flex items-center gap-2 rounded-lg border border-border p-2"
                     >
                       <FileIcon extension={file.extension} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-zinc-900">
+                        <p className="truncate text-sm font-medium text-fg">
                           {file.display_filename}
                         </p>
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-fg-muted">
                           {formatBytes(file.file_size)}
                         </p>
                       </div>

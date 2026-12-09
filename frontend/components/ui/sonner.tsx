@@ -10,7 +10,7 @@ export function Toaster() {
       closeButton
       toastOptions={{
         classNames: {
-          toast: "rounded-lg border border-zinc-200 text-sm",
+          toast: "rounded-lg border border-border bg-surface text-sm text-fg shadow-warm",
         },
       }}
     />

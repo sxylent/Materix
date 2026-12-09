@@ -18,7 +18,7 @@ export function GuestGate({ children }: { children: ReactNode }) {
 
   if (loading || user !== null) {
     return (
-      <div className="w-full space-y-3 rounded-xl border border-zinc-200 bg-white p-6">
+      <div className="w-full space-y-3 rounded-xl border border-border bg-surface p-6 shadow-warm">
         <Skeleton className="h-6 w-40" />
         <Skeleton className="h-4 w-64" />
         <Skeleton className="h-10 w-full" />

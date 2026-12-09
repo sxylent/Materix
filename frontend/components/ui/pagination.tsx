@@ -23,7 +23,7 @@ export function Pagination({
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 border-t border-zinc-200 px-4 py-3 text-sm text-zinc-600 sm:flex-row sm:items-center sm:justify-between",
+        "flex flex-col gap-3 border-t border-border px-4 py-3 text-sm text-fg-secondary sm:flex-row sm:items-center sm:justify-between",
         className,
       )}
     >
@@ -39,7 +39,7 @@ export function Pagination({
         >
           Sebelumnya
         </Button>
-        <span className="px-1 text-xs text-zinc-500">
+        <span className="px-1 text-xs text-fg-muted">
           Halaman {page} dari {totalPages}
         </span>
         <Button
