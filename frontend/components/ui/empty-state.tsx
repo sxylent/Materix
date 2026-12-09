@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { Kopi, type KopiPose } from "@/components/mascot/kopi";
 import { cn } from "@/lib/utils";
 
 export interface EmptyStateProps {
@@ -8,6 +9,7 @@ export interface EmptyStateProps {
   title: string;
   description?: string;
   action?: ReactNode;
+  mascot?: KopiPose;
   className?: string;
 }
 
@@ -16,21 +18,26 @@ export function EmptyState({
   title,
   description,
   action,
+  mascot,
   className,
 }: EmptyStateProps) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-xl border border-dashed border-zinc-300 bg-white/70 px-6 py-14 text-center",
+        "flex flex-col items-center justify-center rounded-xl border border-dashed border-border-strong bg-surface/70 px-6 py-14 text-center",
         className,
       )}
     >
-      <div className="flex size-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
-        <Icon className="size-6" aria-hidden />
-      </div>
-      <h3 className="mt-4 text-base font-semibold text-zinc-900">{title}</h3>
+      {mascot ? (
+        <Kopi pose={mascot} size="md" />
+      ) : (
+        <div className="flex size-12 items-center justify-center rounded-full bg-coral-50 text-brand">
+          <Icon className="size-6" aria-hidden />
+        </div>
+      )}
+      <h3 className="mt-4 text-base font-semibold text-fg">{title}</h3>
       {description && (
-        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-zinc-500">
+        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-fg-muted">
           {description}
         </p>
       )}
