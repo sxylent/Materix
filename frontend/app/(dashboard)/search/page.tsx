@@ -2,6 +2,7 @@
 
 import { Search, SearchX } from "lucide-react";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 import { FilePreviewDialog } from "@/components/files/file-preview-dialog";
 import { SearchInput } from "@/components/search/search-input";
@@ -66,6 +67,7 @@ export default function SearchPage() {
       .catch(() => {
         if (!cancelled) {
           setCourses([]);
+          toast.error("Tidak dapat memuat daftar mata kuliah.");
         }
       });
 

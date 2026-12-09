@@ -57,8 +57,8 @@ export default function SettingsPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             <p className="text-sm leading-relaxed text-zinc-500">
-              Ekstraksi teks, klasifikasi, ringkasan, dan flashcard berjalan di
-              mesin ini. Tidak ada dokumen yang dikirim ke layanan AI berbayar.
+              Ekstraksi teks, klasifikasi, dan pencarian berjalan di mesin ini.
+              Tidak ada dokumen yang dikirim ke layanan AI berbayar.
             </p>
             <Badge variant="success">Tanpa API eksternal</Badge>
           </CardContent>

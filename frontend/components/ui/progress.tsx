@@ -21,13 +21,13 @@ export function Progress({
       aria-valuemax={safeMax}
       aria-valuenow={value}
       className={cn(
-        "h-2 w-full overflow-hidden rounded-full bg-zinc-100",
+        "h-2 w-full overflow-hidden rounded-full bg-surface-muted",
         className,
       )}
       {...props}
     >
       <div
-        className="h-full rounded-full bg-indigo-600 transition-[width] duration-300"
+        className="h-full rounded-full bg-brand transition-[width] duration-300"
         style={{ width: `${percentage}%` }}
       />
     </div>

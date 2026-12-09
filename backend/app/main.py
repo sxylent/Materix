@@ -12,6 +12,7 @@ from app.core.errors import (
     AppError,
     app_error_handler,
     http_exception_handler,
+    unhandled_exception_handler,
     validation_exception_handler,
 )
 
@@ -41,6 +42,7 @@ def create_app() -> FastAPI:
     app.add_exception_handler(AppError, app_error_handler)
     app.add_exception_handler(StarletteHTTPException, http_exception_handler)
     app.add_exception_handler(RequestValidationError, validation_exception_handler)
+    app.add_exception_handler(Exception, unhandled_exception_handler)
 
     app.include_router(api_router, prefix=settings.api_prefix)
     return app

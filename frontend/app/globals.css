@@ -1,19 +1,176 @@
 @import "tailwindcss";
 
-:root {
-  --background: #fafafa;
-  --foreground: #18181b;
+/*
+  CampusVault "Academic Vault" palette
+  Brand: Petrol Teal · Accent: Brass · Grounds: Porcelain (cool neutral)
+  The default Tailwind scales are remapped below, so the whole UI adopts the
+  identity through CSS variables. Semantic tokens expose the same values for
+  new components.
+*/
+@theme {
+  /* Neutrals — Porcelain (replaces zinc) */
+  --color-zinc-50: #f7f9f9;
+  --color-zinc-100: #eef2f1;
+  --color-zinc-200: #e1e7e6;
+  --color-zinc-300: #cbd5d3;
+  --color-zinc-400: #9ba8a6;
+  --color-zinc-500: #5e6d6b;
+  --color-zinc-600: #4b5957;
+  --color-zinc-700: #3a4745;
+  --color-zinc-800: #283430;
+  --color-zinc-900: #16211f;
+  --color-zinc-950: #0e1614;
+
+  /* Brand — Petrol Teal (replaces indigo) */
+  --color-indigo-50: #edf6f4;
+  --color-indigo-100: #d3eae6;
+  --color-indigo-200: #a9d6cf;
+  --color-indigo-300: #74bdb5;
+  --color-indigo-400: #3e9e96;
+  --color-indigo-500: #1c847d;
+  --color-indigo-600: #0e6e68;
+  --color-indigo-700: #0b5853;
+  --color-indigo-800: #0a4642;
+  --color-indigo-900: #083633;
+  --color-indigo-950: #042523;
+
+  /* Success — green (distinct from teal; replaces emerald) */
+  --color-emerald-50: #edf8f0;
+  --color-emerald-100: #d3eedb;
+  --color-emerald-200: #a6dbb5;
+  --color-emerald-300: #6fc088;
+  --color-emerald-400: #3fa263;
+  --color-emerald-500: #1e874a;
+  --color-emerald-600: #137039;
+  --color-emerald-700: #125a30;
+  --color-emerald-800: #114a29;
+  --color-emerald-900: #0f3d23;
+  --color-emerald-950: #08241a;
+
+  /* Warning — Brass (replaces amber) */
+  --color-amber-50: #fbf3e3;
+  --color-amber-100: #f6e5c4;
+  --color-amber-200: #ebcf93;
+  --color-amber-300: #deb25c;
+  --color-amber-400: #ce9530;
+  --color-amber-500: #b67c17;
+  --color-amber-600: #986314;
+  --color-amber-700: #7c4f14;
+  --color-amber-800: #653f14;
+  --color-amber-900: #553615;
+  --color-amber-950: #3a240d;
+
+  /* Danger — refined red (replaces red) */
+  --color-red-50: #fdf1f1;
+  --color-red-100: #fbe0e0;
+  --color-red-200: #f5c2c2;
+  --color-red-300: #ec9a9a;
+  --color-red-400: #de6a6a;
+  --color-red-500: #cc4040;
+  --color-red-600: #b42a2a;
+  --color-red-700: #962020;
+  --color-red-800: #7a1d1d;
+  --color-red-900: #661d1d;
+  --color-red-950: #3f1212;
+
+  /* Info — azure (replaces sky + blue) */
+  --color-sky-50: #eef4fd;
+  --color-sky-100: #dce9fb;
+  --color-sky-200: #bfd5f6;
+  --color-sky-300: #94b8ee;
+  --color-sky-400: #6496e4;
+  --color-sky-500: #3d76d6;
+  --color-sky-600: #2a5cbf;
+  --color-sky-700: #234aa0;
+  --color-sky-800: #223f82;
+  --color-sky-900: #21396b;
+  --color-sky-950: #16264a;
+  --color-blue-50: #eef4fd;
+  --color-blue-100: #dce9fb;
+  --color-blue-200: #bfd5f6;
+  --color-blue-300: #94b8ee;
+  --color-blue-400: #6496e4;
+  --color-blue-500: #3d76d6;
+  --color-blue-600: #2a5cbf;
+  --color-blue-700: #234aa0;
+  --color-blue-800: #223f82;
+  --color-blue-900: #21396b;
+  --color-blue-950: #16264a;
+
+  /* File-type accents — plum + amber-orange (replaces violet + orange) */
+  --color-violet-50: #f1f2fb;
+  --color-violet-100: #e3e5f7;
+  --color-violet-200: #c8ccef;
+  --color-violet-300: #a5abe2;
+  --color-violet-400: #8289d3;
+  --color-violet-500: #666cc2;
+  --color-violet-600: #5456ab;
+  --color-violet-700: #47478f;
+  --color-violet-800: #3d3d74;
+  --color-violet-900: #35365f;
+  --color-violet-950: #232340;
+  --color-orange-50: #fdf2e9;
+  --color-orange-100: #fbe3cf;
+  --color-orange-200: #f6c79f;
+  --color-orange-300: #efa76b;
+  --color-orange-400: #e88a3f;
+  --color-orange-500: #dd6f22;
+  --color-orange-600: #c65618;
+  --color-orange-700: #a44116;
+  --color-orange-800: #853618;
+  --color-orange-900: #6d3017;
+  --color-orange-950: #3d1809;
+
+  /* Semantic tokens (single source of truth for new work) */
+  --color-canvas: #f7f9f9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef2f1;
+  --color-border: #e1e7e6;
+  --color-border-strong: #cbd5d3;
+  --color-fg: #16211f;
+  --color-fg-secondary: #4b5957;
+  --color-fg-muted: #5e6d6b;
+  --color-fg-subtle: #9ba8a6;
+  --color-brand: #0e6e68;
+  --color-brand-hover: #0b5853;
+  --color-brand-strong: #083633;
+  --color-brand-soft: #edf6f4;
+  --color-accent: #7c4f14;
+  --color-accent-soft: #fbf3e3;
+  --color-success: #125a30;
+  --color-success-soft: #edf8f0;
+  --color-warning: #7c4f14;
+  --color-warning-soft: #fbf3e3;
+  --color-danger: #b42a2a;
+  --color-danger-hover: #962020;
+  --color-danger-soft: #fdf1f1;
+  --color-info: #234aa0;
+  --color-info-soft: #eef4fd;
+
+  /* Sidebar — deep petrol */
+  --color-sidebar: #0a2e2c;
+  --color-sidebar-hover: #123c39;
+  --color-sidebar-active: #14423f;
+  --color-sidebar-fg: #e8f1ef;
+  --color-sidebar-muted: #8fa6a2;
+  --color-sidebar-accent: #e0b25a;
+  --color-sidebar-border: #173e3b;
+
+  --color-background: #f7f9f9;
+  --color-foreground: #16211f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+:root {
+  color-scheme: light;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-canvas);
+  color: var(--color-fg);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }

@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.models.base import Base, TimestampMixin
 
 if TYPE_CHECKING:
+    from app.models.assignment import Assignment
     from app.models.file import File
     from app.models.folder import Folder
     from app.models.semester import Semester
@@ -39,6 +40,9 @@ class Course(TimestampMixin, Base):
         back_populates="course", cascade="all, delete-orphan"
     )
     files: Mapped[list[File]] = relationship(back_populates="course")
+    assignments: Mapped[list[Assignment]] = relationship(
+        back_populates="course", cascade="all, delete-orphan"
+    )
 
     @property
     def semester_name(self) -> str:

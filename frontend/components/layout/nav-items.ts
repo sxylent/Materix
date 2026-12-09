@@ -2,7 +2,6 @@ import {
   BookOpen,
   ClipboardList,
   FolderOpen,
-  GraduationCap,
   LayoutDashboard,
   Settings,
   Sparkles,
@@ -23,7 +22,6 @@ export const navItems: NavItem[] = [
   { href: "/uploads", label: "Upload Center", icon: UploadCloud },
   { href: "/smart-organizer", label: "Smart Organizer", icon: Sparkles },
   { href: "/assignments", label: "Tugas", icon: ClipboardList },
-  { href: "/study-tools", label: "Study Assistant", icon: GraduationCap },
   { href: "/settings", label: "Pengaturan", icon: Settings },
 ];
 

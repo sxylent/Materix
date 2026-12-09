@@ -1,6 +1,6 @@
 # CampusVault
 
-CampusVault adalah aplikasi web manajemen berkas akademik untuk mahasiswa: upload massal, organisasi per semester/kursus/folder, ekstraksi teks dan klasifikasi dokumen lokal, pencarian full-text, preview, ringkasan, flashcard, dan assignment tracker.
+CampusVault adalah aplikasi web manajemen berkas akademik untuk mahasiswa: upload massal, organisasi per semester/kursus/folder, ekstraksi teks, klasifikasi dokumen lokal, pencarian full-text, pratinjau, dan assignment tracker.
 
 Seluruh pemrosesan berjalan lokal tanpa API AI berbayar.
 
@@ -9,11 +9,11 @@ Seluruh pemrosesan berjalan lokal tanpa API AI berbayar.
 - **Frontend:** Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Lucide
 - **Backend:** Python 3.14, FastAPI, SQLAlchemy, Alembic, SQLite (FTS5)
 - **Pemrosesan dokumen:** PyMuPDF, python-docx, python-pptx, openpyxl
-- **Klasifikasi lokal:** rule-based, TF-IDF + Multinomial Naive Bayes (opsional)
+- **Klasifikasi lokal:** rule-based (kamus kata kunci, ekstraksi topik, tipe dokumen)
 
 ## Status
 
-Pengembangan bertahap. Tahap yang sudah berjalan:
+Seluruh fase implementasi selesai:
 
 - **Phase 1 — Project Foundation**
 - **Phase 2 — UI Foundation**
@@ -22,13 +22,15 @@ Pengembangan bertahap. Tahap yang sudah berjalan:
 - **Phase 5 — Document Processing**
 - **Phase 6 — Smart Classification**
 - **Phase 7 — Global Search & Document Viewer**
+- **Phase 8 — Assignment Tracker**
+- **Phase 9 — Final Testing & Documentation**
 
-Dokumen perencanaan:
+Dokumen pendukung:
 
 - `docs/architecture.md` — arsitektur, ERD, API, dependency
-- `docs/superpowers/plans/2026-12-07-campusvault-master.md` — rencana induk 10 fase
-- `docs/superpowers/plans/2026-12-07-phase-1-foundation.md` — detail Phase 1
-- `docs/runbook.md` — panduan menjalankan dan memverifikasi project
+- `docs/database.md` — skema tabel, relasi, indeks, FTS5
+- `docs/runbook.md` — panduan menjalankan, verifikasi, dan reset
+- `plan.md` — spesifikasi dan roadmap proyek
 
 ## Prasyarat
 
@@ -63,6 +65,24 @@ Respons yang diharapkan:
 {"status":"ok","service":"campusvault-api","version":"0.1.0","database":"ok"}
 ```
 
+### Data demo (opsional)
+
+Skrip seed membuat akun demo beserta semester, tiga mata kuliah, folder bersarang, lima dokumen dengan teks asli, rekomendasi klasifikasi, dan empat tugas (terlambat, dikerjakan, mendatang, selesai).
+
+```powershell
+cd backend
+.venv\Scripts\python seed_demo.py
+```
+
+Kredensial demo:
+
+| Field | Nilai |
+|---|---|
+| Email | `demo@campusvault.local` |
+| Kata sandi | `demo12345` |
+
+Skrip bersifat idempoten: bila akun demo sudah ada, skrip tidak mengubah data.
+
 ## Setup Frontend
 
 ```powershell
@@ -76,7 +96,13 @@ Buka http://localhost:3000. Halaman awal mengarah ke dashboard; bila belum memil
 
 ## Akun Pertama
 
-Belum ada akun bawaan. Buka http://localhost:3000/register, isi nama, email, dan kata sandi minimal 8 karakter. Setelah mendaftar, Anda akan langsung masuk ke dashboard dan dapat membuat semester serta mata kuliah.
+Bila tidak memakai data demo, buka http://localhost:3000/register, isi nama, email, dan kata sandi minimal 8 karakter. Setelah mendaftar, Anda langsung masuk ke dashboard dan dapat membuat semester serta mata kuliah.
+
+## Dashboard
+
+- Seluruh angka diambil dari endpoint `GET /api/dashboard`: jumlah berkas, mata kuliah, folder, penyimpanan terpakai, berkas tanpa mata kuliah, serta rekomendasi klasifikasi yang menunggu tinjauan.
+- Menampilkan lima berkas terbaru, tenggat mendatang, peringatan tugas terlambat, dan ringkasan per mata kuliah (jumlah berkas + ukuran).
+- Bila akun masih kosong, dashboard menampilkan langkah awal yang dapat diklik, bukan statistik palsu.
 
 ## Berkas dan Folder
 
@@ -103,6 +129,7 @@ Belum ada akun bawaan. Buka http://localhost:3000/register, isi nama, email, dan
 - Rekomendasi **tidak** memindahkan atau mengganti nama berkas sampai Anda menekan **Terima**. **Edit** hanya mengubah rekomendasi; **Tolak** meninggalkan berkas apa adanya.
 - Klasifikasi ulang menyimpan riwayat; antrean hanya menampilkan rekomendasi terbaru per berkas.
 - Kamus dapat diperluas dengan menambah entri pada `keywords.json` (nama, alias, bobot kata kunci). Mata kuliah pengguna dicocokkan ke profil lewat nama atau kode.
+- Model ML (TF-IDF + Naive Bayes) belum diaktifkan karena belum ada dataset latih berlabel; rule-based adalah mesin klasifikasi aktif. Aplikasi tidak menampilkan klaim model atau metrik palsu.
 
 ## Pencarian & Pratinjau
 
@@ -111,6 +138,14 @@ Belum ada akun bawaan. Buka http://localhost:3000/register, isi nama, email, dan
 - Hasil mendukung filter mata kuliah, jenis berkas, rentang tanggal, urutan (relevansi/terbaru/terlama/nama/ukuran), dan pagination. Cuplikan isi ditampilkan dengan penanda kecocokan.
 - **Pratinjau** tersedia untuk PDF dan gambar (PNG, JPG/JPEG, GIF, WEBP) lewat endpoint aman `GET /api/files/{id}/preview` dengan `Content-Disposition: inline`, `X-Content-Type-Options: nosniff`, dan `Cache-Control: private, no-store`. DOCX, PPTX, XLSX, TXT, dan Markdown hanya dapat diunduh; aplikasi tidak menampilkan pratinjau palsu.
 - Path penyimpanan fisik tidak pernah dikirim ke browser. Semua endpoint memeriksa kepemilikan berkas; berkas milik pengguna lain menghasilkan 404.
+
+## Assignment Tracker
+
+- Buat, ubah, dan hapus tugas; setiap tugas terhubung ke satu mata kuliah.
+- Isi tenggat waktu, prioritas (**Rendah**, **Sedang**, **Tinggi**), dan status (**Belum dimulai**, **Sedang dikerjakan**, **Selesai**).
+- Tab **Semua**, **Mendatang**, dan **Terlambat** dihitung dari backend; filter mata kuliah dan status tersedia.
+- Dialog **Detail & lampiran** menampilkan berkas mata kuliah yang sama, memungkinkan melampirkan atau melepas dokumen pendukung. Lampiran lintas mata kuliah ditolak.
+- Tugas yang belum selesai dan melewati tenggat ditandai **Terlambat**; dashboard menampilkan tenggat terdekat.
 
 ## URL Pengembangan
 
@@ -121,20 +156,30 @@ Belum ada akun bawaan. Buka http://localhost:3000/register, isi nama, email, dan
 ## Menjalankan Test
 
 ```powershell
-# Backend
-cd backend
-.venv\Scripts\pytest -q
+# Backend (dari folder backend)
+.venv\Scripts\python -m pytest tests/ -q
 
-# Frontend
-cd frontend
+# Frontend (dari folder frontend)
 npm run lint
 npm run build
 ```
+
+Test backend memakai database SQLite sementara (bukan `app.db`), storage sementara, dan `EXTRACTION_INLINE=true`. Cakupan mencakup auth, isolasi data antar pengguna, semester, course, folder bersarang, upload/download/delete, deteksi duplikat, ekstraksi, klasifikasi rule-based, approval klasifikasi, sanitasi nama berkas, pencarian FTS, assignment tracker, serta migrasi Alembic.
 
 ## Troubleshooting
 
 - **Port 3000/8000 sudah dipakai:** hentikan proses lain atau jalankan dengan port berbeda; sesuaikan `NEXT_PUBLIC_API_URL` bila port backend berubah.
 - **`python` tidak dikenali:** gunakan `py -3.14 -m venv .venv` atau jalur Python 3.14 yang terpasang.
 - **Database tidak ada:** jalankan `.venv\Scripts\alembic upgrade head` dari folder `backend`.
+- **Tabel `assignments` tidak ada pada database lama:** jalankan `.venv\Scripts\alembic upgrade head` (migrasi `0008` membuat tabel assignment dengan aman).
 - **Halaman menampilkan "Backend tidak dapat dijangkau":** pastikan uvicorn berjalan di port 8000 dan `CORS_ORIGINS` memuat `http://localhost:3000`.
 - **Dependency gagal dipasang:** pastikan memakai virtualenv Python 3.14, bukan Python global.
+
+## Limitasi
+
+- OCR untuk PDF/gambar hasil scan belum diimplementasikan.
+- Pratinjau DOCX/PPTX/XLSX/TXT/MD hanya berupa unduhan.
+- Penyimpanan lokal tidak cocok untuk hosting dengan filesystem ephemeral (Railway/Render tanpa volume persisten).
+- Kualitas klasifikasi bergantung pada cakupan kamus `keywords.json`; mata kuliah di luar domain contoh perlu penambahan kata kunci.
+- SQLite + FTS5 memadai untuk skala tugas kuliah, bukan beban multi-pengguna konkuren tinggi.
+- Pencarian substring/partial word dibatasi tokenisasi FTS5; pencarian prefix didukung.

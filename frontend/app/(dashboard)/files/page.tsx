@@ -3,6 +3,7 @@
 import { FolderOpen, SearchX, UploadCloud } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 import { FileTable } from "@/components/files/file-table";
 import { SearchInput } from "@/components/search/search-input";
@@ -19,11 +20,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ApiError, apiFetch } from "@/lib/api";
+import { ApiError, apiFetch, filesApi } from "@/lib/api";
 import { FILE_TYPE_OPTIONS } from "@/lib/files";
 import type { DataTableSort } from "@/components/ui/data-table";
 import type { Course, CourseList } from "@/types/course";
-import type { FileItem, FileList } from "@/types/file";
+import type { FileItem } from "@/types/file";
 
 const PAGE_SIZE = 20;
 
@@ -55,6 +56,7 @@ export default function FilesPage() {
       .catch(() => {
         if (!cancelled) {
           setCourses([]);
+          toast.error("Tidak dapat memuat daftar mata kuliah.");
         }
       });
 
@@ -67,7 +69,6 @@ export default function FilesPage() {
     const timer = setTimeout(() => {
       setDebouncedQuery(query.trim());
       setPage(1);
-      setLoading(true);
     }, 300);
 
     return () => {
@@ -77,26 +78,20 @@ export default function FilesPage() {
 
   useEffect(() => {
     let cancelled = false;
-    const params = new URLSearchParams({
+    const courseId = courseFilter === "unorganized" ? undefined : (courseFilter !== "all" ? Number(courseFilter) : undefined);
+    const unorganized = courseFilter === "unorganized";
+    const type = typeFilter !== "all" ? typeFilter : undefined;
+
+    filesApi.list({
+      course_id: courseId,
+      unorganized,
+      type,
+      q: debouncedQuery,
+      page,
+      page_size: PAGE_SIZE,
       sort: sort.key,
       order: sort.direction,
-      page: String(page),
-      page_size: String(PAGE_SIZE),
-    });
-
-    if (courseFilter === "unorganized") {
-      params.set("unorganized", "true");
-    } else if (courseFilter !== "all") {
-      params.set("course_id", courseFilter);
-    }
-    if (typeFilter !== "all") {
-      params.set("type", typeFilter);
-    }
-    if (debouncedQuery) {
-      params.set("q", debouncedQuery);
-    }
-
-    apiFetch<FileList>(`/api/files?${params.toString()}`)
+    })
       .then((data) => {
         if (!cancelled) {
           setFiles(data.items);

@@ -58,7 +58,7 @@ export function Header() {
             <p className="text-sm font-semibold text-zinc-900">CampusVault</p>
           </div>
           <div className="px-3 py-4">
-            <NavList onNavigate={() => setMobileOpen(false)} />
+            <NavList variant="light" onNavigate={() => setMobileOpen(false)} />
           </div>
         </DialogContent>
       </Dialog>

@@ -17,7 +17,6 @@ class Settings(BaseSettings):
     storage_root: Path = Path("./storage/uploads")
     max_upload_size_mb: int = 25
     extraction_inline: bool = False
-    ml_model_dir: Path = Path("./data/models")
 
     model_config = SettingsConfigDict(
         env_file=".env",

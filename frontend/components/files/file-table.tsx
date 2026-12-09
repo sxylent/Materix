@@ -2,7 +2,6 @@
 
 import {
   Download,
-  Eye,
   FileSearch,
   FolderInput,
   MoreHorizontal,
@@ -36,6 +35,7 @@ import {
 import { ApiError, apiFetch } from "@/lib/api";
 import { downloadFile, isPreviewable } from "@/lib/files";
 import { formatBytes, formatDateTime } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import type { FileItem } from "@/types/file";
 
 interface FileTableProps {
@@ -116,28 +116,48 @@ export function FileTable({
       key: "name",
       header: "Nama berkas",
       sortable: true,
-      render: (file) => (
-        <div className="flex min-w-0 items-center gap-3">
-          <FileIcon extension={file.extension} />
-          <div className="min-w-0">
-            <p className="truncate font-medium text-zinc-900">
-              {file.display_filename}
-            </p>
-            <p className="truncate text-xs text-zinc-500">
-              {showCourse
-                ? `${file.course_name ?? "Tanpa mata kuliah"}${
-                    file.folder_name ? ` · ${file.folder_name}` : ""
-                  }`
-                : (file.folder_name ?? "Tanpa folder")}
-            </p>
-            {file.original_filename !== file.display_filename && (
-              <p className="truncate text-xs text-zinc-400">
-                Asli: {file.original_filename}
+      render: (file) => {
+        const previewable = isPreviewable(file.extension);
+        return (
+          <div className="flex min-w-0 items-center gap-3">
+            <FileIcon extension={file.extension} />
+            <div className="min-w-0 flex-1">
+              <button
+                type="button"
+                disabled={!previewable}
+                onClick={() => {
+                  if (previewable) setPreviewTarget(file);
+                }}
+                className={cn(
+                  "w-full text-left truncate font-medium transition-colors",
+                  previewable
+                    ? "text-zinc-900 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    : "text-zinc-500 cursor-default",
+                )}
+                aria-label={
+                  previewable
+                    ? `Pratinjau ${file.display_filename}`
+                    : `Pratinjau tidak tersedia untuk ${file.extension.toUpperCase()}`
+                }
+              >
+                {file.display_filename}
+              </button>
+              <p className="truncate text-xs text-zinc-500">
+                {showCourse
+                  ? `${file.course_name ?? "Tanpa mata kuliah"}${
+                      file.folder_name ? ` · ${file.folder_name}` : ""
+                    }`
+                  : (file.folder_name ?? "Tanpa folder")}
               </p>
-            )}
+              {file.original_filename !== file.display_filename && (
+                <p className="truncate text-xs text-zinc-400">
+                  Asli: {file.original_filename}
+                </p>
+              )}
+            </div>
           </div>
-        </div>
-      ),
+        );
+      },
     },
     {
       key: "type",
@@ -192,13 +212,6 @@ export function FileTable({
             <DropdownMenuItem onSelect={() => setDetailTarget(file)}>
               <FileSearch className="size-4" aria-hidden />
               Detail & ekstraksi
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              disabled={!isPreviewable(file.extension)}
-              onSelect={() => setPreviewTarget(file)}
-            >
-              <Eye className="size-4" aria-hidden />
-              Pratinjau
             </DropdownMenuItem>
             <DropdownMenuItem
               disabled={classifyingId === file.id}

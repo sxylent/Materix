@@ -15,7 +15,7 @@ export default function DashboardLayout({
       <div className="flex min-h-dvh bg-zinc-50">
         <Suspense
           fallback={
-            <div className="hidden w-64 shrink-0 border-r border-zinc-200 bg-white lg:block" />
+            <div className="hidden w-64 shrink-0 border-r border-sidebar-border bg-sidebar lg:block" />
           }
         >
           <Sidebar />

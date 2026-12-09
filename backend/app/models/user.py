@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.models.base import Base, TimestampMixin
 
 if TYPE_CHECKING:
+    from app.models.assignment import Assignment
     from app.models.course import Course
     from app.models.file import File
     from app.models.folder import Folder
@@ -34,5 +35,8 @@ class User(TimestampMixin, Base):
         back_populates="user", cascade="all, delete-orphan"
     )
     files: Mapped[list[File]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    assignments: Mapped[list[Assignment]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )

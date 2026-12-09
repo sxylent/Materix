@@ -1,3 +1,4 @@
+from app.models.assignment import Assignment, AssignmentFile
 from app.models.base import Base, TimestampMixin, utcnow
 from app.models.classification import ClassificationResult
 from app.models.course import Course
@@ -8,6 +9,8 @@ from app.models.semester import Semester
 from app.models.user import User
 
 __all__ = [
+    "Assignment",
+    "AssignmentFile",
     "Base",
     "ClassificationResult",
     "Course",

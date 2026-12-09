@@ -1221,23 +1221,7 @@ Provide:
 - Course filters.
 - Status filters.
 
-## PHASE 9: ADVANCED CLASSIFICATION
-
-Build:
-- TF-IDF.
-- Multinomial Naive Bayes.
-- Local model training pipeline.
-- Evaluation metrics.
-- Model persistence.
-- Optional user feedback dataset.
-
-Acceptance criteria:
-- Model can be trained using labeled samples.
-- Model performance is evaluated.
-- Insufficient data is handled properly.
-- Rule-based classification remains available as a fallback.
-
-## PHASE 10: FINAL TESTING AND DOCUMENTATION
+## PHASE 9: FINAL TESTING AND DOCUMENTATION
 
 Build:
 - Unit tests.

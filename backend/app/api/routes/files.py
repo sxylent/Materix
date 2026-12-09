@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.database import get_db
 from app.core.deps import get_current_user
-from app.core.errors import AppError
+from app.core.errors import AppError, error_payload
 from app.models import User
 from app.schemas.file import (
     ExtractionResponse,

@@ -13,9 +13,9 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Pagination } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ApiError, apiFetch } from "@/lib/api";
+import { ApiError, apiFetch, filesApi } from "@/lib/api";
 import type { DataTableSort } from "@/components/ui/data-table";
-import type { FileItem, FileList, Folder } from "@/types/file";
+import type { FileItem, Folder } from "@/types/file";
 
 const PAGE_SIZE = 20;
 
@@ -71,18 +71,15 @@ export function CourseFiles({ courseId, onChanged }: CourseFilesProps) {
 
   useEffect(() => {
     let cancelled = false;
-    const params = new URLSearchParams({
-      course_id: String(courseId),
+
+    filesApi.list({
+      course_id: courseId,
+      folder_id: selectedFolderId ?? undefined,
       sort: sort.key,
       order: sort.direction,
-      page: String(page),
-      page_size: String(PAGE_SIZE),
-    });
-    if (selectedFolderId !== null) {
-      params.set("folder_id", String(selectedFolderId));
-    }
-
-    apiFetch<FileList>(`/api/files?${params.toString()}`)
+      page,
+      page_size: PAGE_SIZE,
+    })
       .then((data) => {
         if (!cancelled) {
           setFiles(data.items);

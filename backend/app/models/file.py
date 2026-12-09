@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.models.base import Base, utcnow
 
 if TYPE_CHECKING:
+    from app.models.assignment import Assignment
     from app.models.classification import ClassificationResult
     from app.models.course import Course
     from app.models.extraction import DocumentExtraction
@@ -68,6 +69,11 @@ class File(Base):
     classifications: Mapped[list[ClassificationResult]] = relationship(
         back_populates="file",
         cascade="all, delete-orphan",
+    )
+    assignments: Mapped[list[Assignment]] = relationship(
+        secondary="assignment_files",
+        back_populates="files",
+        lazy="selectin",
     )
 
     @property

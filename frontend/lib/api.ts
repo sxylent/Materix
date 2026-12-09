@@ -1,4 +1,7 @@
 import type { ApiErrorEnvelope } from "@/types/api";
+import type { Assignment, AssignmentList, AssignmentCreate, AssignmentUpdate, AssignmentDetail } from "@/types/assignment";
+import type { Course, CourseList } from "@/types/course";
+import type { FileItem, FileList } from "@/types/file";
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -91,3 +94,113 @@ export async function apiDownload(path: string): Promise<Blob> {
 
   return response.blob();
 }
+
+// Assignments API
+export const assignmentsApi = {
+  list: (params?: { course_id?: number; status?: string; page?: number; page_size?: number }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.course_id) searchParams.set("course_id", String(params.course_id));
+    if (params?.status) searchParams.set("status", params.status);
+    if (params?.page) searchParams.set("page", String(params.page));
+    if (params?.page_size) searchParams.set("page_size", String(params.page_size));
+    return apiFetch<AssignmentList>(`/api/assignments?${searchParams.toString()}`);
+  },
+
+  get: (id: number) => apiFetch<Assignment>(`/api/assignments/${id}`),
+
+  getDetail: (id: number) => apiFetch<AssignmentDetail>(`/api/assignments/${id}`),
+
+  overdue: (params?: { course_id?: number; page?: number; page_size?: number }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.course_id) searchParams.set("course_id", String(params.course_id));
+    if (params?.page) searchParams.set("page", String(params.page));
+    if (params?.page_size) searchParams.set("page_size", String(params.page_size));
+    return apiFetch<AssignmentList>(`/api/assignments/overdue?${searchParams.toString()}`);
+  },
+
+  upcoming: (params?: { course_id?: number; page?: number; page_size?: number }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.course_id) searchParams.set("course_id", String(params.course_id));
+    if (params?.page) searchParams.set("page", String(params.page));
+    if (params?.page_size) searchParams.set("page_size", String(params.page_size));
+    return apiFetch<AssignmentList>(`/api/assignments/upcoming?${searchParams.toString()}`);
+  },
+
+  create: (data: AssignmentCreate) =>
+    apiFetch<Assignment>("/api/assignments", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
+  update: (id: number, data: AssignmentUpdate) =>
+    apiFetch<Assignment>(`/api/assignments/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(data),
+    }),
+
+  delete: (id: number) =>
+    apiFetch<void>(`/api/assignments/${id}`, {
+      method: "DELETE",
+    }),
+
+  attachFile: (assignmentId: number, fileId: number) =>
+    apiFetch<{ assignment_id: number; file_id: number }>(`/api/assignments/${assignmentId}/files`, {
+      method: "POST",
+      body: JSON.stringify({ file_id: fileId }),
+    }),
+
+  detachFile: (assignmentId: number, fileId: number) =>
+    apiFetch<void>(`/api/assignments/${assignmentId}/files/${fileId}`, {
+      method: "DELETE",
+    }),
+};
+
+// Courses API
+export const coursesApi = {
+  list: (params?: { semester_id?: number; q?: string; page?: number; page_size?: number }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.semester_id) searchParams.set("semester_id", String(params.semester_id));
+    if (params?.q) searchParams.set("q", params.q);
+    if (params?.page) searchParams.set("page", String(params.page));
+    if (params?.page_size) searchParams.set("page_size", String(params.page_size));
+    return apiFetch<CourseList>(`/api/courses?${searchParams.toString()}`);
+  },
+
+  get: (id: number) => apiFetch<Course>(`/api/courses/${id}`),
+
+  create: (data: { semester_id: number; course_name: string; course_code: string; description?: string; color?: string }) =>
+    apiFetch<Course>("/api/courses", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
+  update: (id: number, data: { semester_id?: number; course_name?: string; course_code?: string; description?: string; color?: string }) =>
+    apiFetch<Course>(`/api/courses/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(data),
+    }),
+
+  delete: (id: number) =>
+    apiFetch<void>(`/api/courses/${id}`, {
+      method: "DELETE",
+    }),
+};
+
+// Files API
+export const filesApi = {
+  list: (params?: { course_id?: number; folder_id?: number; q?: string; page?: number; page_size?: number; sort?: string; order?: string; unorganized?: boolean; type?: string }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.course_id) searchParams.set("course_id", String(params.course_id));
+    if (params?.folder_id) searchParams.set("folder_id", String(params.folder_id));
+    if (params?.q) searchParams.set("q", params.q);
+    if (params?.page) searchParams.set("page", String(params.page));
+    if (params?.page_size) searchParams.set("page_size", String(params.page_size));
+    if (params?.sort) searchParams.set("sort", params.sort);
+    if (params?.order) searchParams.set("order", params.order);
+    if (params?.unorganized) searchParams.set("unorganized", "true");
+    if (params?.type) searchParams.set("type", params.type);
+    return apiFetch<FileList>(`/api/files?${searchParams.toString()}`);
+  },
+
+  get: (id: number) => apiFetch<FileItem>(`/api/files/${id}`),
+};
