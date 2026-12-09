@@ -39,9 +39,9 @@ export default function LoginPage() {
   }
 
   return (
-    <Card>
+    <Card className="shadow-warm-lg">
       <CardHeader>
-        <CardTitle className="text-xl">Masuk</CardTitle>
+        <CardTitle className="font-display text-xl">Masuk</CardTitle>
         <CardDescription>
           Gunakan akun CampusVault untuk membuka ruang belajar Anda.
         </CardDescription>
@@ -79,9 +79,9 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <p className="mt-5 text-center text-sm text-zinc-500">
+        <p className="mt-5 text-center text-sm text-fg-muted">
           Belum punya akun?{" "}
-          <Link href="/register" className="font-medium text-indigo-600 hover:text-indigo-700">
+          <Link href="/register" className="font-medium text-brand hover:text-brand-hover">
             Daftar
           </Link>
         </p>

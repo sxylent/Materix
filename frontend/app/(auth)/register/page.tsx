@@ -50,9 +50,9 @@ export default function RegisterPage() {
   }
 
   return (
-    <Card>
+    <Card className="shadow-warm-lg">
       <CardHeader>
-        <CardTitle className="text-xl">Daftar</CardTitle>
+        <CardTitle className="font-display text-xl">Daftar</CardTitle>
         <CardDescription>
           Buat akun lokal untuk mulai menyimpan berkas akademik.
         </CardDescription>
@@ -117,9 +117,9 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <p className="mt-5 text-center text-sm text-zinc-500">
+        <p className="mt-5 text-center text-sm text-fg-muted">
           Sudah punya akun?{" "}
-          <Link href="/login" className="font-medium text-indigo-600 hover:text-indigo-700">
+          <Link href="/login" className="font-medium text-brand hover:text-brand-hover">
             Masuk
           </Link>
         </p>
