@@ -29,8 +29,18 @@ Dokumen pendukung:
 
 - `docs/architecture.md` — arsitektur, ERD, API, dependency
 - `docs/database.md` — skema tabel, relasi, indeks, FTS5
+- `docs/design-visual-kopi.md` — arah desain visual "Kopi" (coral/peach, maskot)
+- `frontend/app/design-tokens.md` — referensi token warna, radius, bayangan, dan material
 - `docs/runbook.md` — panduan menjalankan, verifikasi, dan reset
 - `plan.md` — spesifikasi dan roadmap proyek
+
+## Desain Antarmuka
+
+Frontend memakai sistem desain coral/peach dengan permukaan hangat, gradien terkendali,
+dan sentuhan "liquid glass" hanya pada header, catatan maskot, dan antrean organizer.
+Maskot kucing **Kopi** mendampingi keadaan kosong dan momen penting. Seluruh teks
+antarmuka berbahasa Indonesia; token warna dan material didefinisikan di
+`frontend/app/globals.css` dan didokumentasikan di `frontend/app/design-tokens.md`.
 
 ## Prasyarat
 

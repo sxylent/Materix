@@ -1,7 +1,11 @@
 # CampusVault — Arah Desain Visual "Kopi"
 
-> Dokumen keputusan desain untuk redesign visual CampusVault. Belum ada perubahan kode
-> pada tahap ini. Implementasi menunggu persetujuan dokumen ini.
+> **Status:** implemented on branch `visual-redesign-kopi` — palette, typography, app shell,
+> mascot slots, and page sweeps shipped. Image assets for Kopi (3D soft clay renders) are
+> still pending; the mascot currently renders a CSS gradient stage with a cat silhouette.
+>
+> Dokumen keputusan desain untuk redesign visual CampusVault "Kopi" (coral & peach,
+> liquid glass terkendali, maskot kucing 3D soft clay).
 
 ---
 

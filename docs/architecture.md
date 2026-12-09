@@ -36,6 +36,7 @@ Aplikasi web manajemen berkas akademik lokal untuk mahasiswa: upload massal, org
 | Storage | filesystem lokal `backend/storage/uploads/{user_id}/{uuid}.{ext}` |
 | Bahasa UI | Bahasa Indonesia (100% teks user-facing) |
 | Bahasa kode | Inggris (identifier, komentar, nama tabel/field) |
+| Desain visual | Token coral/peach "Kopi" di `frontend/app/globals.css`; skala Tailwind lama (`zinc`, `indigo`, dll.) dipertahankan sebagai alias kompatibilitas, bukan sumber warna baru |
 | Port | FE 3000, BE 8000 (`/docs`) |
 
 ### Keputusan yang sudah dikonfirmasi user
