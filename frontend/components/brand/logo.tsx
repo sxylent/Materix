@@ -8,7 +8,7 @@ export interface LogoProps {
 }
 
 /**
- * CampusVault mark: a cat-ear vault silhouette with a keyhole.
+ * Materix mark: a cat-ear vault silhouette with a keyhole.
  * The ears belong to Kopi; the keyhole carries the "vault" idea.
  */
 export function Logo({

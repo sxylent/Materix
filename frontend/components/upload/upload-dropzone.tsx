@@ -320,8 +320,7 @@ export function UploadDropzone({
             Tarik dan lepas berkas di sini
           </p>
           <p className="mt-1 max-w-md text-sm text-fg-muted">
-            Mendukung PDF, DOCX, PPTX, XLSX, TXT, Markdown, dan gambar. Batas
-            ukuran mengikuti konfigurasi backend.
+            Mendukung PDF, DOCX, PPTX, XLSX, TXT, Markdown, dan gambar.
           </p>
           <Button
             variant="secondary"

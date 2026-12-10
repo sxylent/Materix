@@ -50,7 +50,7 @@ export function Header() {
         <DialogContent className="left-0 top-0 h-dvh w-72 max-w-[85vw] translate-x-0 translate-y-0 rounded-none border-y-0 border-l-0 bg-sidebar p-0">
           <DialogHeader className="sr-only">
             <DialogTitle>Navigasi utama</DialogTitle>
-            <DialogDescription>Menu halaman CampusVault.</DialogDescription>
+            <DialogDescription>Menu halaman Materix.</DialogDescription>
           </DialogHeader>
           <div className="flex h-16 items-center gap-2.5 border-b border-sidebar-border px-5">
             <Logo size="sm" />

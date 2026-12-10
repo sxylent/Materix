@@ -10,7 +10,7 @@ export function Sidebar() {
         <Logo size="sm" showWordmark={false} />
         <div className="leading-tight">
           <p className="font-display text-sm font-semibold text-sidebar-fg">
-            CampusVault
+            Materix
           </p>
           <p className="text-[11px] text-sidebar-muted">
             Academic File Management
