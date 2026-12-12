@@ -1,10 +1,10 @@
 # MASTER PROJECT PROMPT
-# CAMPUSVAULT
+# MATERIX
 ## Academic File Management & Smart Organization System
 
 You are an expert full-stack software engineer, software architect, database designer, and machine learning engineer.
 
-Your task is to design and build a complete web application called CampusVault
+Your task is to design and build a complete web application called Materix
 
 You must approach this project as a real software engineering project. Do not treat it as a simple UI mockup or a collection of disconnected pages.
 
@@ -16,11 +16,11 @@ Follow the specifications below carefully.
 
 ## 1.1 Product Name
 
-CampusVault
+Materix
 
 ## 1.2 Product Description
 
-CampusVault is a web-based academic file management and organization application designed for university students.
+Materix is a web-based academic file management and organization application designed for university students.
 
 The application helps students collect, organize, categorize, search, and manage their academic materials in one centralized platform.
 
@@ -36,7 +36,7 @@ Students often receive academic materials from different sources, including:
 
 These files often become disorganized across different folders and storage locations.
 
-CampusVault aims to solve this problem by offering a structured academic file management system combined with an intelligent document classification engine.
+Materix aims to solve this problem by offering a structured academic file management system combined with an intelligent document classification engine.
 
 Users should be able to upload multiple documents, allow the system to analyze their contents, review classification recommendations, and organize them based on academic courses, semesters, topics, and document categories.
 

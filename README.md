@@ -1,6 +1,6 @@
-# CampusVault
+# Materix
 
-CampusVault adalah aplikasi web manajemen berkas akademik untuk mahasiswa: upload massal, organisasi per semester/kursus/folder, ekstraksi teks, klasifikasi dokumen lokal, pencarian full-text, pratinjau, dan assignment tracker.
+Materix adalah aplikasi web manajemen berkas akademik untuk mahasiswa: upload massal, organisasi per semester/kursus/folder, ekstraksi teks, klasifikasi dokumen lokal, pencarian full-text, pratinjau, dan assignment tracker.
 
 Seluruh pemrosesan berjalan lokal tanpa API AI berbayar.
 
@@ -72,7 +72,7 @@ curl.exe http://localhost:8000/api/health
 Respons yang diharapkan:
 
 ```json
-{"status":"ok","service":"campusvault-api","version":"0.1.0","database":"ok"}
+{"status":"ok","service":"materix-api","version":"0.1.0","database":"ok"}
 ```
 
 ### Data demo (opsional)
@@ -88,7 +88,7 @@ Kredensial demo:
 
 | Field | Nilai |
 |---|---|
-| Email | `demo@campusvault.local` |
+| Email | `demo@materix.local` |
 | Kata sandi | `demo12345` |
 
 Skrip bersifat idempoten: bila akun demo sudah ada, skrip tidak mengubah data.
