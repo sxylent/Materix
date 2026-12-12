@@ -33,7 +33,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Kopi, type KopiPose } from "@/components/mascot/kopi";
 import { KopiNote } from "@/components/mascot/kopi-note";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FilterBar, FilterField } from "@/components/ui/filter-bar";
@@ -76,21 +75,6 @@ interface PreviewRow {
 const previewRows: PreviewRow[] = [
   { id: "1", name: "Contoh Berkas A", type: "PDF" },
   { id: "2", name: "Contoh Berkas B", type: "DOCX" },
-];
-
-const kopiPoses: KopiPose[] = [
-  "welcome",
-  "empty-files",
-  "empty-courses",
-  "empty-assignments",
-  "upload",
-  "success",
-  "duplicate",
-  "search-empty",
-  "review",
-  "overdue",
-  "error",
-  "loading",
 ];
 
 export default function DevUiPage() {
@@ -320,26 +304,7 @@ export default function DevUiPage() {
         />
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">
-          Maskot Kopi
-        </h2>
-        <div className="flex flex-wrap items-end gap-4">
-          {kopiPoses.map((pose) => (
-            <div key={pose} className="space-y-1 text-center">
-              <Kopi pose={pose} size="md" />
-              <p className="text-[11px] text-fg-muted">{pose}</p>
-            </div>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-6">
-          <Kopi pose="welcome" size="lg" />
-          <Kopi pose="success" size="sm" />
-        </div>
-        <KopiNote pose="review">
-          Tiga kata kunci cocok dengan Kalkulus I. Tinjau sebelum diterapkan.
-        </KopiNote>
-      </section>
+
 
       <section className="space-y-3">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">

@@ -1,12 +1,10 @@
 import Link from "next/link";
 
-import { Kopi } from "@/components/mascot/kopi";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-dvh flex-1 flex-col items-center justify-center bg-canvas px-4 py-16 text-center">
-      <Kopi pose="error" size="lg" />
+    <div className="flex min-h-dvh flex-1 flex-col items-center justify-center px-4 py-16 text-center">
       <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
         Kesalahan 404
       </p>

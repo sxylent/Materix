@@ -44,12 +44,19 @@ export function ProfileForm() {
           required
           value={name}
           onChange={(event) => setName(event.target.value)}
+          className="liquid-glass-control"
         />
       </div>
 
       <div className="space-y-1.5">
         <Label htmlFor="profile-email">Email</Label>
-        <Input id="profile-email" value={user?.email ?? ""} readOnly disabled />
+        <Input
+          id="profile-email"
+          value={user?.email ?? ""}
+          readOnly
+          disabled
+          className="liquid-glass-control"
+        />
         <p className="text-xs text-fg-muted">Email tidak dapat diubah pada versi ini.</p>
       </div>
 
@@ -113,6 +120,7 @@ export function PasswordForm() {
           required
           value={oldPassword}
           onChange={(event) => setOldPassword(event.target.value)}
+          className="liquid-glass-control"
         />
       </div>
 
@@ -127,6 +135,7 @@ export function PasswordForm() {
             minLength={8}
             value={newPassword}
             onChange={(event) => setNewPassword(event.target.value)}
+            className="liquid-glass-control"
           />
         </div>
 
@@ -140,6 +149,7 @@ export function PasswordForm() {
             minLength={8}
             value={confirmPassword}
             onChange={(event) => setConfirmPassword(event.target.value)}
+            className="liquid-glass-control"
           />
         </div>
       </div>

@@ -1,4 +1,4 @@
-# CampusVault — Arsitektur & Desain Teknis
+# Materix — Arsitektur & Desain Teknis
 
 > Dokumen ini adalah bagian dari deliverable awal plan.md §17: ringkasan arsitektur, struktur direktori, ERD, spesifikasi API, dan daftar dependency. Implementasi mengikuti `docs/superpowers/plans/2026-12-07-campusvault-master.md`.
 
@@ -359,7 +359,7 @@ Pipeline TF-IDF + Multinomial Naive Bayes tetap menjadi arah pengembangan lanjut
 
 ### Environment (`.env.example`)
 ```
-APP_NAME=CampusVault
+APP_NAME=Materix
 APP_ENV=development
 DATABASE_URL=sqlite:///./data/app.db
 SECRET_KEY=change-me-to-a-long-random-string

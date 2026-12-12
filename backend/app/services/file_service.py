@@ -241,6 +241,22 @@ def delete_file(db: Session, user_id: int, file_id: int) -> None:
     db.commit()
 
 
+def bulk_delete(db: Session, user_id: int, file_ids: list[int]) -> list:
+    """Delete multiple files for a user. Returns list of deleted file objects."""
+    from app.services.storage_service import resolve_storage_path
+    from sqlalchemy import text
+
+    deleted = []
+    for file_id in file_ids:
+        file = get_file(db, user_id, file_id)
+        if file and file.user_id == user_id:
+            storage_service.move_to_trash(user_id, file.storage_filename)
+            db.delete(file)
+            deleted.append(file)
+    db.commit()
+    return deleted
+
+
 PREVIEWABLE_EXTENSIONS = frozenset(
     {"pdf", "png", "jpg", "jpeg", "gif", "webp"}
 )

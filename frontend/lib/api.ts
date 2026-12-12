@@ -2,6 +2,7 @@ import type { ApiErrorEnvelope } from "@/types/api";
 import type { Assignment, AssignmentList, AssignmentCreate, AssignmentUpdate, AssignmentDetail } from "@/types/assignment";
 import type { Course, CourseList } from "@/types/course";
 import type { FileItem, FileList } from "@/types/file";
+import type { ClassificationAccept, ClassificationList, ClassificationResponse, ClassificationUpdate } from "@/types/classification";
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -168,7 +169,7 @@ export const coursesApi = {
 
   get: (id: number) => apiFetch<Course>(`/api/courses/${id}`),
 
-  create: (data: { semester_id: number; course_name: string; course_code: string; description?: string; color?: string }) =>
+  create: (data: { semester_id: number; course_name: string; course_code?: string; description?: string; color?: string }) =>
     apiFetch<Course>("/api/courses", {
       method: "POST",
       body: JSON.stringify(data),
@@ -183,6 +184,33 @@ export const coursesApi = {
   delete: (id: number) =>
     apiFetch<void>(`/api/courses/${id}`, {
       method: "DELETE",
+    }),
+};
+
+// Classification API
+export const classificationApi = {
+  pending: (params?: { course_id?: number; page?: number; page_size?: number }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.course_id) searchParams.set("course_id", String(params.course_id));
+    if (params?.page) searchParams.set("page", String(params.page));
+    if (params?.page_size) searchParams.set("page_size", String(params.page_size));
+    const query = searchParams.toString();
+    return apiFetch<ClassificationList>(
+      `/api/classification/pending${query ? `?${query}` : ""}`,
+    );
+  },
+  get: (id: number) => apiFetch<ClassificationResponse>(`/api/classification/${id}`),
+  accept: (id: number, payload: ClassificationAccept = {}) =>
+    apiFetch<ClassificationResponse>(`/api/classification/${id}/accept`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  reject: (id: number) =>
+    apiFetch<void>(`/api/classification/${id}/reject`, { method: "POST" }),
+  update: (id: number, payload: ClassificationUpdate) =>
+    apiFetch<ClassificationResponse>(`/api/classification/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
     }),
 };
 
@@ -203,4 +231,9 @@ export const filesApi = {
   },
 
   get: (id: number) => apiFetch<FileItem>(`/api/files/${id}`),
+
+  bulkDelete: (fileIds: number[]) => apiFetch<{ deleted_count: number; ids: number[] }>(`/api/files/bulk-delete`, {
+    method: "POST",
+    body: JSON.stringify({ file_ids: fileIds }),
+  }),
 };

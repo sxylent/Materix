@@ -221,7 +221,7 @@ export function MoveFileDialog({
                 <SelectItem value="none">Tanpa mata kuliah</SelectItem>
                 {courses.map((course) => (
                   <SelectItem key={course.id} value={String(course.id)}>
-                    {course.course_name} · {course.course_code}
+                    {course.course_name}
                   </SelectItem>
                 ))}
               </SelectContent>

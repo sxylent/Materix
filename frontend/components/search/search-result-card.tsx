@@ -56,7 +56,7 @@ export function SearchResultCard({ item, onPreview }: SearchResultCardProps) {
   }
 
   return (
-    <Card>
+    <Card className="liquid-glass-panel">
       <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-start">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <FileIcon extension={item.extension} />

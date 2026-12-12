@@ -9,7 +9,6 @@ export interface LogoProps {
 
 /**
  * Materix mark: a cat-ear vault silhouette with a keyhole.
- * The ears belong to Kopi; the keyhole carries the "vault" idea.
  */
 export function Logo({
   size = "sm",
@@ -28,7 +27,7 @@ export function Logo({
           tile,
         )}
         aria-hidden={showWordmark || undefined}
-        aria-label={showWordmark ? undefined : "CampusVault"}
+        aria-label={showWordmark ? undefined : "Materix"}
         role={showWordmark ? undefined : "img"}
       >
         <svg
@@ -60,7 +59,7 @@ export function Logo({
             wordmarkClassName,
           )}
         >
-          CampusVault
+          Materix
         </span>
       )}
     </span>

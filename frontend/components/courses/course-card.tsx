@@ -22,7 +22,7 @@ interface CourseCardProps {
 
 export function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
   return (
-    <Card className="relative overflow-hidden transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-warm-lg">
+    <Card className="liquid-glass-panel relative overflow-hidden transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-warm-lg">
       <span
         className="absolute inset-x-0 top-0 h-1"
         style={{ backgroundColor: course.color }}
@@ -38,7 +38,7 @@ export function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
               {course.course_name}
             </Link>
             <p className="mt-0.5 text-xs font-medium text-fg-muted">
-              {course.course_code}
+              {course.semester_name}
             </p>
           </div>
 

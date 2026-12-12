@@ -1,4 +1,4 @@
-# CampusVault Design Tokens
+# Materix Design Tokens
 
 Source of truth: `frontend/app/globals.css` (`@theme`).
 Design rationale and rules: `docs/design-visual-kopi.md`.

@@ -9,7 +9,7 @@ from app.models import DocumentExtraction, File, utcnow
 from app.processors import extract_document
 from app.processors.base import ExtractionResult, failure
 from app.schemas.file import ExtractionResponse
-from app.services import file_service, storage_service
+from app.services import classification_service, file_service, storage_service
 
 logger = logging.getLogger(__name__)
 
@@ -74,6 +74,14 @@ def run_extraction(db: Session, user_id: int, file_id: int) -> DocumentExtractio
     file.status = FILE_STATUS_BY_EXTRACTION.get(result.status, "ready")
     db.commit()
     db.refresh(extraction)
+
+    # Auto-run classification after successful extraction
+    if result.status == "success" and result.text:
+        try:
+            classification_service.run_classification(db, user_id, file_id)
+        except Exception:
+            logger.exception("Auto-classification failed for file %s", file_id)
+
     return extraction
 
 

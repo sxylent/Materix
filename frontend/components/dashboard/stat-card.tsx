@@ -21,7 +21,12 @@ export function StatCard({
   className,
 }: StatCardProps) {
   return (
-    <Card className={className}>
+    <Card
+      className={cn(
+        "liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract liquid-glass-refract",
+        className,
+      )}
+    >
       <CardContent className="flex items-start justify-between gap-4 p-5">
         <div className="min-w-0 space-y-1">
           <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
@@ -34,10 +39,10 @@ export function StatCard({
         </div>
         <span
           className={cn(
-            "flex size-9 shrink-0 items-center justify-center rounded-lg",
+            "liquid-glass-inset liquid-glass-inset-hover flex size-10 shrink-0 items-center justify-center rounded-xl",
             tone === "focus"
-              ? "bg-coral-100 text-brand"
-              : "bg-coral-50 text-brand",
+              ? "text-coral-700 ring-1 ring-inset ring-coral-200/80"
+              : "text-coral-600",
           )}
         >
           <Icon className="size-4.5" aria-hidden />

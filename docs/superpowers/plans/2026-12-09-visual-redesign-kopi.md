@@ -1,4 +1,4 @@
-# CampusVault Visual Redesign (Kopi) Implementation Plan
+# Materix Visual Redesign (Kopi) Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -190,16 +190,16 @@ git commit -m "feat(ui): apply warm typography and restyle UI primitives"
 - Modify: `frontend/app/(dashboard)/layout.tsx`
 
 **Interfaces:**
-- Produces: `Logo({ size?: "sm" | "md"; showWordmark?: boolean })` rendering an inline SVG cat-ear/keyhole mark plus optional "CampusVault" wordmark; used by sidebar, mobile nav sheet, and auth layout.
+- Produces: `Logo({ size?: "sm" | "md"; showWordmark?: boolean })` rendering an inline SVG cat-ear/keyhole mark plus optional "Materix" wordmark; used by sidebar, mobile nav sheet, and auth layout.
 - Produces: `NavList` keeps its `{ onNavigate?, variant? }` props; `variant="dark"` is retained for API compatibility but now renders the same cream styling (no dark surface exists anymore).
 
 - [ ] **Step 3.1: Create the logo mark**
 
-Inline SVG, 24×24 viewBox: two rounded triangular ears over a rounded vault body, with a keyhole cut-out; fill `currentColor`. The wrapper is `flex items-center justify-center rounded-lg bg-cta-coral text-white` at `size-8` (sm) / `size-9` (md). Wordmark uses `font-display text-sm font-semibold text-fg`. All decorative SVG parts get `aria-hidden`; the accessible name comes from the adjacent text or an `aria-label="CampusVault"`.
+Inline SVG, 24×24 viewBox: two rounded triangular ears over a rounded vault body, with a keyhole cut-out; fill `currentColor`. The wrapper is `flex items-center justify-center rounded-lg bg-cta-coral text-white` at `size-8` (sm) / `size-9` (md). Wordmark uses `font-display text-sm font-semibold text-fg`. All decorative SVG parts get `aria-hidden`; the accessible name comes from the adjacent text or an `aria-label="Materix"`.
 
 - [ ] **Step 3.2: Rebuild the sidebar surface**
 
-`aside`: `bg-sidebar border-r border-sidebar-border`. Header row uses `<Logo />` + "CampusVault" + subtitle "Academic File Management" in `text-sidebar-muted`. Footer keeps version line and the settings link, restyled `text-sidebar-muted hover:text-sidebar-fg`. Remove every `sidebar-accent` brass usage that is not the active icon.
+`aside`: `bg-sidebar border-r border-sidebar-border`. Header row uses `<Logo />` + "Materix" + subtitle "Academic File Management" in `text-sidebar-muted`. Footer keeps version line and the settings link, restyled `text-sidebar-muted hover:text-sidebar-fg`. Remove every `sidebar-accent` brass usage that is not the active icon.
 
 - [ ] **Step 3.3: Restyle nav items**
 

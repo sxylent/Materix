@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
@@ -68,6 +70,19 @@ def _ensure_unique_code(
         )
 
 
+def _generated_course_code(db: Session, user_id: int) -> str:
+    while True:
+        code = f"AUTO-{uuid4().hex[:16].upper()}"
+        exists = db.scalar(
+            select(Course.id).where(
+                Course.user_id == user_id,
+                func.lower(Course.course_code) == code.lower(),
+            )
+        )
+        if exists is None:
+            return code
+
+
 def list_courses(
     db: Session,
     user_id: int,
@@ -111,9 +126,12 @@ def create_course(
     db: Session, user_id: int, payload: CourseCreate
 ) -> CourseResponse:
     _owned_semester(db, user_id, payload.semester_id)
-    _ensure_unique_code(db, user_id, payload.course_code)
+    values = payload.model_dump()
+    values["course_code"] = payload.course_code or _generated_course_code(db, user_id)
+    if payload.course_code:
+        _ensure_unique_code(db, user_id, payload.course_code)
 
-    course = Course(user_id=user_id, **payload.model_dump())
+    course = Course(user_id=user_id, **values)
     db.add(course)
     db.commit()
     db.refresh(course)

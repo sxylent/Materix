@@ -13,9 +13,8 @@ import { toast } from "sonner";
 
 import { FileIcon } from "@/components/files/file-icon";
 import { EXTRACTION_LABELS } from "@/components/files/extraction-badge";
-import { Kopi } from "@/components/mascot/kopi";
+
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -25,12 +24,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { API_BASE_URL, apiFetch } from "@/lib/api";
+import { API_BASE_URL, apiFetch, classificationApi } from "@/lib/api";
+import { cn } from "@/lib/utils";
 import { extensionOf } from "@/lib/files";
 import { formatBytes } from "@/lib/format";
-import { cn } from "@/lib/utils";
+import { documentTypeLabel } from "@/lib/classification";
 import type { Course, CourseList } from "@/types/course";
 import type { Folder, UploadResponse, UploadResult } from "@/types/file";
+import type { ClassificationResult, ClassificationList } from "@/types/classification";
 
 const ACCEPTED_EXTENSIONS = [
   "pdf",
@@ -232,6 +233,17 @@ export function UploadDropzone({
         }
         if (uploadedCount > 0) {
           onUploaded?.();
+          // Dispatch custom event to trigger SmartOrganizerCollapsed refresh
+          window.dispatchEvent(
+            new CustomEvent("materix:classification-refresh", {
+              detail: {
+                fileIds: payload.results
+                  .filter((result) => result.status === "uploaded" && result.file)
+                  .map((result) => result.file!.id),
+              },
+            }),
+          );
+          loadClassification();
         }
         return;
       }
@@ -251,15 +263,29 @@ export function UploadDropzone({
   }
 
   const hasDuplicates = results.some((result) => result.status === "duplicate");
+  const [classificationResults, setClassificationResults] = useState<ClassificationResult[]>([]);
+  const [showClassification, setShowClassification] = useState(false);
+
+  async function loadClassification() {
+    if (files.length === 0) return;
+    try {
+      const data = await apiFetch<ClassificationList>(
+        `/api/classification/pending?course_id=${courseId !== "none" ? courseId : undefined}`
+      );
+      setClassificationResults(data.items);
+      setShowClassification(true);
+    } catch (error) {
+      toast.error("Tidak dapat memuat rekomendasi klasifikasi.");
+    }
+  }
 
   return (
-    <Card>
-      <CardContent className="space-y-4 p-5">
+    <div className="liquid-glass-panel rounded-2xl p-5 space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="upload-course">Mata kuliah tujuan</Label>
             <Select value={courseId} onValueChange={handleCourseChange}>
-              <SelectTrigger id="upload-course">
+              <SelectTrigger id="upload-course" className="liquid-glass-control">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -268,7 +294,7 @@ export function UploadDropzone({
                 </SelectItem>
                 {courses.map((course) => (
                   <SelectItem key={course.id} value={String(course.id)}>
-                    {course.course_name} · {course.course_code}
+                    {course.course_name}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -282,7 +308,7 @@ export function UploadDropzone({
               onValueChange={setFolderId}
               disabled={courseId === "none"}
             >
-              <SelectTrigger id="upload-folder">
+              <SelectTrigger id="upload-folder" className="liquid-glass-control">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -309,13 +335,12 @@ export function UploadDropzone({
             addFiles(event.dataTransfer.files);
           }}
           className={cn(
-            "flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-10 text-center transition-colors",
+            "liquid-glass-inset liquid-glass-inset-hover flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors",
             dragging
               ? "border-coral-400 bg-coral-50/60"
               : "border-border-strong bg-surface-tint/60",
           )}
         >
-          <Kopi pose="upload" size="md" />
           <p className="mt-3 text-sm font-semibold text-fg">
             Tarik dan lepas berkas di sini
           </p>
@@ -323,8 +348,8 @@ export function UploadDropzone({
             Mendukung PDF, DOCX, PPTX, XLSX, TXT, Markdown, dan gambar.
           </p>
           <Button
-            variant="secondary"
-            className="mt-4"
+            variant="default"
+            className="mt-4 liquid-glass-interactive"
             disabled={uploading}
             onClick={() => inputRef.current?.click()}
           >
@@ -347,7 +372,7 @@ export function UploadDropzone({
         </div>
 
         {uploading && (
-          <div className="space-y-2" aria-live="polite">
+          <div className="space-y-2 liquid-glass-inset rounded-xl p-3" aria-live="polite">
             <div className="flex items-center justify-between text-sm">
               <span className="font-medium text-fg-secondary">Mengunggah berkas...</span>
               <span className="text-fg-muted">{progress}%</span>
@@ -373,7 +398,7 @@ export function UploadDropzone({
               </Button>
             </div>
 
-            <ul className="divide-y divide-border rounded-lg border border-border">
+            <ul className="divide-y divide-border rounded-lg border border-border liquid-glass-inset">
               {files.map((file, index) => (
                 <li
                   key={`${file.name}-${file.size}-${file.lastModified}-${index}`}
@@ -410,6 +435,7 @@ export function UploadDropzone({
                 <Button
                   disabled={uploading}
                   onClick={() => upload(true)}
+                  className="liquid-glass-interactive"
                 >
                   <UploadCloud className="size-4" aria-hidden />
                   {uploading
@@ -417,7 +443,7 @@ export function UploadDropzone({
                     : `Tetap unggah ${files.length} duplikat`}
                 </Button>
               ) : (
-                <Button disabled={uploading} onClick={() => upload(false)}>
+                <Button disabled={uploading} onClick={() => upload(false)} className="liquid-glass-interactive">
                   <UploadCloud className="size-4" aria-hidden />
                   {uploading
                     ? "Mengunggah..."
@@ -429,7 +455,7 @@ export function UploadDropzone({
         )}
 
         {hasDuplicates && !uploading && (
-          <div className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 ring-1 ring-inset ring-amber-200">
+          <div className="liquid-glass-inset rounded-xl p-3 text-xs text-amber-800 border border-amber-200 bg-amber-50/50">
             Berkas dengan isi identik sudah ada di akun Anda. Pilih{" "}
             <span className="font-medium">Tetap unggah duplikat</span> bila Anda
             memang ingin menyimpannya lagi, atau hapus dari daftar.
@@ -450,7 +476,7 @@ export function UploadDropzone({
               </Button>
             </div>
 
-            <ul className="divide-y divide-border rounded-lg border border-border">
+            <ul className="divide-y divide-border rounded-lg border border-border liquid-glass-inset">
               {results.map((result, index) => {
                 const Icon =
                   result.status === "uploaded"
@@ -501,7 +527,47 @@ export function UploadDropzone({
             </ul>
           </div>
         )}
-      </CardContent>
-    </Card>
+
+        {showClassification && (
+          <div className="mt-4 liquid-glass-inset liquid-glass-inset-hover rounded-xl p-4 border border-coral-200 bg-coral-50/60">
+            <p className="text-sm font-medium uppercase tracking-wide text-coral-800">Rekomendasi Klasifikasi</p>
+            <p className="mt-2 text-sm text-fg-secondary">
+              {files.length} berkas terbaru terdeteksi. Review rekomendasi di bawah ini.
+            </p>
+            <div className="space-y-3 mt-3">
+              {classificationResults.slice(0, 3).map((result) => (
+                <div key={result.id} className="flex items-start gap-3">
+                  <FileIcon extension={result.display_filename.split(".").pop() ?? ""} className="size-4" />
+                  <div className="min-w-0">
+                    <p className="font-medium text-fg truncate">
+                      {result.original_filename}
+                    </p>
+                    <p className="text-xs text-fg-muted">
+                      {result.suggested_course_name ?? "Pilih manual"} •
+                      {result.suggested_topic ?? "Belum terdeteksi"} •
+                      {documentTypeLabel(result.suggested_document_type)}
+                    </p>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() =>
+                      window.location.href = `/files/${result.file_id}`
+                    }
+                    className="text-coral-600 text-sm"
+                  >
+                    Lihat
+                  </Button>
+                </div>
+              ))}
+              {classificationResults.length > 3 && (
+                <p className="text-xs text-fg-muted">
+                  +{classificationResults.length - 3} rekomendasi lainnya
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
   );
 }

@@ -6,7 +6,6 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { CourseFiles } from "@/components/courses/course-files";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -78,7 +77,7 @@ export default function CourseDetailPage() {
       {!loading && course && (
         <>
           <div
-            className="flex items-start gap-3 rounded-xl border border-border p-5"
+            className="liquid-glass-hero flex items-start gap-3 rounded-xl p-5"
             style={{ backgroundColor: `${course.color}14` }}
           >
             <span
@@ -91,7 +90,6 @@ export default function CourseDetailPage() {
                 <h1 className="font-display text-2xl font-semibold tracking-tight text-fg">
                   {course.course_name}
                 </h1>
-                <Badge variant="outline">{course.course_code}</Badge>
               </div>
               <p className="text-sm text-fg-muted">
                 {course.semester_name} · Dibuat {formatDateTime(course.created_at)}
@@ -100,7 +98,7 @@ export default function CourseDetailPage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Card>
+            <Card className="liquid-glass-panel">
               <CardContent className="p-5">
                 <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                   Berkas
@@ -110,7 +108,7 @@ export default function CourseDetailPage() {
                 </p>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="liquid-glass-panel">
               <CardContent className="p-5">
                 <p className="text-xs font-medium uppercase tracking-wide text-fg-muted">
                   Penyimpanan
@@ -123,7 +121,10 @@ export default function CourseDetailPage() {
           </div>
 
           <Tabs defaultValue="files">
-            <TabsList aria-label="Bagian mata kuliah">
+            <TabsList
+              aria-label="Bagian mata kuliah"
+              className="liquid-glass-inset"
+            >
               <TabsTrigger value="files">Berkas</TabsTrigger>
               <TabsTrigger value="about">Tentang</TabsTrigger>
             </TabsList>
@@ -136,9 +137,9 @@ export default function CourseDetailPage() {
             </TabsContent>
 
             <TabsContent value="about">
-              <Card>
+              <Card className="liquid-glass-panel">
                 <CardHeader>
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-coral-50 text-brand">
+                  <span className="liquid-glass-inset flex size-9 items-center justify-center rounded-lg text-brand">
                     <BookOpen className="size-4.5" aria-hidden />
                   </span>
                   <CardTitle className="pt-2">Deskripsi</CardTitle>

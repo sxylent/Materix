@@ -1,4 +1,4 @@
-# CampusVault — Dokumentasi Database
+# Materix — Dokumentasi Database
 
 Database: **SQLite** (`backend/data/app.db`), dikelola lewat SQLAlchemy 2.x dan
 migrasi Alembic. Saat koneksi dibuka, backend mengaktifkan `PRAGMA foreign_keys=ON`

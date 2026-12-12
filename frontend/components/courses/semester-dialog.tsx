@@ -85,7 +85,7 @@ export function SemesterDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className="liquid-glass-panel">
         <DialogHeader>
           <DialogTitle>{editing ? "Ubah semester" : "Semester baru"}</DialogTitle>
           <DialogDescription>
@@ -103,6 +103,7 @@ export function SemesterDialog({
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Semester Ganjil"
+              className="liquid-glass-control"
             />
           </div>
 
@@ -114,13 +115,17 @@ export function SemesterDialog({
               value={academicYear}
               onChange={(event) => setAcademicYear(event.target.value)}
               placeholder="2026/2027"
+              className="liquid-glass-control"
             />
           </div>
 
           <div className="space-y-1.5">
             <Label htmlFor="semester-term">Periode</Label>
             <Select value={term} onValueChange={setTerm}>
-              <SelectTrigger id="semester-term">
+              <SelectTrigger
+                id="semester-term"
+                className="liquid-glass-control"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -131,7 +136,7 @@ export function SemesterDialog({
             </Select>
           </div>
 
-          <label className="flex items-start gap-2 rounded-lg border border-border p-3 text-sm">
+          <label className="liquid-glass-inset flex items-start gap-2 rounded-lg p-3 text-sm">
             <input
               type="checkbox"
               checked={isActive}

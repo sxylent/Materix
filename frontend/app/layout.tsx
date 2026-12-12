@@ -5,7 +5,11 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
+import "lenis/dist/lenis.css";
 
+import { LiquidGlassDefs } from "@/components/system/liquid-glass-defs";
+import { SmoothScrollProvider } from "@/components/system/smooth-scroll-provider";
+import { MouseSpotlight } from "@/components/ui/mouse-spotlight";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/hooks/use-auth";
 
@@ -27,7 +31,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CampusVault",
+  title: "Materix",
   description:
     "Manajemen berkas akademik dengan pengorganisasian cerdas dan pemrosesan lokal.",
 };
@@ -38,11 +42,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${jakartaSans.variable} ${bricolage.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-canvas text-fg">
-        <AuthProvider>
-          {children}
-          <Toaster />
-        </AuthProvider>
+      <body className="flex min-h-full flex-col text-fg">
+        <LiquidGlassDefs />
+        <MouseSpotlight />
+        <SmoothScrollProvider>
+          <AuthProvider>
+            {children}
+            <Toaster />
+          </AuthProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

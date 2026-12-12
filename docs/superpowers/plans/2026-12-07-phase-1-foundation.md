@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Stand up the CampusVault monorepo so the Next.js frontend and FastAPI backend run together, `/api/health` proves SQLite connectivity, Alembic applies a baseline migration, and the repository is ready for incremental phases.
+**Goal:** Stand up the Materix monorepo so the Next.js frontend and FastAPI backend run together, `/api/health` proves SQLite connectivity, Alembic applies a baseline migration, and the repository is ready for incremental phases.
 
 **Architecture:** `frontend/` (Next.js 16 App Router) calls `backend/` (FastAPI) over REST with credentials. Backend exposes `/api/health`, reads settings from `.env` via pydantic-settings, and owns the SQLite engine with foreign keys enabled. Alembic is configured against the same `Base` metadata. Local storage and data directories are created on startup and kept out of git.
 
@@ -210,7 +210,7 @@ Expected: collection/import error because `app.main` does not exist yet.
 
 ```python
 class Settings(BaseSettings):
-    app_name: str = "CampusVault"
+    app_name: str = "Materix"
     app_env: str = "development"
     api_prefix: str = "/api"
     database_url: str = "sqlite:///./data/app.db"

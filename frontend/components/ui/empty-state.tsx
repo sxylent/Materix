@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Kopi, type KopiPose } from "@/components/mascot/kopi";
 import { cn } from "@/lib/utils";
 
 export interface EmptyStateProps {
@@ -9,7 +8,7 @@ export interface EmptyStateProps {
   title: string;
   description?: string;
   action?: ReactNode;
-  mascot?: KopiPose;
+  mascot?: string;
   className?: string;
 }
 
@@ -24,12 +23,14 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-xl border border-dashed border-border-strong bg-surface/70 px-6 py-14 text-center",
+        "liquid-glass-empty-state flex flex-col items-center justify-center rounded-xl px-6 py-14 text-center",
         className,
       )}
     >
       {mascot ? (
-        <Kopi pose={mascot} size="md" />
+        <div className="flex size-12 items-center justify-center rounded-full bg-coral-50 text-brand">
+          <Icon className="size-6" aria-hidden />
+        </div>
       ) : (
         <div className="flex size-12 items-center justify-center rounded-full bg-coral-50 text-brand">
           <Icon className="size-6" aria-hidden />

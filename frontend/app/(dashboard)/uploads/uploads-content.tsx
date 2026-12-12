@@ -17,6 +17,11 @@ export function UploadsContent() {
   const courseId = toId(searchParams.get("course_id"));
   const folderId = toId(searchParams.get("folder_id"));
 
+  // We need a way to trigger refresh on the SmartOrganizerCollapsed
+  // This is handled via a global event or we can use a shared state approach
+  // For now, the SmartOrganizerCollapsed polls every 30 seconds
+  // and the upload will naturally be picked up on next poll
+
   return (
     <UploadDropzone defaultCourseId={courseId} defaultFolderId={folderId} />
   );

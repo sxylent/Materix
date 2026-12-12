@@ -56,3 +56,37 @@ export interface ClassificationList {
   items: ClassificationResult[];
   total: number;
 }
+
+export interface ClassificationResponse {
+  id: number;
+  file_id: number;
+  original_filename: string;
+  display_filename: string;
+  suggested_course_id: number | null;
+  suggested_course_name: string | null;
+  suggested_topic: string | null;
+  suggested_document_type: string | null;
+  suggested_filename: string | null;
+  classification_method: string;
+  score: number | null;
+  confidence_label: string | null;
+  explanation: Record<string, unknown> | null;
+  status: string;
+  created_at: string;
+  reviewed_at: string | null;
+}
+
+export interface ClassificationUpdate {
+  suggested_course_id?: number | null;
+  suggested_topic?: string | null;
+  suggested_document_type?: string | null;
+  suggested_filename?: string | null;
+}
+
+export interface ClassificationAccept {
+  course_id?: number | null;
+  topic?: string | null;
+  document_type?: string | null;
+  filename?: string | null;
+  apply_to_file?: boolean;
+}

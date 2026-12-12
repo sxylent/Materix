@@ -18,6 +18,7 @@ export interface ConfirmDialogProps {
   confirmLabel?: string;
   cancelLabel?: string;
   destructive?: boolean;
+  contentClassName?: string;
   onConfirm: () => void;
 }
 
@@ -29,11 +30,12 @@ export function ConfirmDialog({
   confirmLabel = "Lanjutkan",
   cancelLabel = "Batal",
   destructive = false,
+  contentClassName,
   onConfirm,
 }: ConfirmDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className={contentClassName}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>

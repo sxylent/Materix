@@ -219,7 +219,7 @@ export function FileDetailDialog({
 
                 {preview ? (
                   <>
-                    <pre className="max-h-64 overflow-auto whitespace-pre-wrap rounded-md bg-surface-tint p-3 text-xs leading-relaxed text-fg-secondary ring-1 ring-inset ring-border">
+                    <pre className="max-h-64 overflow-auto whitespace-pre-wrap rounded-md bg-surface-tint p-3 text-xs leading-relaxed text-fg-secondary ring-1 ring-inset ring-border" data-lenis-prevent>
                       {preview}
                     </pre>
                     <p className="text-xs text-fg-muted">

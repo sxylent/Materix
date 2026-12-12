@@ -167,7 +167,7 @@ export function AssignmentDetailDialog({
               )}
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <Badge variant="outline">
-                  {detail.course_code || detail.course_name || "Tanpa mata kuliah"}
+                  {detail.course_name || "Tanpa mata kuliah"}
                 </Badge>
                 <Badge
                   variant={

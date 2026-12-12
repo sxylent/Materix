@@ -171,7 +171,7 @@ export default function SearchPage() {
         description="Cari isi dokumen, nama berkas, mata kuliah, jenis dokumen, dan topik di seluruh ruang belajar Anda."
       />
 
-      <Card>
+      <Card className="liquid-glass-panel">
         <CardContent className="space-y-4 p-5">
           <SearchInput
             value={query}
@@ -190,7 +190,7 @@ export default function SearchPage() {
                   setPage(1);
                 }}
               >
-                <SelectTrigger aria-label="Filter mata kuliah">
+                <SelectTrigger aria-label="Filter mata kuliah" className="liquid-glass-control">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -212,7 +212,7 @@ export default function SearchPage() {
                   setPage(1);
                 }}
               >
-                <SelectTrigger aria-label="Filter jenis berkas">
+                <SelectTrigger aria-label="Filter jenis berkas" className="liquid-glass-control">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -235,6 +235,7 @@ export default function SearchPage() {
                   setDateFrom(event.target.value);
                   setPage(1);
                 }}
+                className="liquid-glass-control"
               />
             </FilterField>
 
@@ -247,6 +248,7 @@ export default function SearchPage() {
                   setDateTo(event.target.value);
                   setPage(1);
                 }}
+                className="liquid-glass-control"
               />
             </FilterField>
 
@@ -258,7 +260,7 @@ export default function SearchPage() {
                   setPage(1);
                 }}
               >
-                <SelectTrigger aria-label="Urutkan hasil">
+                <SelectTrigger aria-label="Urutkan hasil" className="liquid-glass-control">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -279,7 +281,7 @@ export default function SearchPage() {
       </Card>
 
       {error && debouncedQuery.trim() !== "" && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="liquid-glass-panel rounded-xl border-red-200 p-4 text-sm text-red-700">
           <p>{error}</p>
           <Button
             variant="secondary"
@@ -343,7 +345,7 @@ export default function SearchPage() {
           )}
 
           {result.total > PAGE_SIZE && (
-            <div className="rounded-xl border border-border bg-surface">
+            <div className="liquid-glass-panel rounded-xl">
               <Pagination
                 page={page}
                 pageSize={PAGE_SIZE}

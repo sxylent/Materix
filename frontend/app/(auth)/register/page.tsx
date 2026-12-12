@@ -50,7 +50,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <Card className="shadow-warm-lg">
+    <Card className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract rounded-2xl shadow-warm-lg">
       <CardHeader>
         <CardTitle className="font-display text-xl">Daftar</CardTitle>
         <CardDescription>
@@ -63,6 +63,7 @@ export default function RegisterPage() {
             <Label htmlFor="register-name">Nama</Label>
             <Input
               id="register-name"
+              className="liquid-glass-control"
               autoComplete="name"
               required
               value={name}
@@ -75,6 +76,7 @@ export default function RegisterPage() {
             <Label htmlFor="register-email">Email</Label>
             <Input
               id="register-email"
+              className="liquid-glass-control"
               type="email"
               autoComplete="email"
               required
@@ -88,6 +90,7 @@ export default function RegisterPage() {
             <Label htmlFor="register-password">Kata sandi</Label>
             <Input
               id="register-password"
+              className="liquid-glass-control"
               type="password"
               autoComplete="new-password"
               required
@@ -102,6 +105,7 @@ export default function RegisterPage() {
             <Label htmlFor="register-confirm">Ulangi kata sandi</Label>
             <Input
               id="register-confirm"
+              className="liquid-glass-control"
               type="password"
               autoComplete="new-password"
               required

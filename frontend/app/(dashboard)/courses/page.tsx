@@ -201,7 +201,7 @@ export default function CoursesPage() {
       )}
 
       {!loading && error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="liquid-glass-panel rounded-xl border-red-200 p-4 text-sm text-red-700">
           <p>{error}</p>
           <Button variant="secondary" size="sm" className="mt-3" onClick={() => void load()}>
             Coba lagi
@@ -231,7 +231,7 @@ export default function CoursesPage() {
                     <h2 className="text-base font-semibold text-fg">
                       {semester.name}
                     </h2>
-                    <Badge variant="outline">
+                    <Badge variant="outline" className="!bg-coral-50 !border-coral-200 !hover:bg-coral-100">
                       {semester.academic_year} · {semester.term}
                     </Badge>
                     {semester.is_active && <Badge variant="success">Aktif</Badge>}
@@ -283,7 +283,7 @@ export default function CoursesPage() {
                 </div>
 
                 {semesterCourses.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-border-strong bg-surface/60 px-4 py-8 text-center">
+                  <div className="liquid-glass-inset rounded-xl border border-dashed border-border-strong px-4 py-8 text-center">
                     <BookOpen className="mx-auto size-6 text-fg-subtle" aria-hidden />
                     <p className="mt-2 text-sm font-medium text-fg-secondary">
                       Belum ada mata kuliah

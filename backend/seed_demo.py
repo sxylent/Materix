@@ -1,4 +1,4 @@
-"""Seed CampusVault with demo data for local development and demonstrations.
+"""Seed Materix with demo data for local development and demonstrations.
 
 Usage (from the ``backend`` directory, with the virtualenv active):
 
@@ -11,7 +11,7 @@ assignments (overdue, upcoming, in-progress, completed) with one attachment.
 
 Demo credentials:
 
-    email:    demo@campusvault.local
+    email:    demo@materix.local
     password: demo12345
 """
 
@@ -38,7 +38,7 @@ from app.models import (
 )
 from app.services import classification_service, storage_service
 
-DEMO_EMAIL = "demo@campusvault.local"
+DEMO_EMAIL = "demo@example.com"
 DEMO_PASSWORD = "demo12345"
 DEMO_NAME = "Mahasiswa Demo"
 

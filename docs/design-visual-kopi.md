@@ -1,10 +1,10 @@
-# CampusVault — Arah Desain Visual "Kopi"
+# Materix — Arah Desain Visual "Kopi"
 
 > **Status:** implemented on branch `visual-redesign-kopi` — palette, typography, app shell,
 > mascot slots, and page sweeps shipped. Image assets for Kopi (3D soft clay renders) are
 > still pending; the mascot currently renders a CSS gradient stage with a cat silhouette.
 >
-> Dokumen keputusan desain untuk redesign visual CampusVault "Kopi" (coral & peach,
+> Dokumen keputusan desain untuk redesign visual Materix "Kopi" (coral & peach,
 > liquid glass terkendali, maskot kucing 3D soft clay).
 
 ---
@@ -15,7 +15,7 @@
 
 Tujuan redesign bukan menambah fitur baru, melainkan:
 
-1. Memberi CampusVault identitas visual yang khas dan mudah diingat.
+1. Memberi Materix identitas visual yang khas dan mudah diingat.
 2. Membuat sesi belajar panjang terasa nyaman (permukaan hangat, kontras terkendali).
 3. Menempatkan maskot sebagai pemandu status, bukan dekorasi.
 4. Menjaga seluruh alur kerja berkas tetap cepat, tenang, dan mudah dibaca.
@@ -260,7 +260,7 @@ tidak ada permintaan runtime ke CDN pihak ketiga di luar build.
 
 ```
 ┌─────────────────────┬──────────────────────────────────────────────┐
-│ CampusVault  (logo) │  header glass: cari · notifikasi · profil    │
+│ Materix  (logo) │  header glass: cari · notifikasi · profil    │
 │ ▣ Dashboard (pill)  │                                              │
 │ ▢ Mata Kuliah       │  ╭─ hero mesh gradient ────────────────────╮ │
 │ ▢ Semua Berkas      │  │ Selamat datang, Rani        [ Kopi ]   │ │

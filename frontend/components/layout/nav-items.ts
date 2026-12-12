@@ -4,7 +4,6 @@ import {
   FolderOpen,
   LayoutDashboard,
   Settings,
-  Sparkles,
   UploadCloud,
   type LucideIcon,
 } from "lucide-react";
@@ -20,7 +19,6 @@ export const navItems: NavItem[] = [
   { href: "/courses", label: "Mata Kuliah", icon: BookOpen },
   { href: "/files", label: "Semua Berkas", icon: FolderOpen },
   { href: "/uploads", label: "Upload Center", icon: UploadCloud },
-  { href: "/smart-organizer", label: "Smart Organizer", icon: Sparkles },
   { href: "/assignments", label: "Tugas", icon: ClipboardList },
   { href: "/settings", label: "Pengaturan", icon: Settings },
 ];
@@ -37,5 +35,5 @@ export function pageTitleFor(pathname: string): string {
   if (pathname.startsWith("/search")) {
     return "Pencarian";
   }
-  return "CampusVault";
+  return "Materix";
 }

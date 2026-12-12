@@ -18,6 +18,7 @@ from app.core.deps import get_current_user
 from app.core.errors import AppError, error_payload
 from app.models import User
 from app.schemas.file import (
+    BulkDeleteRequest,
     ExtractionResponse,
     FileListResponse,
     FileResponse,
@@ -178,3 +179,13 @@ def extract_file(
 ) -> ExtractionResponse:
     extraction = extraction_service.run_extraction(db, user.id, file_id)
     return extraction_service.to_response(extraction)
+
+
+@router.post("/bulk-delete", status_code=status.HTTP_200_OK)
+def bulk_delete_files(
+    payload: BulkDeleteRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    deleted = file_service.bulk_delete(db, user.id, payload.file_ids)
+    return {"deleted_count": len(deleted), "ids": [f.id for f in deleted]}

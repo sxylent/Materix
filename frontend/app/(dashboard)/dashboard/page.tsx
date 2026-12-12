@@ -18,7 +18,6 @@ import { OrganizerQueue } from "@/components/dashboard/organizer-queue";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { WelcomeHero } from "@/components/dashboard/welcome-hero";
 import { FileIcon } from "@/components/files/file-icon";
-import { Kopi } from "@/components/mascot/kopi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -66,8 +65,8 @@ const steps = [
     title: "Tinjau klasifikasi",
     description:
       "Periksa rekomendasi mata kuliah, topik, dan nama berkas sebelum diterapkan.",
-    href: "/smart-organizer",
-    action: "Buka smart organizer",
+    href: "/uploads",
+    action: "Buka upload center",
   },
 ];
 
@@ -120,9 +119,9 @@ export default function DashboardPage() {
       {error && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 sm:flex-row sm:items-center sm:justify-between"
+          className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract flex flex-col gap-3 rounded-xl border-red-200 bg-red-50/75 p-4 text-sm text-red-700 sm:flex-row sm:items-center sm:justify-between"
         >
-          <div className="flex items-start gap-2">
+          <div className="liquid-glass-inset flex items-start gap-2 rounded-lg px-3 py-2">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
             <span>{error}</span>
           </div>
@@ -158,17 +157,14 @@ export default function DashboardPage() {
           )}
 
           {isEmpty ? (
-            <Card>
-              <CardHeader className="flex flex-row items-start gap-4 space-y-0">
-                <Kopi pose="welcome" size="md" />
-                <div className="space-y-1 pt-1">
-                  <CardTitle className="font-display text-base">
-                    Mulai menyiapkan ruang belajar
-                  </CardTitle>
-                  <p className="text-sm text-fg-muted">
-                    Tiga langkah awal untuk merapikan berkas akademik.
-                  </p>
-                </div>
+            <Card className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract liquid-glass-refract">
+              <CardHeader>
+                <CardTitle className="font-display text-base">
+                  Mulai menyiapkan ruang belajar
+                </CardTitle>
+                <p className="text-sm text-fg-muted">
+                  Tiga langkah awal untuk merapikan berkas akademik.
+                </p>
               </CardHeader>
               <CardContent className="grid gap-4 md:grid-cols-3">
                 {steps.map((step, index) => {
@@ -177,10 +173,10 @@ export default function DashboardPage() {
                   return (
                     <div
                       key={step.title}
-                      className="rounded-lg border border-border bg-surface-tint/50 p-4"
+                      className="liquid-glass-inset liquid-glass-inset-hover rounded-xl p-4"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="flex size-8 items-center justify-center rounded-lg bg-coral-50 text-brand">
+                        <span className="liquid-glass-inset flex size-8 items-center justify-center rounded-lg text-brand">
                           <Icon className="size-4" aria-hidden />
                         </span>
                         <span className="text-xs font-semibold text-fg-subtle">
@@ -232,7 +228,7 @@ export default function DashboardPage() {
                     hint={`${stats.total_folders} folder`}
                   />
                   <StatCard
-                    label="Rekomendasi menunggu"
+                    label="Perlu Ditinjau"
                     value={stats.pending_classifications}
                     icon={Sparkles}
                     tone="focus"
@@ -247,9 +243,9 @@ export default function DashboardPage() {
                 {stats.overdue_assignments > 0 && (
                   <div
                     role="status"
-                    className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 sm:flex-row sm:items-center sm:justify-between"
+                    className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract flex flex-col gap-3 rounded-xl border-amber-200 bg-amber-50/75 p-4 text-sm text-amber-800 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <div className="flex items-start gap-2">
+                    <div className="liquid-glass-inset flex items-start gap-2 rounded-lg px-3 py-2">
                       <AlertTriangle
                         className="mt-0.5 size-4 shrink-0"
                         aria-hidden
@@ -268,26 +264,26 @@ export default function DashboardPage() {
                 <OrganizerQueue pending={stats.pending_classifications} />
 
                 <div className="grid gap-4 lg:grid-cols-2">
-                  <Card>
-                    <CardHeader className="flex-row items-center justify-between gap-2">
+                  <Card className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract">
+                    <CardHeader className="flex items-center justify-between gap-2 p-4 !space-y-0">
                       <CardTitle className="font-display">
                         Berkas terbaru
                       </CardTitle>
                       <Link
                         href="/files"
-                        className="text-sm font-medium text-brand hover:text-brand-hover"
+                        className="text-sm font-medium text-brand hover:text-brand-hover whitespace-nowrap"
                       >
                         Lihat semua
                       </Link>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="px-4 pb-4 pt-0">
                       {data.recent_files.length === 0 ? (
                         <EmptyState
                           icon={Files}
                           mascot="empty-files"
                           title="Belum ada berkas"
                           description="Unggah dokumen pertama Anda untuk mulai mengorganisasi materi kuliah."
-                          className="border-0 bg-transparent py-8"
+                          className="liquid-glass-inset rounded-xl py-8"
                           action={
                             <Button asChild variant="secondary" size="sm">
                               <Link href="/uploads">Unggah berkas</Link>
@@ -295,11 +291,11 @@ export default function DashboardPage() {
                           }
                         />
                       ) : (
-                        <ul className="divide-y divide-border">
+                        <ul className="space-y-2">
                           {data.recent_files.map((file) => (
                             <li
                               key={file.id}
-                              className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"
+                              className="liquid-glass-inset liquid-glass-inset-hover flex items-center gap-3 rounded-xl px-3 py-3"
                             >
                               <FileIcon extension={file.extension} />
                               <div className="min-w-0 flex-1">
@@ -318,28 +314,28 @@ export default function DashboardPage() {
                     </CardContent>
                   </Card>
 
-                  <Card>
-                    <CardHeader className="flex-row items-center justify-between gap-2">
+                  <Card className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract flex flex-col">
+                    <CardHeader className="flex items-center justify-between gap-2 p-4 !space-y-0">
                       <CardTitle className="font-display">
                         Tenggat terdekat
                       </CardTitle>
                       <Link
                         href="/assignments"
-                        className="text-sm font-medium text-brand hover:text-brand-hover"
+                        className="text-sm font-medium text-brand hover:text-brand-hover whitespace-nowrap"
                       >
                         Lihat tugas
                       </Link>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="flex flex-1 flex-col px-4 pb-4 pt-0">
                       {data.upcoming_assignments.length === 0 ? (
                         <EmptyState
                           icon={CalendarClock}
                           mascot="empty-assignments"
                           title="Belum ada tenggat mendatang"
                           description="Tugas dengan tenggat terdekat akan muncul di panel ini."
-                          className="border-0 bg-transparent py-8"
+                          className="liquid-glass-inset flex-1 rounded-xl py-8"
                           action={
-                            <Button asChild variant="secondary" size="sm">
+                            <Button asChild variant="default" size="sm">
                               <Link href="/assignments">
                                 <Plus className="size-4" aria-hidden />
                                 Tambah tugas
@@ -348,18 +344,18 @@ export default function DashboardPage() {
                           }
                         />
                       ) : (
-                        <ul className="divide-y divide-border">
+                        <ul className="flex flex-1 flex-col gap-2">
                           {data.upcoming_assignments.map((assignment) => (
                             <li
                               key={assignment.id}
-                              className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+                              className="liquid-glass-inset liquid-glass-inset-hover flex flex-1 items-center gap-3 rounded-xl px-3 py-3"
                             >
                               <div className="min-w-0 flex-1 space-y-1">
                                 <p className="truncate text-sm font-medium text-fg">
                                   {assignment.title}
                                 </p>
                                 <p className="text-xs text-fg-muted">
-                                  {assignment.course_code ?? "Tanpa kode"} ·{" "}
+                                  {assignment.course_name ?? "Tanpa mata kuliah"} ·{" "}
                                   {formatDateTime(assignment.due_date)}
                                 </p>
                               </div>
@@ -380,24 +376,24 @@ export default function DashboardPage() {
                   </Card>
                 </div>
 
-                <Card>
-                  <CardHeader className="flex-row items-center justify-between gap-2">
+                <Card className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract">
+                  <CardHeader className="flex items-center justify-between gap-2 p-4 !space-y-0">
                     <CardTitle className="font-display">Mata kuliah</CardTitle>
                     <Link
                       href="/courses"
-                      className="text-sm font-medium text-brand hover:text-brand-hover"
+                      className="text-sm font-medium text-brand hover:text-brand-hover whitespace-nowrap"
                     >
                       Kelola mata kuliah
                     </Link>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="px-4 pb-4 pt-0">
                     {data.courses.length === 0 ? (
                       <EmptyState
                         icon={BookOpen}
                         mascot="empty-courses"
                         title="Belum ada mata kuliah"
                         description="Buat semester dan mata kuliah agar berkas dapat dikelompokkan."
-                        className="border-0 bg-transparent py-8"
+                        className="liquid-glass-inset rounded-xl py-8"
                         action={
                           <Button asChild variant="secondary" size="sm">
                             <Link href="/courses">Buat mata kuliah</Link>
@@ -410,20 +406,21 @@ export default function DashboardPage() {
                           <Link
                             key={course.id}
                             href={`/courses/${course.id}`}
-                            className="flex items-start gap-3 rounded-lg border border-border p-4 transition-[border-color,background-color,box-shadow] hover:border-coral-200 hover:bg-coral-50/40 hover:shadow-warm"
+                            className="liquid-glass-inset liquid-glass-inset-hover flex items-start gap-3 rounded-xl p-4 transition-[border-color,background-color,box-shadow] hover:border-coral-200 hover:shadow-warm"
                           >
-                            <span
-                              className="mt-1 size-3 shrink-0 rounded-full"
-                              style={{ backgroundColor: course.color }}
-                              aria-hidden
-                            />
+                            <span className="liquid-glass-inset flex size-8 shrink-0 items-center justify-center rounded-lg">
+                              <span
+                                className="size-3 rounded-full"
+                                style={{ backgroundColor: course.color }}
+                                aria-hidden
+                              />
+                            </span>
                             <div className="min-w-0">
                               <p className="truncate text-sm font-semibold text-fg">
                                 {course.course_name}
                               </p>
                               <p className="text-xs text-fg-muted">
-                                {course.course_code} · {course.file_count}{" "}
-                                berkas · {formatBytes(course.storage_bytes)}
+                                {course.file_count} berkas · {formatBytes(course.storage_bytes)}
                               </p>
                             </div>
                           </Link>

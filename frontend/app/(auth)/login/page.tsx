@@ -39,11 +39,11 @@ export default function LoginPage() {
   }
 
   return (
-    <Card className="shadow-warm-lg">
+    <Card className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract rounded-2xl shadow-warm-lg">
       <CardHeader>
         <CardTitle className="font-display text-xl">Masuk</CardTitle>
         <CardDescription>
-          Gunakan akun CampusVault untuk membuka ruang belajar Anda.
+          Gunakan akun Materix untuk membuka ruang belajar Anda.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -52,6 +52,7 @@ export default function LoginPage() {
             <Label htmlFor="login-email">Email</Label>
             <Input
               id="login-email"
+              className="liquid-glass-control"
               type="email"
               autoComplete="email"
               required
@@ -65,6 +66,7 @@ export default function LoginPage() {
             <Label htmlFor="login-password">Kata sandi</Label>
             <Input
               id="login-password"
+              className="liquid-glass-control"
               type="password"
               autoComplete="current-password"
               required

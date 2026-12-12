@@ -1,8 +1,8 @@
-# CampusVault Implementation Plan (Master)
+# Materix Implementation Plan (Master)
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Phase 1 detail lives in `docs/superpowers/plans/2026-12-07-phase-1-foundation.md`; each later phase is expanded into its own step-level file before it starts.
 
-**Goal:** Build CampusVault — a locally-run academic file management app with upload/organization, local text extraction and classification, full-text search, preview, summaries, flashcards, and assignment tracking.
+**Goal:** Build Materix — a locally-run academic file management app with upload/organization, local text extraction and classification, full-text search, preview, summaries, flashcards, and assignment tracking.
 
 **Architecture:** Next.js 16 App Router frontend talking over REST to a FastAPI service-layer backend, SQLite (FK ON, FTS5) via SQLAlchemy/Alembic, local UUID-named file storage, and a modular local intelligence layer (processors + rule engine + optional TF-IDF/MultinomialNB).
 

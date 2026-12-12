@@ -15,9 +15,9 @@ export default function SettingsPage() {
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
+        <Card className="liquid-glass-panel">
           <CardHeader className="pb-2">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-coral-50 text-brand">
+            <span className="liquid-glass-inset flex size-9 items-center justify-center rounded-lg text-brand">
               <UserRound className="size-4.5" aria-hidden />
             </span>
             <CardTitle className="pt-2">Profil</CardTitle>
@@ -27,9 +27,9 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="liquid-glass-panel">
           <CardHeader className="pb-2">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-coral-50 text-brand">
+            <span className="liquid-glass-inset flex size-9 items-center justify-center rounded-lg text-brand">
               <ShieldCheck className="size-4.5" aria-hidden />
             </span>
             <CardTitle className="pt-2">Keamanan akun</CardTitle>
@@ -39,7 +39,7 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="liquid-glass-panel">
           <CardHeader className="pb-2">
             <CardTitle>Status layanan</CardTitle>
             <p className="text-sm text-fg-muted">
@@ -51,7 +51,7 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="liquid-glass-panel">
           <CardHeader className="pb-2">
             <CardTitle>Pemrosesan lokal</CardTitle>
           </CardHeader>
@@ -65,12 +65,12 @@ export default function SettingsPage() {
         </Card>
       </div>
 
-      <Card>
+      <Card className="liquid-glass-panel">
         <CardHeader className="pb-2">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-surface-muted text-fg-secondary">
+          <span className="liquid-glass-inset flex size-9 items-center justify-center rounded-lg text-fg-secondary">
             <Info className="size-4.5" aria-hidden />
           </span>
-          <CardTitle className="pt-2">Tentang CampusVault</CardTitle>
+          <CardTitle className="pt-2">Tentang Materix</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-2 text-sm text-fg-secondary sm:grid-cols-2">
           <p>Versi aplikasi: 0.1.0</p>

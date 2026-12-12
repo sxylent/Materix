@@ -9,19 +9,23 @@ import { cn } from "@/lib/utils";
 export interface SearchInputProps {
   value: string;
   onChange: (value: string) => void;
+  id?: string;
   placeholder?: string;
   ariaLabel?: string;
   autoFocus?: boolean;
   className?: string;
+  inputClassName?: string;
 }
 
 export function SearchInput({
   value,
   onChange,
+  id,
   placeholder = "Cari...",
   ariaLabel = "Cari",
   autoFocus = false,
   className,
+  inputClassName,
 }: SearchInputProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -33,12 +37,13 @@ export function SearchInput({
       />
       <Input
         ref={inputRef}
+        id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel}
         autoFocus={autoFocus}
-        className="pl-9 pr-9"
+        className={cn("liquid-glass-control pl-9 pr-9", inputClassName)}
       />
       {value.length > 0 && (
         <button

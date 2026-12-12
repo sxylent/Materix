@@ -158,22 +158,28 @@ export default function FilesPage() {
         title="Semua Berkas"
         description="Telusuri seluruh berkas akademik, filter berdasarkan mata kuliah atau jenis, lalu kelola metadatanya."
         actions={
-          <Button asChild>
-            <Link href="/uploads">
-              <UploadCloud className="size-4" aria-hidden />
-              Unggah berkas
-            </Link>
-          </Button>
+          <>
+            <Button asChild>
+              <Link href="/uploads">
+                <UploadCloud className="size-4" aria-hidden />
+                Unggah berkas
+              </Link>
+            </Button>
+          </>
         }
       />
 
-      <FilterBar>
-        <SearchInput
-          value={query}
-          onChange={setQuery}
-          placeholder="Cari nama berkas..."
-          className="sm:max-w-xs"
-        />
+      <FilterBar className="liquid-glass-inset rounded-xl p-4">
+        <FilterField label="Nama berkas" htmlFor="files-name-filter">
+          <SearchInput
+            id="files-name-filter"
+            value={query}
+            onChange={setQuery}
+            placeholder="Cari nama berkas..."
+            className="sm:max-w-xs"
+            inputClassName="liquid-glass-control"
+          />
+        </FilterField>
         <FilterField label="Mata kuliah" htmlFor="files-course-filter">
           <Select
             value={courseFilter}
@@ -183,7 +189,7 @@ export default function FilesPage() {
               setCourseFilter(value);
             }}
           >
-            <SelectTrigger id="files-course-filter" className="sm:w-56">
+            <SelectTrigger id="files-course-filter" className="liquid-glass-control sm:w-56">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -206,7 +212,7 @@ export default function FilesPage() {
               setTypeFilter(value);
             }}
           >
-            <SelectTrigger id="files-type-filter" className="sm:w-44">
+            <SelectTrigger id="files-type-filter" className="liquid-glass-control sm:w-44">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -222,7 +228,7 @@ export default function FilesPage() {
       </FilterBar>
 
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract rounded-xl p-4 text-sm text-red-700">
           <p>{error}</p>
           <Button variant="secondary" size="sm" className="mt-3" onClick={reload}>
             Coba lagi
@@ -239,11 +245,12 @@ export default function FilesPage() {
       )}
 
       {!loading && !error && (
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract overflow-hidden rounded-2xl">
           <FileTable
             files={files}
             onChanged={reload}
             showCourse
+            enableBulkSelection
             sort={sort}
             onSortChange={handleSortChange}
             emptyState={
@@ -264,7 +271,7 @@ export default function FilesPage() {
                   icon={FolderOpen}
                   mascot="empty-files"
                   title="Belum ada berkas"
-                  description="Berkas yang diunggah ke CampusVault akan muncul di sini. Anda bisa mulai dari Upload Center."
+                  description="Berkas yang diunggah ke Materix akan muncul di sini. Anda bisa mulai dari Upload Center."
                   action={
                     <Button asChild variant="secondary">
                       <Link href="/uploads">

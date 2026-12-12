@@ -35,7 +35,7 @@ export function Header() {
   const title = pageTitleFor(pathname);
 
   return (
-    <header className="glass-strong sticky top-0 z-40 flex h-16 items-center gap-3 border-x-0 border-t-0 border-b border-border px-4 lg:px-8">
+    <header className="liquid-glass-panel liquid-glass-header sticky top-0 z-40 flex h-16 items-center gap-3 px-4 lg:px-8">
       <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
         <DialogTrigger asChild>
           <Button
@@ -47,7 +47,7 @@ export function Header() {
             <Menu className="size-5" aria-hidden />
           </Button>
         </DialogTrigger>
-        <DialogContent className="left-0 top-0 h-dvh w-72 max-w-[85vw] translate-x-0 translate-y-0 rounded-none border-y-0 border-l-0 bg-sidebar p-0">
+        <DialogContent className="liquid-glass-panel left-0 top-0 h-dvh w-72 max-w-[85vw] translate-x-0 translate-y-0 rounded-none border-y-0 border-l-0 p-0">
           <DialogHeader className="sr-only">
             <DialogTitle>Navigasi utama</DialogTitle>
             <DialogDescription>Menu halaman Materix.</DialogDescription>
@@ -69,7 +69,7 @@ export function Header() {
 
       <Link
         href="/search"
-        className="glass-soft inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm text-fg-secondary transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="liquid-glass-inset liquid-glass-inset-hover inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm text-fg-secondary transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         <Search className="size-4" aria-hidden />
         <span className="hidden sm:inline">Cari dokumen...</span>

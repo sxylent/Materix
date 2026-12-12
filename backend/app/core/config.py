@@ -5,13 +5,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "CampusVault"
+    app_name: str = "Materix"
     app_env: str = "development"
     api_prefix: str = "/api"
     database_url: str = "sqlite:///./data/app.db"
     secret_key: str = "dev-only-change-me"
     access_token_expire_minutes: int = 10080
-    cookie_name: str = "campusvault_session"
+    cookie_name: str = "materix_session"
     cookie_secure: bool = False
     cors_origins: str = "http://localhost:3000"
     storage_root: Path = Path("./storage/uploads")

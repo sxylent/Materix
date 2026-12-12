@@ -194,7 +194,7 @@ export function FilePreviewDialog({
             )}
           </div>
 
-          <aside className="min-h-0 overflow-y-auto border-t border-border bg-surface p-5 lg:border-l lg:border-t-0">
+          <aside className="min-h-0 overflow-y-auto border-t border-border bg-surface p-5 lg:border-l lg:border-t-0" data-lenis-prevent>
             <div className="flex items-center gap-2 text-sm font-semibold text-fg">
               <Info className="size-4" aria-hidden />
               Informasi berkas

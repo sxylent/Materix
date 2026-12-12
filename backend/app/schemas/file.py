@@ -70,5 +70,9 @@ class UploadResult(BaseModel):
     error: str | None = None
 
 
+class BulkDeleteRequest(BaseModel):
+    file_ids: list[int]
+
+
 class UploadResponse(BaseModel):
     results: list[UploadResult]

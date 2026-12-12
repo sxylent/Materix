@@ -267,7 +267,7 @@ export default function AssignmentsPage() {
                     <SelectContent>
                       {courses.map((c) => (
                         <SelectItem key={c.id} value={String(c.id)}>
-                          {c.course_name || c.course_code || "-"}
+                          {c.course_name || "-"}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -366,8 +366,7 @@ export default function AssignmentsPage() {
       />
 
       {/* Course filter */}
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm font-medium text-fg-secondary">Mata kuliah</span>
+      <div className="liquid-glass-inset flex flex-wrap items-center gap-2 rounded-xl p-3">
         <Select
           value={courseFilter}
           onValueChange={(value) => {
@@ -375,7 +374,7 @@ export default function AssignmentsPage() {
             setPage(1);
           }}
         >
-          <SelectTrigger className="w-56" aria-label="Filter mata kuliah">
+          <SelectTrigger className="liquid-glass-control w-56" aria-label="Filter mata kuliah">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -390,7 +389,7 @@ export default function AssignmentsPage() {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract rounded-xl p-4 text-sm text-red-700">
           <p>{error}</p>
           <Button
             variant="secondary"
@@ -405,7 +404,7 @@ export default function AssignmentsPage() {
 
       {/* Tabs */}
       <Tabs value={tab} onValueChange={(v) => { setTab(v); setPage(1); }}>
-        <TabsList aria-label="Filter status tugas" className="w-full justify-start overflow-x-auto sm:w-auto">
+        <TabsList aria-label="Filter status tugas" className="liquid-glass-inset w-full justify-start overflow-x-auto sm:w-auto">
           {tabs.map((item) => (
             <TabsTrigger key={item.value} value={item.value}>
               {item.label}
@@ -439,11 +438,12 @@ export default function AssignmentsPage() {
                     Tambah Tugas
                   </Button>
                 }
+                className="liquid-glass-empty-state rounded-xl"
               />
             ) : (
               <div className="space-y-4">
                 {/* Table */}
-                <Card>
+                <Card className="liquid-glass liquid-glass-tint liquid-glass-dashboard liquid-glass-light-refract">
                   <CardContent className="p-0">
                     <Table>
                       <TableHeader>
@@ -469,7 +469,7 @@ export default function AssignmentsPage() {
                             </TableCell>
                             <TableCell>
                               <span className="text-sm text-fg-secondary">
-                                {assignment.course_code ? `${assignment.course_code}` : assignment.course_name || "-"}
+                                {assignment.course_name || "-"}
                               </span>
                             </TableCell>
                             <TableCell>

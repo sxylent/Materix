@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Check,
   Download,
   FileSearch,
   FolderInput,
@@ -9,14 +10,14 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useState, type AnimationEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { ExtractionBadge } from "@/components/files/extraction-badge";
 import { FilePreviewDialog } from "@/components/files/file-preview-dialog";
 import { FileDetailDialog } from "@/components/files/file-detail-dialog";
 import { FileIcon } from "@/components/files/file-icon";
+import { downloadFile } from "@/lib/files";
 import {
   MoveFileDialog,
   RenameFileDialog,
@@ -32,8 +33,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ApiError, apiFetch } from "@/lib/api";
-import { downloadFile, isPreviewable } from "@/lib/files";
+import { ApiError, apiFetch, filesApi } from "@/lib/api";
 import { formatBytes, formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { FileItem } from "@/types/file";
@@ -45,6 +45,7 @@ interface FileTableProps {
   sort?: DataTableSort;
   onSortChange?: (key: string) => void;
   emptyState?: ReactNode;
+  enableBulkSelection?: boolean;
 }
 
 export function FileTable({
@@ -54,6 +55,7 @@ export function FileTable({
   sort,
   onSortChange,
   emptyState,
+  enableBulkSelection = false,
 }: FileTableProps) {
   const [renameTarget, setRenameTarget] = useState<FileItem | null>(null);
   const [moveTarget, setMoveTarget] = useState<FileItem | null>(null);
@@ -61,14 +63,41 @@ export function FileTable({
   const [previewTarget, setPreviewTarget] = useState<FileItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<FileItem | null>(null);
   const [classifyingId, setClassifyingId] = useState<number | null>(null);
-  const router = useRouter();
+  const [bulkSelected, setBulkSelected] = useState<Set<number>>(new Set());
+  const [bulkDeleting, setBulkDeleting] = useState(false);
+  const [bulkSelectionMode, setBulkSelectionMode] = useState(false);
+  const [bulkExitPending, setBulkExitPending] = useState(false);
+  const [refreshAfterBulkExit, setRefreshAfterBulkExit] = useState(false);
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
+
+  function finishBulkSelectionExit(event: AnimationEvent<HTMLDivElement>) {
+    if (
+      event.target !== event.currentTarget ||
+      event.animationName !== "bulk-toolbar-exit"
+    ) {
+      return;
+    }
+
+    setBulkSelectionMode(false);
+    setBulkExitPending(false);
+    setBulkSelected(new Set());
+
+    if (refreshAfterBulkExit) {
+      setRefreshAfterBulkExit(false);
+      onChanged();
+    }
+  }
+
+  function closeBulkSelectionMode(refresh = false) {
+    setRefreshAfterBulkExit(refresh);
+    setBulkExitPending(true);
+  }
 
   async function handleClassify(file: FileItem) {
     setClassifyingId(file.id);
     try {
       await apiFetch(`/api/files/${file.id}/classify`, { method: "POST" });
       toast.success("Rekomendasi klasifikasi dibuat.");
-      router.push("/smart-organizer");
     } catch (error) {
       toast.error(
         error instanceof ApiError
@@ -111,13 +140,72 @@ export function FileTable({
     }
   }
 
+  async function handleBulkDelete() {
+    const selectedIds = Array.from(bulkSelected);
+    if (selectedIds.length === 0) {
+      return;
+    }
+
+    setBulkDeleting(true);
+    try {
+      const result = await filesApi.bulkDelete(selectedIds);
+      toast.success(`${result.deleted_count} berkas dihapus dari daftar.`);
+      setBulkDeleteOpen(false);
+      closeBulkSelectionMode(true);
+    } catch (error) {
+      toast.error(
+        error instanceof ApiError
+          ? error.message
+          : "Tidak dapat menghapus berkas.",
+      );
+    } finally {
+      setBulkDeleting(false);
+    }
+  }
+
   const columns: DataTableColumn<FileItem>[] = [
+    ...(enableBulkSelection && bulkSelectionMode
+      ? [{
+          key: "select",
+          header: <span className="bulk-select-label-shift">Pilih</span>,
+          className: "w-16 text-center",
+          sortable: false,
+          render: (file: FileItem) => {
+            const isSelected = bulkSelected.has(file.id);
+            return (
+              <div className="flex items-center justify-center">
+                <button
+                  type="button"
+                  aria-label={`${isSelected ? "Batalkan pilihan" : "Pilih"} ${file.display_filename}`}
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    setBulkSelected((current) => {
+                      const next = new Set(current);
+                      if (next.has(file.id)) next.delete(file.id);
+                      else next.add(file.id);
+                      return next;
+                    });
+                  }}
+                  className={cn(
+                    "grid size-5 place-items-center rounded-md border transition-[background-color,border-color,box-shadow,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-95",
+                    isSelected
+                      ? "border-coral-500 bg-coral-500 text-white shadow-sm shadow-coral-500/25"
+                      : "border-coral-200 bg-white/80 text-transparent hover:border-coral-400 hover:bg-coral-50",
+                  )}
+                >
+                  <Check className="size-3" strokeWidth={3} aria-hidden />
+                </button>
+              </div>
+            );
+          },
+        } as DataTableColumn<FileItem>]
+      : []),
     {
       key: "name",
       header: "Nama berkas",
       sortable: true,
       render: (file) => {
-        const previewable = isPreviewable(file.extension);
+        const previewable = ["pdf", "png", "jpg", "jpeg", "gif", "webp"].includes(file.extension.toLowerCase());
         return (
           <div className="flex min-w-0 items-center gap-3">
             <FileIcon extension={file.extension} />
@@ -211,7 +299,7 @@ export function FileTable({
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={() => setDetailTarget(file)}>
               <FileSearch className="size-4" aria-hidden />
-              Detail & ekstraksi
+              Detail &amp; ekstraksi
             </DropdownMenuItem>
             <DropdownMenuItem
               disabled={classifyingId === file.id}
@@ -233,7 +321,18 @@ export function FileTable({
               Pindahkan
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => setDeleteTarget(file)}>
+            <DropdownMenuItem
+              onSelect={() => {
+                if (enableBulkSelection) {
+                  setBulkSelected((current) => new Set([...current, file.id]));
+                  setBulkExitPending(false);
+                  setRefreshAfterBulkExit(false);
+                  setBulkSelectionMode(true);
+                } else {
+                  setDeleteTarget(file);
+                }
+              }}
+            >
               <Trash2 className="size-4" aria-hidden />
               Hapus
             </DropdownMenuItem>
@@ -245,15 +344,68 @@ export function FileTable({
 
   return (
     <>
-      <DataTable
-        columns={columns}
-        rows={files}
-        getRowKey={(file) => file.id}
-        sort={sort}
-        onSortChange={onSortChange}
-        emptyState={emptyState}
-        caption="Daftar berkas akademik"
-      />
+      <div
+        className={cn(
+          bulkSelectionMode &&
+            (bulkExitPending
+              ? "bulk-select-exit pointer-events-none"
+              : "bulk-select-enter"),
+        )}
+      >
+        <DataTable
+          columns={columns}
+          rows={files}
+          getRowKey={(file) => file.id}
+          sort={sort}
+          onSortChange={onSortChange}
+          emptyState={emptyState}
+          caption="Daftar berkas akademik"
+        />
+      </div>
+
+      {enableBulkSelection && bulkSelectionMode && (
+        <div
+          onAnimationEnd={finishBulkSelectionExit}
+          className={cn(
+            "liquid-glass-inset mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-coral-200/70 bg-coral-50/65 px-4 py-3",
+            bulkExitPending ? "bulk-delete-toolbar-exit" : "bulk-delete-toolbar-enter",
+          )}
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-coral-200 bg-white/75 text-coral-600 shadow-sm">
+              <Trash2 className="size-4" aria-hidden />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-fg">Pilih berkas yang akan dihapus</p>
+              <p className="text-xs text-fg-secondary">
+                {bulkSelected.size} berkas dipilih. Centang beberapa berkas jika diperlukan.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                closeBulkSelectionMode();
+              }}
+            >
+              Batal
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              size="sm"
+              disabled={bulkSelected.size === 0 || bulkDeleting}
+              onClick={() => setBulkDeleteOpen(true)}
+            >
+              <Trash2 className="size-4" aria-hidden />
+              Hapus {bulkSelected.size} berkas
+            </Button>
+          </div>
+        </div>
+      )}
 
       {renameTarget && (
         <RenameFileDialog
@@ -322,6 +474,16 @@ export function FileTable({
         confirmLabel={deleting ? "Menghapus..." : "Hapus"}
         destructive
         onConfirm={() => void handleDelete()}
+      />
+      <ConfirmDialog
+        open={bulkDeleteOpen}
+        onOpenChange={setBulkDeleteOpen}
+        title={`Hapus ${bulkSelected.size} berkas?`}
+        description="Berkas terpilih akan dihapus dari daftar dan dipindahkan ke folder sampah lokal. Tindakan ini tidak dapat dibatalkan dari aplikasi."
+        confirmLabel={bulkDeleting ? "Menghapus..." : `Hapus ${bulkSelected.size} berkas`}
+        destructive
+        contentClassName="animate-bulk-confirm-wipe"
+        onConfirm={() => void handleBulkDelete()}
       />
     </>
   );
