@@ -137,13 +137,15 @@ antrean review hanya menampilkan rekomendasi terbaru per berkas.
 | `score` | FLOAT | skor sinyal kata kunci, **bukan probabilitas** |
 | `confidence_label` | VARCHAR(20) | `jelas`/`ambigu`/`belum_pasti` |
 | `explanation` | JSON | sinyal & kandidat topik |
-| `status` | VARCHAR(20) | `pending`/`accepted`/`rejected`/`edited` |
+| `status` | VARCHAR(20) | `pending`/`accepted`/`rejected`/`edited`/`superseded` |
 | `reviewed_at` | DATETIME | nullable |
 | `created_at`, `updated_at` | DATETIME | |
 
 Index: `ix_classification_file_created`, `ix_classification_status`.
 Rekomendasi tidak pernah mengubah `files.course_id`/nama sampai user menekan
-**Terima**.
+**Terima**. Rekomendasi lama yang belum ditinjau ditandai `superseded` saat
+rekomendasi terbaru untuk berkas yang sama diterima/ditolak, sehingga antrean
+review tidak menampilkan hasil usang.
 
 ### `assignments`
 Tugas akademik (Assignment Tracker).
@@ -204,7 +206,8 @@ dan menandainya di UI.
 | `assignments` | tautan `assignment_files` |
 
 Berkas fisik tidak dihapus permanen saat record dihapus dari UI: service
-memindahkannya ke `backend/storage/trash/{user_id}/`.
+memindahkannya ke `backend/storage/uploads/trash/{user_id}/` dan pembersihannya
+dilakukan manual.
 
 ## Migrasi
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type AnimationEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type AnimationEvent } from "react";
 import { cn } from "@/lib/utils";
 import "./mascot.css";
 
@@ -18,18 +18,24 @@ interface MascotProps {
   interactive?: boolean;
 }
 
+/** Mengikuti preferensi `prefers-reduced-motion` tanpa setState di effect. */
+function usePrefersReducedMotion() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
+}
+
 export function Mascot({ className, state, onLanded, decorative = true, interactive = true }: MascotProps) {
   const ref = useRef<SVGSVGElement>(null);
   const [phase, setPhase] = useState<MascotState>("landing");
-  const [reduced, setReduced] = useState(false);
-  const current = state ?? phase;
-
-  useEffect(() => {
-    // Hormati preferensi gerak: langsung idle tanpa animasi.
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    if (mq.matches) setPhase("idle");
-  }, []);
+  const reduced = usePrefersReducedMotion();
+  const current = state ?? (reduced ? "idle" : phase);
 
   // Mata mengikuti kursor (maks ±11 / ±8 satuan viewBox).
   useEffect(() => {

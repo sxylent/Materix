@@ -38,7 +38,7 @@ cd backend
 .venv\Scripts\python seed_demo.py
 ```
 
-Akun demo: `demo@campusvault.local` / `demo12345`. Skrip idempoten; menjalankannya ulang tidak menggandakan data.
+Akun demo: `demo@materix.app` / `demo12345`. Skrip idempoten; menjalankannya ulang tidak menggandakan data.
 
 ## 3. Menjalankan aplikasi
 
@@ -94,10 +94,10 @@ Lalu restart uvicorn. Ekstraksi dapat diulang dari UI (**Detail & ekstraksi → 
 
 ### Klasifikasi lokal
 
-1. Pastikan berkas sudah berstatus **Terekstrak**.
-2. Di **Semua Berkas**, buka menu aksi → **Klasifikasikan**.
-3. Buka **Smart Organizer** untuk meninjau saran mata kuliah/topik/jenis/nama.
-4. **Terima** menerapkan saran ke metadata berkas; **Edit** hanya mengubah rekomendasi; **Tolak** tidak mengubah apa pun.
+1. Setelah ekstraksi sukses, backend otomatis membuat satu rekomendasi `pending` per berkas.
+2. Untuk menjalankan ulang, buka **Semua Berkas** → menu aksi → **Klasifikasikan**.
+3. Buka panel **Smart Organizer** di Upload Center (atau kartu antrean di Dashboard) untuk meninjau saran mata kuliah/topik/jenis/nama.
+4. **Terima** menerapkan saran ke metadata berkas; **Edit** hanya mengubah rekomendasi; **Tolak** tidak mengubah apa pun. Rekomendasi lama yang belum ditinjau ditandai `superseded` agar antrean tetap bersih.
 
 Angka **skor sinyal** bukan probabilitas. Kamus kata kunci ada di `backend/app/ml/data/keywords.json`.
 

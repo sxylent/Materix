@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import select, update as sa_update
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import AppError
@@ -20,6 +20,25 @@ from app.schemas.classification import (
 from app.services import course_service, file_service, storage_service
 
 REVIEWABLE_STATUSES = {"pending", "edited"}
+
+
+def _supersede_siblings(db: Session, result: ClassificationResult) -> None:
+    """Close older unreviewed recommendations once a file has been reviewed.
+
+    History stays intact (rows are never deleted), but the review queue only
+    ever shows the recommendation the user actually acted on.
+    """
+    reviewed_at = utcnow()
+    db.execute(
+        sa_update(ClassificationResult)
+        .where(
+            ClassificationResult.file_id == result.file_id,
+            ClassificationResult.id != result.id,
+            ClassificationResult.status.in_(REVIEWABLE_STATUSES),
+        )
+        .values(status="superseded", reviewed_at=reviewed_at)
+        .execution_options(synchronize_session="fetch")
+    )
 
 
 def _owned_result(
@@ -222,6 +241,7 @@ def accept(
     result.suggested_filename = filename
     result.status = "accepted"
     result.reviewed_at = utcnow()
+    _supersede_siblings(db, result)
 
     if payload.apply_to_file:
         file = result.file
@@ -246,6 +266,7 @@ def reject(
     _ensure_reviewable(result)
     result.status = "rejected"
     result.reviewed_at = utcnow()
+    _supersede_siblings(db, result)
     db.commit()
     db.refresh(result)
     return _to_response(result)

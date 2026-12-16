@@ -212,7 +212,6 @@ export default function CoursesPage() {
       {!loading && !error && semesters.length === 0 && (
         <EmptyState
           icon={CalendarDays}
-          mascot="empty-courses"
           title="Belum ada semester"
           description="Buat semester terlebih dahulu untuk mulai mengelompokkan mata kuliah dan berkas."
           action={<Button onClick={openCreateSemester}>Buat semester</Button>}

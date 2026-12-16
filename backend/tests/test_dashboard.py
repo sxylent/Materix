@@ -125,7 +125,9 @@ def test_dashboard_aggregates_real_user_data(client):
     assert stats["total_semesters"] == 1
     assert stats["storage_bytes"] > 0
     assert stats["unorganized_files"] == 1
-    assert stats["pending_classifications"] == 1
+    # Upload only: extraction runs inline in tests, so both files get an
+    # automatic recommendation before the explicit classify call below.
+    assert stats["pending_classifications"] == 2
     assert stats["overdue_assignments"] == 1
     assert stats["upcoming_assignments"] == 1
     assert stats["active_semester_name"] == semester["name"]

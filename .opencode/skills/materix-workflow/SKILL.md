@@ -1,10 +1,10 @@
 ---
-name: campusvault-workflow
-description: Use when developing CampusVault features,
+name: materix-workflow
+description: Use when developing Materix features,
 debugging, modifying the database, or reviewing architecture.
 ---
 
-# CampusVault Development Workflow
+# Materix Development Workflow
 
 ## Project Architecture
 

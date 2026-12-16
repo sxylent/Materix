@@ -3,7 +3,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-_TMP = Path(tempfile.mkdtemp(prefix="campusvault-test-"))
+_TMP = Path(tempfile.mkdtemp(prefix="materix-test-"))
 os.environ.setdefault("DATABASE_URL", f"sqlite:///{_TMP / 'test.db'}")
 os.environ.setdefault("STORAGE_ROOT", str(_TMP / "uploads"))
 os.environ.setdefault("EXTRACTION_INLINE", "true")

@@ -18,7 +18,7 @@ export default function UploadsPage() {
         description="Tambahkan beberapa berkas akademik sekaligus. Anda dapat meninjau klasifikasi setelah berkas diproses."
       />
 
-      <Suspense fallback={<Skeleton className="h-96 w.full" />}>
+      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <UploadsContent />
       </Suspense>
 

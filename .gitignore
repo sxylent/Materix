@@ -11,6 +11,10 @@ backend/.env.*
 !backend/.env.example
 frontend/.env*.local
 !frontend/.env.local.example
+.venv/
+venv/
+.env
+.env.*
 
 # Runtime data
 backend/data/
@@ -22,9 +26,13 @@ backend/storage/
 
 # Frontend
 frontend/node_modules/
-frontend/.next/
+.next/
+*.tsbuildinfo
 frontend/out/
 frontend/.turbo/
+frontend/.next/
+frontend/dist/
+
 
 # Harness scratch
 .superpowers/

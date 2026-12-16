@@ -54,6 +54,15 @@ function isTouch(event: Event) {
  */
 export function MouseSpotlight() {
   useEffect(() => {
+    // Perangkat sentuh tidak pernah menampilkan glow; hentikan di sini agar
+    // tidak memasang listener dan MutationObserver yang tidak perlu.
+    if (
+      typeof window !== "undefined" &&
+      (window.matchMedia("(pointer: coarse)").matches ||
+        navigator.maxTouchPoints > 0)
+    ) {
+      return;
+    }
     let surfaces: HTMLElement[] = [];
     let surfacesDirty = true;
     let frame = 0;
@@ -194,25 +203,21 @@ export function MouseSpotlight() {
       attributeFilter: ["class"],
     });
 
-    // Capture phase: tidak ada komponen yang bisa menelan event ini, dan
-    // `mousemove` tetap dipasang sebagai cadangan bila `pointermove` absen.
+    // Capture phase: pointermove cukup; mousemove dihapus karena pointermove
+    // sudah menangkap gerakan mouse di browser modern.
     const capture = { capture: true, passive: true } as const;
     document.addEventListener("pointermove", onMove, capture);
-    document.addEventListener("mousemove", onMove, capture);
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", onScroll, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
-    document.documentElement.addEventListener("mouseleave", onLeave);
     window.addEventListener("blur", onLeave);
 
     return () => {
       observer.disconnect();
       document.removeEventListener("pointermove", onMove, capture);
-      document.removeEventListener("mousemove", onMove, capture);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       document.documentElement.removeEventListener("pointerleave", onLeave);
-      document.documentElement.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("blur", onLeave);
       if (frame) cancelAnimationFrame(frame);
       clearAll();

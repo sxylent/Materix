@@ -61,17 +61,20 @@ export function WelcomeHero({
         />
       </div>
 
-      {/* Panggung maskot setinggi kartu hero. Hanya kucing yang ter-clip;
-          glow sengaja di luar panggung agar lingkarannya tetap utuh. */}
+      {/*Area clip sengaja dilebarkan ke
+          kanan lewat --mascot-bleed agar ekor yang berayun tidak terpotong;
+          posisi dan ukuran kucing tetap, hanya ruang clip yang bertambah. */}
       <div
         aria-hidden
-        className="absolute inset-y-0 right-6 hidden w-[var(--mascot-w)] sm:block lg:right-8"
+        className="absolute inset-y-0 right-0 hidden w-[calc(var(--mascot-w)+var(--mascot-bleed))] [--mascot-bleed:1.5rem] sm:block lg:[--mascot-bleed:2rem]"
       >
-        {/* Pusat glow: x 44% (titik tengah badan/wajah kucing) dan tepat di
-            tengah tinggi kucing (0.59 × lebar = setengah dari 1.18 × lebar). */}
-        <div className="bg-mascot-spotlight pointer-events-none absolute left-[44%] bottom-[calc(var(--mascot-w)*0.59)] size-[calc(var(--mascot-w)*1.15)] -translate-x-1/2 translate-y-1/2 rounded-full blur-2xl" />
         <div className="relative h-full w-full overflow-hidden">
-          <Mascot className="absolute inset-x-0 bottom-0 w-full [--mx-drop:-2200px]" />
+          <div className="absolute inset-y-0 right-[var(--mascot-bleed)] w-[var(--mascot-w)]">
+            {/* Pusat glow: x 44% (titik tengah badan/wajah kucing) dan tepat di
+                tengah tinggi kucing (0.59 × lebar = setengah dari 1.18 × lebar). */}
+            <div className="bg-mascot-spotlight pointer-events-none absolute left-[44%] bottom-[calc(var(--mascot-w)*0.59)] size-[calc(var(--mascot-w)*1.15)] -translate-x-1/2 translate-y-1/2 rounded-full blur-2xl" />
+            <Mascot className="absolute inset-x-0 bottom-0 w-full [--mx-drop:-2200px]" />
+          </div>
         </div>
       </div>
     </section>

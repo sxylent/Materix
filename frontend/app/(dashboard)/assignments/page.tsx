@@ -421,7 +421,6 @@ export default function AssignmentsPage() {
             ) : error ? null : sortedAssignments.length === 0 ? (
               <EmptyState
                 icon={FileText}
-                mascot={tab === "overdue" ? "overdue" : "empty-assignments"}
                 title="Belum ada tugas"
                 description={
                   tab === "overdue"

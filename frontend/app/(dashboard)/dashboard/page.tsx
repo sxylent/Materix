@@ -280,7 +280,6 @@ export default function DashboardPage() {
                       {data.recent_files.length === 0 ? (
                         <EmptyState
                           icon={Files}
-                          mascot="empty-files"
                           title="Belum ada berkas"
                           description="Unggah dokumen pertama Anda untuk mulai mengorganisasi materi kuliah."
                           className="liquid-glass-inset rounded-xl py-8"
@@ -330,7 +329,6 @@ export default function DashboardPage() {
                       {data.upcoming_assignments.length === 0 ? (
                         <EmptyState
                           icon={CalendarClock}
-                          mascot="empty-assignments"
                           title="Belum ada tenggat mendatang"
                           description="Tugas dengan tenggat terdekat akan muncul di panel ini."
                           className="liquid-glass-inset flex-1 rounded-xl py-8"
@@ -390,7 +388,6 @@ export default function DashboardPage() {
                     {data.courses.length === 0 ? (
                       <EmptyState
                         icon={BookOpen}
-                        mascot="empty-courses"
                         title="Belum ada mata kuliah"
                         description="Buat semester dan mata kuliah agar berkas dapat dikelompokkan."
                         className="liquid-glass-inset rounded-xl py-8"

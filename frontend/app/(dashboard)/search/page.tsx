@@ -304,7 +304,6 @@ export default function SearchPage() {
       {!loading && !error && debouncedQuery.trim() === "" && (
         <EmptyState
           icon={Search}
-          mascot="search-empty"
           title="Mulai mencari di seluruh arsip"
           description="Ketik kata kunci untuk mencari nama berkas, nama mata kuliah, topik, jenis dokumen, dan isi teks yang sudah diekstrak. Pencarian isi berjalan lokal dengan SQLite FTS5."
         />
@@ -328,7 +327,6 @@ export default function SearchPage() {
           {items.length === 0 ? (
             <EmptyState
               icon={SearchX}
-              mascot="search-empty"
               title="Tidak ada dokumen yang cocok"
               description="Coba kata kunci lain, longgarkan filter, atau pastikan dokumen sudah selesai diekstrak agar isinya dapat dicari."
             />

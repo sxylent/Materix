@@ -15,7 +15,7 @@ def health_check(db: Session = Depends(get_db)) -> HealthResponse:
     db.execute(text("SELECT 1"))
     return HealthResponse(
         status="ok",
-        service="campusvault-api",
+        service="materix-api",
         version=API_VERSION,
         database="ok",
     )

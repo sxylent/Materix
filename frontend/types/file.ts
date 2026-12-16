@@ -46,6 +46,7 @@ export interface ExtractionDetail {
   processed_at: string | null;
 }
 
+/** Mirrors `FileListResponse` on the backend. */
 export interface FileList {
   items: FileItem[];
   total: number;
@@ -55,6 +56,7 @@ export interface FileList {
 
 export type UploadStatus = "uploaded" | "duplicate" | "rejected";
 
+/** Mirrors `UploadResult` on the backend. */
 export interface UploadResult {
   status: UploadStatus;
   original_filename: string;
@@ -63,6 +65,7 @@ export interface UploadResult {
   error: string | null;
 }
 
+/** Mirrors `UploadResponse` on the backend. */
 export interface UploadResponse {
   results: UploadResult[];
 }

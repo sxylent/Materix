@@ -8,11 +8,11 @@
 
 **Tech Stack:** Python 3.14, FastAPI, Pydantic v2 + pydantic-settings, SQLAlchemy 2.x, Alembic, SQLite; pytest + httpx TestClient; Next.js 16, TypeScript, Tailwind 4, npm.
 
-**Spec:** `plan.md` §14 Phase 1. Design decisions: `docs/architecture.md`. Task overview: `docs/superpowers/plans/2026-12-07-campusvault-master.md`.
+**Spec:** `Plan.md` §14 Phase 1. Design decisions: `docs/architecture.md`. Task overview: `docs/superpowers/plans/2026-12-07-materix-master.md`.
 
 ## Global Constraints
 
-- Work from `D:\Project-Matkul`; backend commands run in `backend/`, frontend in `frontend/`.
+- Work from `D:\Materix`; backend commands run in `backend/`, frontend in `frontend/`.
 - Python 3.14 venv at `backend/.venv`; all Python commands use it explicitly.
 - No paid services, no external AI; nothing beyond the approved dependency list.
 - UI copy in Bahasa Indonesia; code identifiers/comments in English.
@@ -351,7 +351,7 @@ git commit -m "feat(backend): configure alembic with baseline migration"
 
 - [ ] **Step 1: Scaffold the app**
 
-From `D:\Project-Matkul`:
+From `D:\Materix`:
 
 ```bash
 npx create-next-app@latest frontend --typescript --tailwind --eslint --app --no-src-dir --import-alias "@/*" --use-npm

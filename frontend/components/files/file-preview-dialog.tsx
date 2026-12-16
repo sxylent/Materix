@@ -19,7 +19,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { API_BASE_URL, ApiError, apiDownload } from "@/lib/api";
+import { ApiError, apiDownload } from "@/lib/api";
 import { documentTypeLabel } from "@/lib/classification";
 import { EXTRACTION_LABELS } from "@/components/files/extraction-badge";
 import { formatBytes, formatDateTime } from "@/lib/format";
@@ -66,7 +66,7 @@ export function FilePreviewDialog({
 
   const previewable = isPreviewable(file.extension);
   const isPdf = file.extension.toLowerCase() === "pdf";
-  const previewUrl = `${API_BASE_URL}/api/files/${file.id}/preview`;
+  const previewUrl = `/api/files/${file.id}/preview`;
   const extractionLabel =
     file.extraction_status &&
     file.extraction_status in EXTRACTION_LABELS

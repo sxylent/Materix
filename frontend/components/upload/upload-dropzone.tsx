@@ -9,6 +9,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { FileIcon } from "@/components/files/file-icon";
@@ -24,7 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { API_BASE_URL, apiFetch, classificationApi } from "@/lib/api";
+import { API_BASE_URL, IS_RELATIVE_API, apiFetch } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { extensionOf } from "@/lib/files";
 import { formatBytes } from "@/lib/format";
@@ -32,6 +33,7 @@ import { documentTypeLabel } from "@/lib/classification";
 import type { Course, CourseList } from "@/types/course";
 import type { Folder, UploadResponse, UploadResult } from "@/types/file";
 import type { ClassificationResult, ClassificationList } from "@/types/classification";
+import type { ExtractionStatus } from "@/types/file";
 
 const ACCEPTED_EXTENSIONS = [
   "pdf",
@@ -63,6 +65,7 @@ export function UploadDropzone({
 }: UploadDropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<File[]>([]);
+  const router = useRouter();
   const [dragging, setDragging] = useState(false);
   const [courses, setCourses] = useState<Course[]>([]);
   const [folders, setFolders] = useState<Folder[]>([]);
@@ -177,8 +180,9 @@ export function UploadDropzone({
     setProgress(0);
     setResults([]);
 
+    const uploadUrl = IS_RELATIVE_API ? "/api/files/upload" : `${API_BASE_URL}/api/files/upload`;
     const request = new XMLHttpRequest();
-    request.open("POST", `${API_BASE_URL}/api/files/upload`);
+    request.open("POST", uploadUrl);
     request.withCredentials = true;
 
     request.upload.onprogress = (event) => {
@@ -274,7 +278,7 @@ export function UploadDropzone({
       );
       setClassificationResults(data.items);
       setShowClassification(true);
-    } catch (error) {
+    } catch {
       toast.error("Tidak dapat memuat rekomendasi klasifikasi.");
     }
   }
@@ -516,9 +520,9 @@ export function UploadDropzone({
                           ? ` · ${result.error}`
                           : ""}
                         {result.status === "uploaded" &&
-                        result.file?.extraction_status
-                          ? ` · ${EXTRACTION_LABELS[result.file.extraction_status]}`
-                          : ""}
+                        result.file?.extraction_status &&
+                        (result.file.extraction_status as ExtractionStatus) &&
+                        ` · ${EXTRACTION_LABELS[result.file.extraction_status as ExtractionStatus]}`}
                       </p>
                     </div>
                   </li>
@@ -551,9 +555,7 @@ export function UploadDropzone({
                   <Button
                     size="sm"
                     variant="ghost"
-                    onClick={() =>
-                      window.location.href = `/files/${result.file_id}`
-                    }
+                    onClick={() => router.push("/files")}
                     className="text-coral-600 text-sm"
                   >
                     Lihat

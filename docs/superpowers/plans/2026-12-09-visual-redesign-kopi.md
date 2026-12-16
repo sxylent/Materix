@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Work from `D:\Project-Matkul`; frontend commands run in `frontend/`.
+- Work from `D:\Materix`; frontend commands run in `frontend/`.
 - All user-facing copy stays Bahasa Indonesia; identifiers/comments stay English.
 - No feature, route, endpoint, DB field, or business rule changes. Frontend-only diff.
 - Approved palette, gradient recipes, glass values, radii, and shadows are copied verbatim from `docs/design-visual-kopi.md`; do not invent alternatives.
@@ -318,7 +318,7 @@ Replace `PageHeader` with `WelcomeHero` (the hero already carries the greeting, 
 - [ ] **Step 5.5: Verify with real data**
 
 Run: `npm run lint`, `npm run build` → clean.
-Manual with backend running and `demo@campusvault.local` / `demo12345`:
+Manual with backend running and `demo@materix.app` / `demo12345`:
 1. `/dashboard` shows one hero gradient, four solid stat cards, tinted queue, solid lists.
 2. Register a fresh account → onboarding card with Kopi and no fake numbers.
 3. Stop the backend and reload → error banner appears with a working "Coba lagi".

@@ -90,6 +90,18 @@ def test_classify_creates_pending_recommendation_without_moving_file(client):
     assert pending["items"][0]["original_filename"] == file["original_filename"]
 
 
+def test_upload_runs_automatic_classification(client):
+    """Extraction success should queue a reviewable recommendation by itself."""
+    _, file = setup(client)
+
+    pending = client.get("/api/classification/pending").json()
+
+    assert pending["total"] == 1
+    assert pending["items"][0]["file_id"] == file["id"]
+    assert pending["items"][0]["status"] == "pending"
+    assert pending["items"][0]["classification_method"] == "rule_based"
+
+
 def test_accept_applies_recommendation(client):
     course, file = setup(client)
     recommendation = client.post(f"/api/files/{file['id']}/classify").json()

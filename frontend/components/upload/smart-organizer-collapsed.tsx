@@ -74,7 +74,7 @@ export function SmartOrganizerCollapsed({
             autoRefreshFileIdsRef.current.delete(item.file_id);
           }
         }
-      } catch (caught: any) {
+      } catch (caught) {
         // Keep the existing list visible if a background poll fails.
         if (!cancelled && showInitialLoading) {
           setError(
@@ -429,9 +429,12 @@ export function SmartOrganizerCollapsed({
       >
         <DialogContent className="liquid-glass-panel max-h-[85dvh] overflow-y-auto">
           {detailState && (() => {
-            const keywords = detailState.explanation?.course?.matched_keywords ?? [];
-            const typeSignals = detailState.explanation?.document_type?.signals ?? [];
-            const topicCandidates = detailState.explanation?.topic_candidates ?? [];
+            const explanation = detailState.explanation;
+            const isExplanationObj = typeof explanation === "object" && explanation !== null;
+            const keywords = isExplanationObj ? explanation.course?.matched_keywords ?? [] : [];
+            const typeSignals = isExplanationObj ? explanation.document_type?.signals ?? [] : [];
+            const topicCandidates = isExplanationObj ? explanation.topic_candidates ?? [] : [];
+            const courseReason = isExplanationObj ? explanation.course?.reason ?? null : null;
 
             return (
               <>
@@ -464,9 +467,9 @@ export function SmartOrganizerCollapsed({
                     </div>
                   )}
 
-                  {detailState.explanation?.course?.reason && (
+                  {courseReason && (
                     <p className="text-sm leading-relaxed text-fg-secondary">
-                      {detailState.explanation.course.reason}
+                      {courseReason}
                     </p>
                   )}
 

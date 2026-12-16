@@ -8,7 +8,6 @@ export interface EmptyStateProps {
   title: string;
   description?: string;
   action?: ReactNode;
-  mascot?: string;
   className?: string;
 }
 
@@ -17,7 +16,6 @@ export function EmptyState({
   title,
   description,
   action,
-  mascot,
   className,
 }: EmptyStateProps) {
   return (
@@ -27,15 +25,9 @@ export function EmptyState({
         className,
       )}
     >
-      {mascot ? (
-        <div className="flex size-12 items-center justify-center rounded-full bg-coral-50 text-brand">
-          <Icon className="size-6" aria-hidden />
-        </div>
-      ) : (
-        <div className="flex size-12 items-center justify-center rounded-full bg-coral-50 text-brand">
-          <Icon className="size-6" aria-hidden />
-        </div>
-      )}
+      <div className="flex size-12 items-center justify-center rounded-full bg-coral-50 text-brand">
+        <Icon className="size-6" aria-hidden />
+      </div>
       <h3 className="mt-4 text-base font-semibold text-fg">{title}</h3>
       {description && (
         <p className="mt-1.5 max-w-md text-sm leading-relaxed text-fg-muted">

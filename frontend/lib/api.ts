@@ -4,8 +4,16 @@ import type { Course, CourseList } from "@/types/course";
 import type { FileItem, FileList } from "@/types/file";
 import type { ClassificationAccept, ClassificationList, ClassificationResponse, ClassificationUpdate } from "@/types/classification";
 
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// Production builds default to the relative proxy (/api -> Next.js rewrite -> FastAPI).
+// Development defaults to the local backend so `npm run dev` works without extra setup.
+const DEFAULT_API_BASE =
+  process.env.NODE_ENV === "production" ? "/api" : "http://localhost:8000";
+
+const rawApiBase = process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_API_BASE;
+
+// Detect if we're using a relative URL (for production behind proxy) or absolute URL (for local dev)
+export const API_BASE_URL = rawApiBase.startsWith("/") ? "" : rawApiBase;
+export const IS_RELATIVE_API = rawApiBase.startsWith("/");
 
 export class ApiError extends Error {
   constructor(
@@ -31,9 +39,13 @@ export async function apiFetch<T>(
     headers.set("Content-Type", "application/json");
   }
 
+  // When using relative API (production), path already includes /api/
+  // When using absolute API (local dev), prepend API_BASE_URL
+  const url = IS_RELATIVE_API ? path : `${API_BASE_URL}${path}`;
+
   let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
+    response = await fetch(url, {
       ...init,
       headers,
       credentials: "include",
@@ -75,9 +87,13 @@ async function toApiError(response: Response): Promise<ApiError> {
 }
 
 export async function apiDownload(path: string): Promise<Blob> {
+  // When using relative API (production), path already includes /api/
+  // When using absolute API (local dev), prepend API_BASE_URL
+  const url = IS_RELATIVE_API ? path : `${API_BASE_URL}${path}`;
+
   let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
+    response = await fetch(url, {
       credentials: "include",
       cache: "no-store",
     });

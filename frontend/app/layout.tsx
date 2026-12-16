@@ -34,6 +34,11 @@ export const metadata: Metadata = {
   title: "Materix",
   description:
     "Manajemen berkas akademik dengan pengorganisasian cerdas dan pemrosesan lokal.",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

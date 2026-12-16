@@ -1,8 +1,8 @@
 # Materix — Arsitektur & Desain Teknis
 
-> Dokumen ini adalah bagian dari deliverable awal plan.md §17: ringkasan arsitektur, struktur direktori, ERD, spesifikasi API, dan daftar dependency. Implementasi mengikuti `docs/superpowers/plans/2026-12-07-campusvault-master.md`.
+> Dokumen ini adalah bagian dari deliverable awal plan.md §17: ringkasan arsitektur, struktur direktori, ERD, spesifikasi API, dan daftar dependency. Implementasi mengikuti `docs/superpowers/plans/2026-12-07-materix-master.md`.
 
-**Spesifikasi sumber:** `plan.md` (root project)
+**Spesifikasi sumber:** `Plan.md` (root project)
 **Tanggal keputusan:** 2026-12-07
 **Status:** implementasi selesai sampai Phase 9 (final testing & documentation)
 
@@ -82,18 +82,19 @@ Prinsip:
 5. Setelah ekstraksi: `files.status` → `ready`/`failed`, teks masuk `document_extractions` dan FTS.
 
 ### Alur klasifikasi
-1. `POST /api/files/{id}/classify` membaca teks terekstrak (bila kosong → hasil uncertain dengan penjelasan).
+1. Setelah ekstraksi sukses, backend otomatis membuat rekomendasi `pending` untuk berkas tersebut; pengguna juga dapat menjalankan ulang lewat `POST /api/files/{id}/classify`.
+2. Teks terekstrak dibaca (bila kosong → hasil uncertain dengan penjelasan).
 2. Rule engine mencocokkan kamus keyword berbobot → skor per kursus user.
 3. Topik, tipe dokumen, dan rekomendasi nama dihitung independen.
 4. Hasil disimpan `pending` dengan `score` (0–1, diberi label "skor sinyal"), `confidence_label` (`clear|ambiguous|uncertain`), dan `explanation`.
-5. User Accept/Edit/Reject di Smart Organizer. Hanya Accept yang menerapkan perubahan ke `files` (course, display_filename, document_type) dalam satu transaksi; file fisik tidak pernah di-rename.
+5. User Accept/Edit/Reject di Smart Organizer. Hanya Accept yang menerapkan perubahan ke `files` (course, display_filename, document_type) dalam satu transaksi; file fisik tidak pernah di-rename. Saat Accept/Reject, rekomendasi lain yang masih `pending`/`edited` untuk berkas yang sama ditandai `superseded` agar antrean tidak memunculkan hasil lama.
 
 ---
 
 ## 3. Struktur Direktori Final
 
 ```
-D:\Project-Matkul\                     # root repo = "campusvault"
+D:\Materix\                     # root repo = "Materix"
 ├── frontend/
 │   ├── app/
 │   │   ├── layout.tsx                 # root layout + AuthProvider + Toaster
@@ -108,27 +109,28 @@ D:\Project-Matkul\                     # root repo = "campusvault"
 │   │       ├── courses/[courseId]/page.tsx
 │   │       ├── files/page.tsx
 │   │       ├── uploads/page.tsx (+ uploads-content.tsx)
-│   │       ├── smart-organizer/page.tsx
 │   │       ├── search/page.tsx
 │   │       ├── assignments/page.tsx
 │   │       └── settings/page.tsx
 │   ├── components/
 │   │   ├── layout/ (sidebar, header, nav-list, nav-items, auth-gate, guest-gate)
-│   │   ├── dashboard/ (stat-card)
+│   │   ├── brand/ (logo)
+│   │   ├── dashboard/ (stat-card, welcome-hero, organizer-queue)
 │   │   ├── courses/ (course-card, course-dialog, semester-dialog, course-files)
 │   │   ├── files/ (file-table, file-detail-dialog, file-preview-dialog,
 │   │   │           file-dialogs, folder-tree, folder-dialog, file-icon,
-│   │   │           extraction-badge, status-badge)
-│   │   ├── upload/ (upload-dropzone)
+│   │   │           extraction-badge)
+│   │   ├── upload/ (upload-dropzone, smart-organizer-collapsed)
 │   │   ├── search/ (search-input, search-result-card)
-│   │   ├── classification/ (classification-card, classification-dialog)
+│   │   ├── classification/ (classification-dialog)
 │   │   ├── assignments/ (assignment-detail-dialog)
 │   │   ├── settings/ (account-forms)
-│   │   ├── system/ (backend-check, backend-health, backend-status-card)
+│   │   ├── mascot/ (kopi, kopi-note, mascot)
+│   │   ├── system/ (backend-check, liquid-glass-defs, smooth-scroll-provider)
 │   │   └── ui/ (button, input, label, card, dialog, dropdown-menu, select,
 │   │             table, data-table, badge, progress, skeleton, tabs, textarea,
 │   │             tooltip, empty-state, page-header, filter-bar, pagination,
-│   │             confirm-dialog, slider, sonner)
+│   │             confirm-dialog, mouse-spotlight, sonner)
 │   ├── hooks/ (use-auth.tsx, use-debounce.ts)
 │   ├── lib/ (api.ts, utils.ts, format.ts, files.ts, classification.ts)
 │   ├── types/ (api.ts, auth.ts, course.ts, file.ts, classification.ts,
@@ -163,17 +165,17 @@ D:\Project-Matkul\                     # root repo = "campusvault"
 │   ├── alembic/ (env.py, versions/ 0001..0008)
 │   ├── alembic.ini
 │   ├── data/ (app.db — gitignored)
-│   ├── storage/uploads/ (gitignored), storage/trash/ (gitignored)
+│   ├── storage/uploads/ (gitignored)
 │   ├── tests/ (conftest.py, test_*.py)
 │   ├── seed_demo.py                    # data demo idempoten
 │   ├── requirements.txt
 │   ├── pytest.ini
 │   └── .env.example
-├── docs/ (architecture.md, database.md, runbook.md, superpowers/plans/)
-├── scripts/ (seed_demo.py)             # dijalankan via backend venv
+├── docs/ (architecture.md, database.md, design-visual-kopi.md, runbook.md,
+│          superpowers/plans/ — catatan rencana historis)
 ├── .gitignore
 ├── README.md
-├── plan.md
+├── Plan.md
 └── opencode.json
 ```
 

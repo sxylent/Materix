@@ -4,7 +4,7 @@ import type { ReactElement } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Kopi is CampusVault's mascot: a soft 3D clay cat. The image assets are
+ * Kopi is Materix's mascot: a soft 3D clay cat. The image assets are
  * deferred, so this component renders a deliberate gradient stage with a
  * silhouette in its place. When assets land they replace the <Cat> node with
  * `/mascot/kopi-<pose>.webp` inside the same square stage, which keeps layout

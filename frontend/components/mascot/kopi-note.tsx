@@ -10,7 +10,7 @@ export interface KopiNoteProps {
 }
 
 /**
- * A short, static message from Kopi. Not a chat input: CampusVault's organizer
+ * A short, static message from Kopi. Not a chat input: Materix's organizer
  * is rule-based and only reports real signals.
  */
 export function KopiNote({ children, pose = "welcome", className }: KopiNoteProps) {

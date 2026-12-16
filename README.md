@@ -32,7 +32,7 @@ Dokumen pendukung:
 - `docs/design-visual-kopi.md` — arah desain visual "Kopi" (coral/peach, maskot)
 - `frontend/app/design-tokens.md` — referensi token warna, radius, bayangan, dan material
 - `docs/runbook.md` — panduan menjalankan, verifikasi, dan reset
-- `plan.md` — spesifikasi dan roadmap proyek
+- `Plan.md` — spesifikasi dan roadmap proyek
 
 ## Desain Antarmuka
 
@@ -88,7 +88,7 @@ Kredensial demo:
 
 | Field | Nilai |
 |---|---|
-| Email | `demo@materix.local` |
+| Email | `demo@materix.app` |
 | Kata sandi | `demo12345` |
 
 Skrip bersifat idempoten: bila akun demo sudah ada, skrip tidak mengubah data.
@@ -103,6 +103,19 @@ npm run dev
 ```
 
 Buka http://localhost:3000. Halaman awal mengarah ke dashboard; bila belum memiliki sesi, Anda akan diarahkan ke halaman masuk.
+
+## Menjalankan Cepat (Windows)
+
+Setelah backend dan frontend disiapkan sekali (venv, `npm install`, `alembic upgrade head`), jalankan dari root proyek:
+
+| Skrip | Fungsi |
+|---|---|
+| `start.bat` | Build produksi bila `.next` belum ada, lalu jalankan backend dan frontend di dua jendela. |
+| `start.bat build` | Paksa build ulang frontend, lalu jalankan backend dan frontend. |
+| `start-dev.bat` | Mode development: uvicorn `--reload` + `next dev` (hot reload). |
+| `start-tunnel.bat` | Buka Cloudflare Quick Tunnel ke `http://localhost:3000` (jalankan setelah `start.bat`). |
+
+Kedua skrip start otomatis menghentikan instance lama `node`/`python` yang menempati port 3000/8000, menunggu backend siap, lalu membuka frontend. Backend tetap hanya mendengarkan di `127.0.0.1:8000`; tunnel dan browser eksternal tidak pernah mengakses port tersebut secara langsung.
 
 ## Akun Pertama
 
@@ -133,11 +146,12 @@ Bila tidak memakai data demo, buka http://localhost:3000/register, isi nama, ema
 
 ## Smart Organizer (Klasifikasi Lokal)
 
-- Jalankan **Klasifikasikan** dari menu aksi pada tabel berkas, lalu tinjau rekomendasi di halaman **Smart Organizer**.
+- Setelah ekstraksi berhasil, sistem otomatis membuat rekomendasi klasifikasi; Anda juga dapat menjalankan ulang lewat aksi **Klasifikasikan** pada tabel berkas.
+- Tinjau rekomendasi pada panel **Smart Organizer** di Upload Center (atau lewat kartu antrean di Dashboard).
 - Rekomendasi berisi mata kuliah, topik, jenis dokumen, dan nama berkas yang disarankan. Semuanya dihitung lokal dari kamus kata kunci (`backend/app/ml/data/keywords.json`), ekstraksi topik, dan pola nama berkas.
 - Skor yang ditampilkan adalah **skor sinyal** (kekuatan kecocokan kata kunci), bukan probabilitas. Hasil ditandai **Jelas**, **Ambigu**, atau **Belum pasti**; hasil lemah meminta pemilihan manual.
 - Rekomendasi **tidak** memindahkan atau mengganti nama berkas sampai Anda menekan **Terima**. **Edit** hanya mengubah rekomendasi; **Tolak** meninggalkan berkas apa adanya.
-- Klasifikasi ulang menyimpan riwayat; antrean hanya menampilkan rekomendasi terbaru per berkas.
+- Klasifikasi ulang menyimpan riwayat; antrean hanya menampilkan rekomendasi terbaru per berkas, dan rekomendasi lama ditandai `superseded` setelah Anda menerima atau menolak yang terbaru.
 - Kamus dapat diperluas dengan menambah entri pada `keywords.json` (nama, alias, bobot kata kunci). Mata kuliah pengguna dicocokkan ke profil lewat nama atau kode.
 - Model ML (TF-IDF + Naive Bayes) belum diaktifkan karena belum ada dataset latih berlabel; rule-based adalah mesin klasifikasi aktif. Aplikasi tidak menampilkan klaim model atau metrik palsu.
 
@@ -182,7 +196,7 @@ Test backend memakai database SQLite sementara (bukan `app.db`), storage sementa
 - **`python` tidak dikenali:** gunakan `py -3.14 -m venv .venv` atau jalur Python 3.14 yang terpasang.
 - **Database tidak ada:** jalankan `.venv\Scripts\alembic upgrade head` dari folder `backend`.
 - **Tabel `assignments` tidak ada pada database lama:** jalankan `.venv\Scripts\alembic upgrade head` (migrasi `0008` membuat tabel assignment dengan aman).
-- **Halaman menampilkan "Backend tidak dapat dijangkau":** pastikan uvicorn berjalan di port 8000 dan `CORS_ORIGINS` memuat `http://localhost:3000`.
+- **Tombol "Periksa koneksi backend" di halaman Pengaturan gagal:** pastikan uvicorn berjalan di port 8000 dan `CORS_ORIGINS` memuat `http://localhost:3000`.
 - **Dependency gagal dipasang:** pastikan memakai virtualenv Python 3.14, bukan Python global.
 
 ## Limitasi

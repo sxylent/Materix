@@ -11,7 +11,7 @@ assignments (overdue, upcoming, in-progress, completed) with one attachment.
 
 Demo credentials:
 
-    email:    demo@materix.local
+    email:    demo@materix.app
     password: demo12345
 """
 
@@ -38,7 +38,7 @@ from app.models import (
 )
 from app.services import classification_service, storage_service
 
-DEMO_EMAIL = "demo@example.com"
+DEMO_EMAIL = "demo@materix.app"
 DEMO_PASSWORD = "demo12345"
 DEMO_NAME = "Mahasiswa Demo"
 
