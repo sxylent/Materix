@@ -11,29 +11,6 @@ Seluruh pemrosesan berjalan lokal tanpa API AI berbayar.
 - **Pemrosesan dokumen:** PyMuPDF, python-docx, python-pptx, openpyxl
 - **Klasifikasi lokal:** rule-based (kamus kata kunci, ekstraksi topik, tipe dokumen)
 
-## Status
-
-Seluruh fase implementasi selesai:
-
-- **Phase 1 — Project Foundation**
-- **Phase 2 — UI Foundation**
-- **Phase 3 — Authentication, Semesters, Courses**
-- **Phase 4 — File & Folder Management**
-- **Phase 5 — Document Processing**
-- **Phase 6 — Smart Classification**
-- **Phase 7 — Global Search & Document Viewer**
-- **Phase 8 — Assignment Tracker**
-- **Phase 9 — Final Testing & Documentation**
-
-Dokumen pendukung:
-
-- `docs/architecture.md` — arsitektur, ERD, API, dependency
-- `docs/database.md` — skema tabel, relasi, indeks, FTS5
-- `docs/design-visual-kopi.md` — arah desain visual "Kopi" (coral/peach, maskot)
-- `frontend/app/design-tokens.md` — referensi token warna, radius, bayangan, dan material
-- `docs/runbook.md` — panduan menjalankan, verifikasi, dan reset
-- `Plan.md` — spesifikasi dan roadmap proyek
-
 ## Desain Antarmuka
 
 Frontend memakai sistem desain coral/peach dengan permukaan hangat, gradien terkendali,
